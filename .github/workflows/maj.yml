@@ -27,7 +27,7 @@ jobs:
               s=s.replace("n'estpas","n'est pas").replace('n’estpas','n’est pas')
               s=re.sub(r'<[^>]*>[^<]*BROUILLON[^<]*</[^>]+>','',s,flags=re.I)
               s=re.sub(r'Brouillon du 24[^<]*','',s,flags=re.I)
-              s=re.sub(r'<a\b[^>]*>.*?</a>',lambda m:'' if re.search(r'leonard|léonard|olenia|olénia',m.group(0),re.I) else m.group(0),s,flags=re.I|re.S)
+              s=re.sub(r'<a\b[^>]{0,300}>(?:(?!</a>).){0,500}</a>',lambda m:'' if re.search(r'leonard|léonard|olenia|olénia',m.group(0),re.I) else m.group(0),s,flags=re.I|re.S) if re.search(r'leonard|léonard|olenia|olénia',s,re.I) else s
               s=re.sub(r"[^<>\n]*L'Atelier de Léonard[^<>\n]*",'',s,flags=re.I)
               s=re.sub(r'[^<>\n]*(Olénia Studio|Olenia Studio)[^<>\n]*','',s,flags=re.I)
               s=s.replace('formatrice de formateurs','conceptrice pédagogique').replace('Formatrice de formateurs','Conceptrice pédagogique')
