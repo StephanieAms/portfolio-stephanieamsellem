@@ -1,0 +1,88 @@
+name: Corrections portfolio
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+env:
+  GENERATE_CV: '1'
+  FETCH_URL: ''
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q reportlab
+      - name: Appliquer les corrections
+        run: |
+          python3 - <<'PY'
+          import os,re,pathlib,urllib.request
+          fetch=os.environ.get('FETCH_URL','')
+          if fetch and not pathlib.Path('index.html').exists():
+              data=urllib.request.urlopen(fetch).read().decode('utf-8','ignore')
+              pathlib.Path('index.html').write_text(data,encoding='utf-8')
+          NEW='stephanie.partouche.amsellem@gmail.com'
+          for p in pathlib.Path('.').rglob('*'):
+              if p.suffix.lower() not in ('.html','.md','.txt','.js','.css') or '.github' in p.parts: continue
+              s=p.read_text(encoding='utf-8',errors='ignore'); o=s
+              s=s.replace('partouches@gmail.com',NEW)
+              s=s.replace("n'estpas","n'est pas").replace('n’estpas','n’est pas')
+              s=re.sub(r'<[^>]*>[^<]*BROUILLON[^<]*</[^>]+>','',s,flags=re.I)
+              s=re.sub(r'Brouillon du 24[^<]*','',s,flags=re.I)
+              s=re.sub(r'<a\b[^>]*>.*?</a>',lambda m:'' if re.search(r'leonard|léonard|olenia|olénia',m.group(0),re.I) else m.group(0),s,flags=re.I|re.S)
+              s=re.sub(r"[^<>\n]*L'Atelier de Léonard[^<>\n]*",'',s,flags=re.I)
+              s=re.sub(r'[^<>\n]*(Olénia Studio|Olenia Studio)[^<>\n]*','',s,flags=re.I)
+              s=s.replace('formatrice de formateurs','conceptrice pédagogique').replace('Formatrice de formateurs','Conceptrice pédagogique')
+              s=re.sub(r'(?i)mauvaise réponse\s*[:!]?','',s)
+              if 'function pick(' in s:
+                  s=s.replace("let lang='fr',i=0,score=0;","let lang='fr',i=0,score=0,ans=[];")
+                  s=s.replace('lang=l;i=0;score=0;render()','lang=l;i=0;score=0;ans=[];render()')
+                  s=s.replace('onclick="i=0;score=0;render()"','onclick="i=0;score=0;ans=[];render()"')
+                  s=s.replace('score+=o[2];','ans[i]=o[2];score=ans.reduce((a,b)=>a+(b||0),0);')
+                  s=s.replace('s[1].map((o,j)=>',"s[1].map((o,j)=>[o,j]).sort((a,b)=>([0,1,1,0,1,0,0,1][i]?b[1]-a[1]:a[1]-b[1])).map(([o,j])=>")
+                  s=s.replace(".join('');",".join('')+'<div style=\"margin-top:16px;display:flex;gap:10px;flex-wrap:wrap\">'+(i>0?'<button onclick=\"i--;render()\">'+(lang===\'fr\'?'← Revenir en arrière':'← Back')+'</button>':'')+'<button onclick=\"i=0;score=0;ans=[];render()\">'+(lang===\'fr\'?'↺ Retour au début':'↺ Back to start')+'</button></div>';",1)
+                  s=s.replace('<button onclick="i++;render()">${t.cont}</button>','<button onclick="i++;render()">${t.cont}</button><button onclick="render()">${fr?\'← Revenir en arrière\':\'← Back\'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?\'↺ Retour au début\':\'↺ Back to start\'}</button>')
+                  s=s.replace('href="cv-stephanie-amsellem.pdf"',"href=\"${lang==='fr'?'cv-stephanie-amsellem-fr.pdf':'cv-stephanie-amsellem-en.pdf'}\"")
+              if s!=o: p.write_text(s,encoding='utf-8')
+          if os.environ.get('GENERATE_CV')=='1':
+              from reportlab.lib.pagesizes import A4
+              from reportlab.lib.units import mm
+              from reportlab.lib.colors import HexColor
+              from reportlab.lib.styles import ParagraphStyle
+              from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Table,TableStyle
+              def bg(c,d):
+                  c.saveState();c.setFillColor(HexColor('#f7f3ea'));c.rect(0,0,*A4,fill=1,stroke=0)
+                  for x,y,r,col in [(45,790,55,'#bcd9f7'),(550,800,45,'#f7d9a0'),(560,90,60,'#f6c6da'),(35,70,50,'#c7e7f7')]:
+                      c.setFillColor(HexColor(col));c.circle(x,y,r,fill=1,stroke=0)
+                  c.restoreState()
+              def make(fn,lang):
+                  fr=lang=='fr'
+                  st=lambda n,**k:ParagraphStyle(n,**k)
+                  T=st('t',fontName='Helvetica-Bold',fontSize=24,leading=28,textColor=HexColor('#123a5c'))
+                  S=st('s',fontName='Helvetica-Bold',fontSize=12,leading=15,textColor=HexColor('#7a5a1e'))
+                  H=st('h',fontName='Helvetica-Bold',fontSize=11,leading=14,spaceBefore=9,spaceAfter=3,textColor=HexColor('#14507e'))
+                  B=st('b',fontName='Helvetica',fontSize=10,leading=13.5,textColor=HexColor('#17324a'))
+                  items=[]
+                  items.append(Paragraph('Stéphanie Amsellem',T))
+                  items.append(Paragraph('Ingénieure pédagogique · Conceptrice pédagogique' if fr else 'Instructional Designer · Learning Designer',S))
+                  items.append(Paragraph(('Conception e-learning et remédiation cognitive — Paris, missions à distance jusqu’à 30 h / semaine' if fr else 'E-learning design and cognitive remediation — Paris, remote assignments up to 30 h/week'),B))
+                  items.append(Paragraph('<link href="mailto:'+NEW+'" color="#14507e">'+NEW+'</link> · <link href="https://www.linkedin.com/in/stephanie-amsellem/" color="#14507e">linkedin.com/in/stephanie-amsellem</link> · <link href="https://portfolio-stephanieamsellem.netlify.app/" color="#14507e">Portfolio</link>',B))
+                  items.append(Spacer(1,4))
+                  items.append(Paragraph('Pourquoi un apprenant décroche-t-il ? Je repère ce qui freine la compréhension, puis je conçois des situations où il peut choisir, se tromper et ajuster sa stratégie : études de cas, simulations et quiz avec feedback adapté.' if fr else 'Why does a learner disengage? I identify what blocks understanding, then design situations where learners can choose, make mistakes and adjust their strategy: case studies, simulations and quizzes with tailored feedback.',B))
+                  items.append(Paragraph('RÉALISATIONS' if fr else 'SELECTED WORK',H))
+                  items.append(Paragraph('<link href="https://bonatirerstephanieamsellemportefolio.netlify.app/" color="#14507e">Bon à tirer</link> — '+('déjouer les erreurs en imprimerie. ' if fr else 'spotting print-production errors. ')+'<link href="https://la-chambre-407-stephanieamsellem.netlify.app/" color="#14507e">La chambre 407</link> — '+('simulation immersive, chaque décision compte. ' if fr else 'immersive simulation where every decision counts. ')+'<link href="https://idees-recues-stephanieamsellem.netlify.app/" color="#14507e">Idées reçues</link> — '+('quiz FR/EN sur les idées reçues en conception pédagogique.' if fr else 'FR/EN quiz on misconceptions in learning design.'),B))
+                  items.append(Paragraph('EXPÉRIENCE' if fr else 'EXPERIENCE',H))
+                  for x in ([ 'Depuis 2024 · Médiatrice cognitive — plus de 150 séances de remédiation (individuel et petit groupe) : obstacles cognitifs, parcours individualisés, stratégies métacognitives, autonomie.', 'Depuis 2010 · Professeure des écoles, Paris — séquences progressives en maternelle et élémentaire, évaluation des acquis, coordination.', '2009 · RH, Keepschool — création d’un service de recrutement d’enseignants.', '2005-2006 · Assistante psychologue scolaire — évaluations et entretiens cliniques.'] if fr else ['Since 2024 · Cognitive mediator — 150+ remediation sessions (individual and small groups): cognitive obstacles, individualised pathways, metacognitive strategies, autonomy.', 'Since 2010 · Primary school teacher, Paris — progressive sequences in nursery and primary classes, assessment of learning, coordination.', '2009 · HR, Keepschool — created a teacher recruitment service.', '2005-2006 · School psychology assistant — assessments and clinical interviews.']): items.append(Paragraph(x,B))
+                  items.append(Paragraph('FORMATION' if fr else 'EDUCATION',H))
+                  items.append(Paragraph('2026-2027 · Master 2 IPM, Université de Lille — ingénierie pédagogique multimodale. 2008 · Master de psychologie du développement, Paris 8. 2010 · Concours de professeure des écoles (CRPE), 2e de promotion. Certifications remédiation cognitive : Feuerstein (2021), Raviv (2024). Brevet de secourisme.' if fr else '2026-2027 · Master 2 in multimodal instructional design (IPM), University of Lille. 2008 · Master’s in developmental psychology, Paris 8. 2010 · French primary teacher competitive examination (CRPE), 2nd in cohort. Cognitive remediation certifications: Feuerstein (2021), Raviv (2024). First-aid certificate.',B))
+                  items.append(Paragraph('COMPÉTENCES ET OUTILS' if fr else 'SKILLS AND TOOLS',H))
+                  items.append(Paragraph('Psychologie du développement · Pédagogie · Médiation cognitive · Conception numérique. H5P · Genially · Canva · PowerPoint · Claude · ChatGPT. '+('Variantes de scénarios et de quiz avec l’IA, puis vérification des contenus et de leur cohérence pédagogique.' if fr else 'AI-assisted scenario and quiz variants, then verification of content and pedagogical coherence.'),B))
+                  items.append(Paragraph('LANGUES' if fr else 'LANGUAGES',H))
+                  items.append(Paragraph('Français natif · Anglais courant · Espagnol conversationnel · Hébreu conversationnel' if fr else 'Native French · Fluent English · Conversational Spanish · Conversational Hebrew',B))
+                  SimpleDocTemplate(fn,pagesize=A4,leftMargin=16*mm,rightMargin=16*mm,topMargin=14*mm,bottomMargin=12*mm,title='CV Stéphanie Amsellem').build(items,onFirstPage=bg,onLaterPages=bg)
+              make('cv-stephanie-amsellem-fr.pdf','fr');make('cv-stephanie-amsellem-en.pdf','en');make('cv-stephanie-amsellem.pdf','fr')
+          PY
+      - name: Enregistrer
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git diff --cached --quiet || (git commit -m 'Corrections : mail, mentions retirées, quiz et CV' && git push)
