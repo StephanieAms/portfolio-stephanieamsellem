@@ -21,4 +21,4 @@ jobs:
           git config user.email github-actions@github.com
           git add cv-stephanie-amsellem-fr.pdf cv-stephanie-amsellem-en.pdf cv-stephanie-amsellem-fr.doc cv-stephanie-amsellem-en.doc
           git diff --cached --quiet || git commit -m 'CV FR et EN une page PDF et Word'
-          git push
+          git pull --rebase && git push
