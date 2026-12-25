@@ -3,7 +3,7 @@ on: [push, workflow_dispatch]
 permissions:
   contents: write
 env:
-  GENERATE_CV: '1'
+  GENERATE_CV: '0'
   FETCH_URL: ''
 jobs:
   fix:
