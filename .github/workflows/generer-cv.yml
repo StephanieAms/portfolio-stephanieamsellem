@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install weasyprint
+      - run: google-chrome --version
       - run: |
-          python -m weasyprint cv-fr.html cv-stephanie-amsellem-fr.pdf
-          python -m weasyprint cv-en.html cv-stephanie-amsellem-en.pdf
+          google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=cv-stephanie-amsellem-fr.pdf cv-fr.html
+          google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=cv-stephanie-amsellem-en.pdf cv-en.html
           cp cv-fr.html cv-stephanie-amsellem-fr.doc
           cp cv-en.html cv-stephanie-amsellem-en.doc
       - run: |
