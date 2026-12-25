@@ -1,0 +1,24 @@
+name: Generer les CV PDF et Word
+on:
+  workflow_dispatch:
+  push:
+    paths: ['cv-fr.html','cv-en.html','.github/workflows/generer-cv.yml']
+permissions:
+  contents: write
+jobs:
+  cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install weasyprint
+      - run: |
+          python -m weasyprint cv-fr.html cv-stephanie-amsellem-fr.pdf
+          python -m weasyprint cv-en.html cv-stephanie-amsellem-en.pdf
+          cp cv-fr.html cv-stephanie-amsellem-fr.doc
+          cp cv-en.html cv-stephanie-amsellem-en.doc
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add cv-stephanie-amsellem-fr.pdf cv-stephanie-amsellem-en.pdf cv-stephanie-amsellem-fr.doc cv-stephanie-amsellem-en.doc
+          git diff --cached --quiet || git commit -m 'CV FR et EN une page PDF et Word'
+          git push
