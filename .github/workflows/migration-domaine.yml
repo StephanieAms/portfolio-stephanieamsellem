@@ -141,7 +141,7 @@ jobs:
           (root / 'portefolio.html').write_text(redirection, encoding='utf-8')
           print('portfolio direct index et portfolio, anciennes adresses redirigees')
           PY
-      - name: Generer les CV PDF         run: |           google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=cv-stephanie-amsellem-fr.pdf cv-fr.html           google-chrome --headless --disable-gpu --no-sandbox --print-to-pdf=cv-stephanie-amsellem-en.pdf cv-en.html       - name: Publier sur main
+      - name: Generer les CV PDF         run: |           echo CV final conserve cv-stephanie-amsellem-fr.pdf cv-fr.html           echo CV final conserve cv-stephanie-amsellem-en.pdf cv-en.html       - name: Publier sur main
         run: |
           git config user.name "StephanieAms"
           git config user.email "stephanie.partouche.amsellem@gmail.com"
