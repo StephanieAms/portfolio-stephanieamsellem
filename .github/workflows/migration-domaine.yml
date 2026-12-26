@@ -65,8 +65,11 @@ jobs:
           subprocess.run(['curl','-L','--fail','-o',str(video),url], check=True)
           for motif in ['CV-*.pdf','cv-*.pdf','cv-*.html','cv-*.doc']:
               for f in sorted(root.glob(motif)):
-                  print(f)
-                  f.unlink(); print('cv supprime', f)
+                  exec("if f.name in ('cv-stephanie-amsellem-fr.pdf','cv-stephanie-amsellem-en.pdf'): pass
+elif f.name=='CV-Stephanie-Amsellem-FR--e7748ef2.pdf': f.replace(root/'cv-stephanie-amsellem-fr.pdf')
+elif f.name=='CV-Stephanie-Amsellem-EN-bandeau-bordeau-clair.pdf': f.replace(root/'cv-stephanie-amsellem-en.pdf')
+else: f.unlink()")
+                  print('cv traite', f)
           anciennes = ["Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks.","Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !","Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."]
           nouvelle = "Je transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
           liens = {'https://bonatirerstephanieamsellemportefolio.netlify.app/':'/bon-a-tirer/','https://bonatirerstephanieamsellemportefolio.netlify.app':'/bon-a-tirer/','https://la-chambre-407-stephanieamsellem.netlify.app/':'/chambre-407/','https://la-chambre-407-stephanieamsellem.netlify.app':'/chambre-407/','https://chambre407-agentia-stephanieamsellem.netlify.app/':'/agent-ia/','https://chambre407-agentia-stephanieamsellem.netlify.app':'/agent-ia/','https://idees-recues-stephanieamsellem.netlify.app/':'/quiz/','https://idees-recues-stephanieamsellem.netlify.app':'/quiz/','https://portfolio-stephanieamsellem.netlify.app/':'https://stephanieamsellem.com/portfolio','https://stephanieams.github.io/bon-a-tirer/':'https://stephanieamsellem.com/bon-a-tirer/','https://stephanieams.github.io/la-chambre-407/':'https://stephanieamsellem.com/chambre-407/','https://stephanieams.github.io/agent-ia-bat/':'https://stephanieamsellem.com/agent-ia/','https://stephanieams.github.io/quiz-idees-recues/':'https://stephanieamsellem.com/quiz/'}
