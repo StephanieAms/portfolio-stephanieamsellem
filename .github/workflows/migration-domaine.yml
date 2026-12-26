@@ -85,7 +85,7 @@ jobs:
               texte = re.sub(r'<a[^>]*class="video-hero"[^>]*>.*?</a>', lecteur, texte, flags=re.S)
               texte = texte.replace('<div style="position:relative;border-radius:20px', '<div id="video" style="position:relative;border-radius:20px')
               texte = re.sub(r'https://www\.dropbox\.com/[^" ]*presentationcvok[^" ]*', 'video/presentationcvok-web.mp4', texte)
-              texte = texte.replace('Dropbox', 'le service externe')
+              texte = texte.replace('Dropbox', 'le service externe').replace('/cv-stephanie-amsellem-fr.pdf','/CV-Stephanie-Amsellem-FR-bandeau-bordeau-clair.pdf').replace('/cv-stephanie-amsellem-en.pdf','/CV-Stephanie-Amsellem-EN-bandeau-bordeau-clair.pdf')
               if page.name in ('index.html','portfolio.html','portefolio.html','maquette-b-video.html') and 'cv-stephanie-amsellem-fr.pdf' not in texte:
                   texte = re.sub(r'(<a[^>]*linkedin\.com/in/stephanie-amsellem[^>]*>.*?</a>)', r'\g<1>' + boutons_cv, texte, count=1, flags=re.S|re.I)
               if texte != avant: page.write_text(texte, encoding='utf-8')
