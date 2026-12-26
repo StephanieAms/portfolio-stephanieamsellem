@@ -29,7 +29,6 @@ jobs:
               if cible.exists(): shutil.rmtree(cible)
               shutil.copytree(tmp, cible, ignore=shutil.ignore_patterns('.git','.github','netlify.toml','README.md','.gitignore'))
               print('copie', repo, '->', dest)
-              # Chemins absolus /module/, /img/... : les prefixer par le sous-dossier du projet
               for page in cible.rglob('*'):
                   if page.suffix.lower() not in ('.html','.css','.js'): continue
                   texte = page.read_text(encoding='utf-8', errors='ignore')
@@ -59,8 +58,16 @@ jobs:
               subprocess.run(['ffmpeg','-y','-i',str(video),'-vf','scale=min(1280\,iw):-2','-c:v','libx264','-crf','28','-preset','medium','-c:a','aac','-b:a','96k','-movflags','+faststart',str(tmpv)], check=True)
               tmpv.replace(video)
               print('video allegee', video.stat().st_size)
-          ancienne = "Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks."
-          nouvelle = "Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !"
+          # CV fournis televerses dans le depot -> adresses publiques stables
+          for motif, cible_cv in [('CV-Stephanie-Amsellem-FR*.pdf','cv-stephanie-amsellem-fr.pdf'), ('CV-Stephanie-Amsellem-EN*.pdf','cv-stephanie-amsellem-en.pdf')]:
+              for f in sorted(root.glob(motif)):
+                  shutil.copy(f, root / cible_cv)
+                  print('cv copie', f, '->', cible_cv)
+          anciennes = [
+              "Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks.",
+              "Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !",
+          ]
+          nouvelle = "Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
           liens = {
               'https://bonatirerstephanieamsellemportefolio.netlify.app/': '/bon-a-tirer/',
               'https://bonatirerstephanieamsellemportefolio.netlify.app': '/bon-a-tirer/',
@@ -72,21 +79,41 @@ jobs:
               'https://idees-recues-stephanieamsellem.netlify.app': '/quiz/',
           }
           lecteur = '<div style="position:relative;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(13,44,82,.20);aspect-ratio:16/9;max-height:600px;background:#0d2c52"><video controls preload="metadata" poster="capture-affiche-video-choisie-visuel4.jpg" style="width:100%;height:100%;display:block;background:#000;object-fit:cover" src="video/presentationcvok-web.mp4"></video></div>'
+          boutons_cv = ' \u00b7 <a href="/cv-stephanie-amsellem-fr.pdf" style="font-weight:700">CV FR</a> \u00b7 <a href="/cv-stephanie-amsellem-en.pdf" style="font-weight:700">CV EN</a>'
           for page in root.rglob('*.html'):
               if 'agent-ia' in page.parts: continue
               texte = page.read_text(encoding='utf-8', errors='ignore')
               avant = texte
-              texte = texte.replace(ancienne, nouvelle)
+              for ancienne in anciennes:
+                  texte = texte.replace(ancienne, nouvelle)
+              texte = re.sub(r',?\s*promotion\s+2026-2027', '', texte, flags=re.I)
+              texte = texte.replace('maquette-b-video.html', 'portefolio').replace('/maquette-b-video', '/portefolio')
               for ext, interne in liens.items():
                   texte = texte.replace(ext, interne)
               texte = re.sub(r'<a[^>]*class="video-hero"[^>]*>.*?</a>', lecteur, texte, flags=re.S)
               texte = re.sub(r'https://www\.dropbox\.com/[^" ]*presentationcvok[^" ]*', 'video/presentationcvok-web.mp4', texte)
               texte = texte.replace('Dropbox', 'le service externe')
+              if page.name in ('index.html','portefolio.html','maquette-b-video.html') and 'cv-stephanie-amsellem-fr.pdf' not in texte:
+                  texte = re.sub(r'(<a[^>]*linkedin\.com/in/stephanie-amsellem[^>]*>.*?</a>)', r'\g<1>' + boutons_cv, texte, count=1, flags=re.S|re.I)
               if 'netlify.app' in texte: print('reste netlify dans', page)
               if 'dropbox' in texte.lower(): print('reste dropbox dans', page)
               if texte != avant:
                   page.write_text(texte, encoding='utf-8')
                   print('corrige', page)
+          # Portfolio direct en racine et /portefolio, ancienne adresse redirigee
+          maquette = root / 'maquette-b-video.html'
+          contenu_maquette = maquette.read_text(encoding='utf-8', errors='ignore') if maquette.exists() else ''
+          if contenu_maquette and 'http-equiv="refresh"' not in contenu_maquette and 'Stéphanie Amsellem' in contenu_maquette:
+              contenu = contenu_maquette
+          else:
+              contenu = (root / 'index.html').read_text(encoding='utf-8', errors='ignore')
+          contenu = contenu.replace('maquette-b-video.html', 'portefolio').replace('/maquette-b-video', '/portefolio')
+          (root / 'index.html').write_text(contenu, encoding='utf-8')
+          (root / 'portefolio.html').write_text(contenu, encoding='utf-8')
+          redirection = '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Stéphanie Amsellem · Portfolio</title><link rel="canonical" href="https://stephanieamsellem.com/portefolio"><meta http-equiv="refresh" content="0; url=/portefolio"><script>location.replace("/portefolio");</script></head><body><p><a href="/portefolio">Portfolio de Stéphanie Amsellem</a></p></body></html>'
+          maquette.write_text(redirection, encoding='utf-8')
+          (root / 'portfolio.html').write_text(redirection, encoding='utf-8')
+          print('portfolio direct index et portefolio, ancienne adresse redirigee')
           PY
       - name: Publier sur main
         run: |
