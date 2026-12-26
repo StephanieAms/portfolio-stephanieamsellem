@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr" class="l-fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon à tirer · Étude de cas · Stéphanie Amsellem</title>
+<meta name="description" content="Étude de cas en ingénierie pédagogique : un PowerPoint de procédure transformé en jeu sérieux de 4 minutes. Case study: a procedure deck turned into a 4-minute serious game.">
+<style>
+@font-face{font-family:"Plex Sans";src:url(module/fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(module/fonts/plex-sans-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(module/fonts/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(module/fonts/plex-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(module/fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(module/fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--papier:#FBFBF8;--encre:#141414;--gris:#5E5E5A;--filet:#D6D5CF;--verm:#D23F1C;--verm-txt:#B8340F;--mono:"Plex Mono",ui-monospace,monospace;--sans:"Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papier);color:var(--encre);font:17px/1.6 var(--sans)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--verm-txt)}
+:focus-visible{outline:2px solid var(--verm);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.grille{max-width:1180px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem}
+.haut{border-bottom:1px solid var(--encre);font-family:var(--mono);font-size:.78rem}
+.haut .grille{padding-top:.8rem;padding-bottom:.8rem}
+.haut span:first-child{grid-column:1/8}
+.haut span:last-child{grid-column:8/13;text-align:right}
+.mono{font-family:var(--mono)}
+.etiq{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gris)}
+/* ouverture */
+.ouverture{padding:5rem 0 3rem;position:relative}
+.ouverture .titre{grid-column:1/9}
+.ouverture h1{font-size:clamp(3.2rem,9vw,7.5rem);line-height:.92;letter-spacing:-.04em;font-weight:600;margin:.6rem 0 1.4rem}
+.ouverture h1 em{font-style:normal;color:var(--verm)}
+.ouverture .chapo{font-size:1.3rem;line-height:1.45;max-width:30em;margin:0 0 2rem}
+.fiche{grid-column:9/13;align-self:end;border-top:1.5px solid var(--encre);font-size:.85rem;margin:0}
+.fiche div{display:grid;grid-template-columns:6.5rem 1fr;padding:.45rem 0;border-bottom:1px solid var(--filet)}
+.fiche dt{font-family:var(--mono);font-size:.72rem;color:var(--gris);padding-top:.15rem}
+.fiche dd{margin:0}
+.cta{display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.7rem 1.3rem;background:var(--encre);color:var(--papier);text-decoration:none;font-weight:500}
+.cta:hover{background:var(--verm-txt);color:#fff}
+.cta .mono{font-size:.78rem;opacity:.8}
+.mention{font-size:.82rem;color:var(--gris);margin-top:1rem}
+/* traits de coupe décoratifs fonctionnels */
+.coupe{position:absolute;width:22px;height:22px;border-color:var(--encre);border-style:solid;border-width:0}
+.coupe.a{top:2.2rem;left:2rem;border-top-width:1px;border-left-width:1px}
+.coupe.b{top:2.2rem;right:2rem;border-top-width:1px;border-right-width:1px}
+/* sections */
+section.bloc{padding:4.5rem 0;border-top:1px solid var(--encre)}
+.num{grid-column:1/3;font-family:var(--mono);font-size:.85rem;color:var(--verm-txt);padding-top:.35rem}
+.num span{display:block;color:var(--gris);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
+.corps{grid-column:3/11}
+.large{grid-column:3/13}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 1.2rem;max-width:22em}
+h3{font-size:1.05rem;margin:0 0 .4rem;font-weight:600}
+p{margin:0 0 1rem;max-width:40em}
+.citation{border-left:3px solid var(--verm);padding-left:1.2rem;font-size:1.1rem;margin:1.5rem 0}
+/* galerie diapositives */
+.diapos{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.5rem 0}
+.diapos a{display:block;border:1px solid var(--filet);background:#fff;position:relative}
+.diapos a:hover{border-color:var(--encre)}
+.diapos span{position:absolute;left:.4rem;bottom:.3rem;font-family:var(--mono);font-size:.65rem;background:var(--papier);padding:0 .3rem}
+.telecharger{font-family:var(--mono);font-size:.85rem}
+/* constats */
+.constats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:1.5rem;border-top:1.5px solid var(--encre)}
+.constats div{padding:1.2rem 1.5rem 1.2rem 0;border-bottom:1px solid var(--filet)}
+.constats div:nth-child(odd){border-right:1px solid var(--filet)}
+.constats div:nth-child(even){padding-left:1.5rem}
+.constats b{font-family:var(--mono);font-weight:500;color:var(--verm-txt);font-size:1.6rem;display:block;line-height:1.1;margin-bottom:.3rem}
+.constats p{font-size:.92rem;margin:0}
+/* objectifs */
+.objectifs{list-style:none;padding:0;margin:1rem 0;counter-reset:o}
+.objectifs li{counter-increment:o;display:grid;grid-template-columns:3rem 1fr;padding:.7rem 0;border-top:1px solid var(--filet)}
+.objectifs li::before{content:counter(o,decimal-leading-zero);font-family:var(--mono);color:var(--verm-txt)}
+/* tableaux */
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:1.2rem 0}
+th{text-align:left;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:500;color:var(--gris);border-bottom:1.5px solid var(--encre);padding:.5rem .8rem .5rem 0}
+td{border-bottom:1px solid var(--filet);padding:.75rem .8rem .75rem 0;vertical-align:top}
+td:first-child{font-family:var(--mono);font-size:.8rem;white-space:nowrap}
+.fleche{color:var(--verm-txt)}
+/* avant après */
+.comparer{position:relative;aspect-ratio:16/9;border:1.5px solid var(--encre);overflow:hidden;background:#fff;margin:1.5rem 0 .6rem;user-select:none}
+.comparer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.comparer .avant{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.comparer .ligne{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;background:var(--verm);transform:translateX(-1px);pointer-events:none}
+.comparer .lab{position:absolute;top:.6rem;font-family:var(--mono);font-size:.72rem;background:var(--encre);color:var(--papier);padding:.2rem .5rem}
+.comparer .lab.g{left:.6rem}.comparer .lab.d{right:.6rem;background:var(--verm-txt)}
+.curseur{display:flex;align-items:center;gap:1rem;font-family:var(--mono);font-size:.78rem}
+.curseur input{flex:1;accent-color:var(--verm);height:24px}
+/* choix */
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:2rem 2.5rem;margin-top:1.5rem}
+.choix p{font-size:.95rem}
+.choix h3::before{content:"→ ";color:var(--verm-txt)}
+.captures{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.5rem 0}
+.captures figure{margin:0}
+.captures img{border:1px solid var(--filet)}
+figcaption{font-family:var(--mono);font-size:.72rem;color:var(--gris);margin-top:.4rem}
+footer{border-top:1.5px solid var(--encre);padding:2.5rem 0 4rem;font-size:.85rem}
+footer .g1{grid-column:1/7}footer .g2{grid-column:7/13}
+footer p{max-width:none}
+@media (max-width:900px){
+  .grille{grid-template-columns:1fr;padding:0 1.25rem}
+  .ouverture .titre,.fiche,.num,.corps,.large,footer .g1,footer .g2,.haut span{grid-column:1/-1!important;text-align:left!important}
+  .fiche{margin-top:2rem}.num{margin-bottom:1rem}
+  .diapos{grid-template-columns:repeat(2,1fr)}
+  .constats,.choix,.captures{grid-template-columns:1fr}
+  .constats div{border-right:0!important;padding-left:0!important}
+  table{display:block;overflow-x:auto}
+  .coupe{display:none}
+}
+
+.l-fr .en,.l-en .fr{display:none!important}
+.langue{margin-left:1rem;background:none;border:1px solid var(--encre);font:500 .75rem var(--mono);min-height:30px;min-width:40px;cursor:pointer}
+.langue:hover{background:var(--encre);color:var(--papier)}
+.captures{grid-template-columns:1fr 1fr}
+</style>
+</head>
+<body>
+<header class="haut"><div class="grille"><span>Stéphanie Amsellem · <span class="fr">Ingénieure pédagogique</span><span class="en">Instructional Designer</span></span><span><span class="fr">Étude de cas n° 01</span><span class="en">Case study #01</span> <button id="bLang" class="langue"></button></span></div></header>
+
+<main>
+<div class="ouverture">
+  <i class="coupe a" aria-hidden="true"></i><i class="coupe b" aria-hidden="true"></i>
+  <div class="grille">
+    <div class="titre">
+      <p class="etiq"><span class="fr">Transformation de support · Industrie graphique</span><span class="en">Content transformation · Print industry</span></p>
+      <h1><span class="fr">Bon à<br><em>tirer.</em></span><span class="en">Press<br><em>proof.</em></span></h1>
+      <p class="chapo"><span class="fr">Une imprimerie forme ses chargés de fabrication avec un PowerPoint de six diapositives. Les consignes sont connues, et les erreurs passent quand même. J'en ai fait un jeu de quatre minutes : l'atelier, un compte à rebours, et des jetons à miser sur ses propres certitudes.</span><span class="en">A print shop trains its production coordinators with a six-slide PowerPoint. Everyone knows the rules, and mistakes still slip through. I turned it into a four-minute game: the workshop, a countdown, and tokens to bet on your own certainty.</span></p>
+      <a class='cta' href='/module/'><span class="fr">Jouer</span><span class="en">Play</span> <span class="mono">4 min · <span class="fr">sans inscription</span><span class="en">no sign-up</span></span></a>
+      <p class="mention"><span class="fr">Projet de démonstration réalisé sur une commande fictive. L'imprimerie, le client et les chiffres sont inventés.</span><span class="en">Demonstration project based on a fictional brief. The print shop, the client and all figures are invented.</span></p>
+    </div>
+    <dl class="fiche">
+      <div><dt><span class="fr">Public</span><span class="en">Audience</span></dt><dd><span class="fr">Chargés de fabrication débutants</span><span class="en">New production coordinators</span></dd></div>
+      <div><dt><span class="fr">Durée</span><span class="en">Length</span></dt><dd><span class="fr">4 minutes, rejouable</span><span class="en">4 minutes, replayable</span></dd></div>
+      <div><dt><span class="fr">Modalité</span><span class="en">Mode</span></dt><dd><span class="fr">Jeu sérieux autonome</span><span class="en">Self-paced serious game</span></dd></div>
+      <div><dt>Format</dt><dd>HTML5 · SCORM 1.2 · FR / EN</dd></div>
+      <div><dt><span class="fr">Accessibilité</span><span class="en">Accessibility</span></dt><dd><span class="fr">Clavier, lecteur d'écran, mobile</span><span class="en">Keyboard, screen reader, mobile</span></dd></div>
+      <div><dt><span class="fr">Mon rôle</span><span class="en">My role</span></dt><dd><span class="fr">Analyse, objectifs, scénario, mécaniques, feedbacks, direction artistique</span><span class="en">Analysis, objectives, scenario, mechanics, feedback, art direction</span></dd></div>
+    </dl>
+  </div>
+</div>
+
+<section class="bloc" aria-labelledby="s1"><div class="grille">
+  <p class="num">01<span><span class="fr">La commande</span><span class="en">The brief</span></span></p>
+  <div class="corps">
+    <h2 id="s1"><span class="fr">« Nos nouveaux connaissent la procédure. Ils laissent passer les erreurs quand même. »</span><span class="en">“Our new hires know the procedure. They still let mistakes through.”</span></h2>
+    <p><span class="fr">Le responsable de fabrication d'une imprimerie m'envoie son support interne, la procédure PF-07. Il veut une formation courte, que chaque nouvel arrivant suit seul pendant sa première semaine, pour réduire des retirages qui coûtent plusieurs milliers d'euros.</span><span class="en">The production manager of a print shop sends me his internal deck, procedure PF-07. He wants a short course that each new hire takes alone during their first week, to cut reprints that cost thousands of euros each.</span></p>
+    <p><span class="fr">Contraintes : pas de formateur, des apprenants sur le terrain toute la journée, une diffusion dans le LMS de l'entreprise.</span><span class="en">Constraints: no trainer, learners on the shop floor all day, delivery through the company LMS.</span></p>
+  </div>
+</div></section>
+
+<section class="bloc" aria-labelledby="s2"><div class="grille">
+  <p class="num">02<span><span class="fr">L'existant</span><span class="en">The original</span></span></p>
+  <div class="large">
+    <h2 id="s2"><span class="fr">Six diapositives, tout y est.</span><span class="en">Six slides. Everything is there.</span></h2>
+    <p><span class="fr">Définitions, tableaux de valeurs, formule de calcul, procédure en sept étapes. L'information est exacte, mais impossible à mobiliser au moment où la presse attend.</span><span class="en">Definitions, value tables, a formula, a seven-step procedure. The information is accurate, but impossible to use when the press is waiting.</span></p>
+    <div class="diapos">
+      <a href="avant/diapo-1.jpg"><img src="avant/diapo-1.jpg" alt="Diapositive 1 / Slide 1" loading="lazy" width="1100" height="619"><span>01</span></a>
+      <a href="avant/diapo-2.jpg"><img src="avant/diapo-2.jpg" alt="Diapositive 2 / Slide 2" loading="lazy" width="1100" height="619"><span>02</span></a>
+      <a href="avant/diapo-3.jpg"><img src="avant/diapo-3.jpg" alt="Diapositive 3 / Slide 3" loading="lazy" width="1100" height="619"><span>03</span></a>
+      <a href="avant/diapo-4.jpg"><img src="avant/diapo-4.jpg" alt="Diapositive 4 / Slide 4" loading="lazy" width="1100" height="619"><span>04</span></a>
+      <a href="avant/diapo-5.jpg"><img src="avant/diapo-5.jpg" alt="Diapositive 5 / Slide 5" loading="lazy" width="1100" height="619"><span>05</span></a>
+      <a href="avant/diapo-6.jpg"><img src="avant/diapo-6.jpg" alt="Diapositive 6 / Slide 6" loading="lazy" width="1100" height="619"><span>06</span></a>
+    </div>
+    <p class="telecharger"><a href="avant/avant-powerpoint-origine.pptx" download><span class="fr">Télécharger le PowerPoint d'origine (.pptx, en français)</span><span class="en">Download the original PowerPoint (.pptx, in French)</span></a></p>
+  </div>
+</div></section>
+
+<section class="bloc" aria-labelledby="s3"><div class="grille">
+  <p class="num">03<span><span class="fr">Le diagnostic</span><span class="en">Diagnosis</span></span></p>
+  <div class="large">
+    <h2 id="s3"><span class="fr">Le problème vient de l'écart entre savoir et faire.</span><span class="en">The gap is between knowing and doing.</span></h2>
+    <div class="constats">
+      <div><b>0</b><p><span class="fr">situation de travail. On lit des règles, on ne les applique jamais à un fichier.</span><span class="en">work situations. Learners read rules but never apply them to a file.</span></p></div>
+      <div><b><span class="fr">7 fois</span><span class="en">7 times</span></b><p><span class="fr">les fonds perdus rappelés en six diapositives. La répétition remplace la hiérarchie.</span><span class="en">bleed is repeated across six slides. Repetition replaces hierarchy.</span></p></div>
+      <div><b>15 %</b><p><span class="fr">des réclamations viennent du contenu. La procédure demande de « signaler toute anomalie visible », sans montrer comment la trouver.</span><span class="en">of complaints come from content. The procedure says “report any visible error”, without showing how to find one.</span></p></div>
+      <div><b>0</b><p><span class="fr">vérification de la compréhension avant le premier vrai dossier.</span><span class="en">checks of understanding before the first real job.</span></p></div>
+    </div>
+    <p class="citation" style="margin-top:2rem"><span class="fr">Mon hypothèse : l'erreur ne vient pas d'un manque de connaissance, mais de l'automatisme et d'une certitude trop rapide. Le jeu doit faire vivre la décision sous pression, et rendre visible l'écart entre ce qu'on croit savoir et ce qu'on fait.</span><span class="en">My hypothesis: errors come from autopilot and overconfidence, more than from missing knowledge. The game must make learners decide under pressure, and show the gap between what they think they know and what they do.</span></p>
+  </div>
+</div></section>
+
+<section class="bloc" aria-labelledby="s4"><div class="grille">
+  <p class="num">04<span><span class="fr">Objectifs</span><span class="en">Objectives</span></span></p>
+  <div class="corps">
+    <h2 id="s4"><span class="fr">À la fin du jeu, l'apprenant sait :</span><span class="en">By the end of the game, learners can:</span></h2>
+    <ol class="objectifs">
+      <li><span class="fr">comparer le format d'un PDF au bon de commande ;</span><span class="en">compare a PDF's page size with the order form;</span></li>
+      <li><span class="fr">calculer la résolution effective d'une image et la comparer au seuil de 250 ppp ;</span><span class="en">calculate an image's effective resolution against the 250 ppi threshold;</span></li>
+      <li><span class="fr">repérer un défaut de fonds perdus ou de zone de sécurité avec les repères de coupe ;</span><span class="en">spot a bleed or safe-zone defect using trim marks;</span></li>
+      <li><span class="fr">repérer une erreur de contenu qu'aucun contrôle automatique ne détecte ;</span><span class="en">catch a content error that no automatic check detects;</span></li>
+      <li><span class="fr">choisir la suite à donner au dossier et évaluer sa propre certitude.</span><span class="en">choose what to do with the job and assess their own confidence.</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="bloc" aria-labelledby="s5"><div class="grille">
+  <p class="num">05<span><span class="fr">Transformation</span><span class="en">Transformation</span></span></p>
+  <div class="large">
+    <h2 id="s5"><span class="fr">Chaque diapositive devient un poste de l'atelier.</span><span class="en">Each slide becomes a workshop station.</span></h2>
+    <table>
+      <thead><tr><th><span class="fr">Dans le PowerPoint</span><span class="en">In the PowerPoint</span></th><th></th><th><span class="fr">Dans le jeu</span><span class="en">In the game</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="fr">Diapo 2 · format</span><span class="en">Slide 2 · size</span></td><td class="fleche">→</td><td><span class="fr">Bureau : le bon de commande et les propriétés du PDF posés côte à côte.</span><span class="en">Office: the order form and the PDF properties side by side.</span></td></tr>
+        <tr><td><span class="fr">Diapo 4 · résolution</span><span class="en">Slide 4 · resolution</span></td><td class="fleche">→</td><td><span class="fr">Poste PAO : la photo à l'écran, ses pixels, sa taille imprimée. À l'apprenant de calculer.</span><span class="en">Prepress: the photo on screen, its pixels, its printed size. The learner does the maths.</span></td></tr>
+        <tr><td><span class="fr">Diapo 3 · fonds perdus</span><span class="en">Slide 3 · bleed</span></td><td class="fleche">→</td><td><span class="fr">Table lumineuse : la couverture sous ses repères de coupe, débord et zone de sécurité visibles.</span><span class="en">Light table: the cover under its trim marks, with bleed and safe zone visible.</span></td></tr>
+        <tr><td><span class="fr">Diapo 5 · contenu</span><span class="en">Slide 5 · content</span></td><td class="fleche">→</td><td><span class="fr">Relecture : une épreuve papier, une ligne fautive à trouver.</span><span class="en">Proofreading: a paper proof, one faulty line to find.</span></td></tr>
+        <tr><td><span class="fr">Diapo 6 · validation</span><span class="en">Slide 6 · sign-off</span></td><td class="fleche">→</td><td><span class="fr">Pupitre de la presse : code de blocage, puis décision finale.</span><span class="en">Press control panel: lock code, then final decision.</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="bloc" aria-labelledby="s6"><div class="grille">
+  <p class="num">06<span><span class="fr">Mécaniques</span><span class="en">Mechanics</span></span></p>
+  <div class="large">
+    <h2 id="s6"><span class="fr">Quatre minutes, une envie : rejouer.</span><span class="en">Four minutes, and you want another go.</span></h2>
+    <div class="choix">
+      <div><h3><span class="fr">Le pari de certitude</span><span class="en">The confidence bet</span></h3><p><span class="fr">Avant de valider, l'apprenant mise 1, 2 ou 3 jetons. Juste, il gagne sa mise ; faux, il la perd. Le bilan croise mises et résultats. Une erreur faite avec assurance est la plus coûteuse en atelier : le jeu la rend visible. Ce choix vient de ma pratique de la médiation cognitive.</span><span class="en">Before confirming, learners bet 1, 2 or 3 tokens. Right, they win the bet; wrong, they lose it. The debrief compares bets with results. A confident mistake is the most expensive one on the shop floor: the game makes it visible. This comes from my practice in cognitive mediation.</span></p></div>
+      <div><h3><span class="fr">Des dossiers tirés au hasard</span><span class="en">Randomised files</span></h3><p><span class="fr">Chaque poste puise dans trois variantes, dont des dossiers conformes. Une partie ne ressemble jamais à la précédente, et l'on apprend à dire « conforme » sans chercher un défaut à tout prix.</span><span class="en">Each station draws from three variants, including compliant files. No two games are alike, and learners practise saying “compliant” without hunting for a defect.</span></p></div>
+      <div><h3><span class="fr">L'erreur devient un indice</span><span class="en">Mistakes become hints</span></h3><p><span class="fr">Les postes s'ouvrent dans l'ordre de la procédure. Une erreur coûte 15 secondes du compte à rebours et donne un indice ; on recommence jusqu'à trouver. À zéro, la presse démarre avec le fichier tel quel.</span><span class="en">Stations open in procedure order. A mistake costs 15 seconds of the countdown and gives a hint; learners try again until they find it. At zero, the press starts with the file as it is.</span></p></div>
+      <div><h3><span class="fr">Un retour immédiat, puis expliqué</span><span class="en">Instant feedback, then explained</span></h3><p><span class="fr">Chaque réponse révèle un chiffre du code, une explication propre à la réponse et une règle à retenir. Record personnel, série de bonnes réponses, bouton « Battre mon record ». À la fin, les diapositives d'origine s'ouvrent pour comparer.</span><span class="en">Each answer reveals a digit of the code, an explanation tailored to the answer and a rule to remember. Personal best, streak bonus, and a “Beat my record” button. At the end, the original slides can be opened for comparison.</span></p></div>
+    </div>
+    <div class="captures">
+      <figure><img class="fr" src="img/jeu-atelier-fr.jpg" alt="L'atelier et ses quatre postes" loading="lazy" width="2040" height="1149"><img class="en" src="img/jeu-atelier-en.jpg" alt="The workshop and its four stations" loading="lazy" width="2040" height="1149"><figcaption><span class="fr">L'atelier · choisir son poste</span><span class="en">The workshop · pick a station</span></figcaption></figure>
+      <figure><img class="fr" src="img/jeu-pupitre-fr.jpg" alt="Le pupitre de la presse et la saisie du code" loading="lazy" width="2040" height="1149"><img class="en" src="img/jeu-pupitre-en.jpg" alt="The press control panel and code entry" loading="lazy" width="2040" height="1149"><figcaption><span class="fr">Le pupitre · saisir le code</span><span class="en">Control panel · enter the code</span></figcaption></figure>
+      <figure><img class="fr" src="img/jeu-retour-fr.jpg" alt="Retour expliqué après une réponse" loading="lazy" width="2040" height="1149"><img class="en" src="img/jeu-retour-en.jpg" alt="Explained feedback after an answer" loading="lazy" width="2040" height="1149"><figcaption><span class="fr">Le retour · expliqué, avec la règle</span><span class="en">Feedback · explained, with the rule</span></figcaption></figure>
+      <figure><img class="fr" src="img/jeu-fin-fr.jpg" alt="Bilan de fin de partie" loading="lazy" width="2040" height="1149"><img class="en" src="img/jeu-fin-en.jpg" alt="End-of-game debrief" loading="lazy" width="2040" height="1149"><figcaption><span class="fr">Le bilan · score, certitude, record</span><span class="en">Debrief · score, confidence, best score</span></figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloc" aria-labelledby="s7"><div class="grille">
+  <p class="num">07<span><span class="fr">Avant · après</span><span class="en">Before · after</span></span></p>
+  <div class="large">
+    <h2 id="s7"><span class="fr">La même notion, deux façons de l'apprendre.</span><span class="en">The same concept, two ways to learn it.</span></h2>
+    <div class="comparer" id="comparer">
+      <img class="fr" src="img/jeu-poste-fr.jpg" alt="Après : la table lumineuse dans le jeu" width="2040" height="1149"><img class="en" src="img/jeu-poste-en.jpg" alt="After: the light table in the game" width="2040" height="1149">
+      <img class="avant" src="avant/diapo-3.jpg" alt="Avant : diapositive sur les fonds perdus / Before: slide on bleed" width="1100" height="619">
+      <span class="ligne" aria-hidden="true"></span>
+      <span class="lab g"><span class="fr">Avant · diapositive 3</span><span class="en">Before · slide 3</span></span><span class="lab d"><span class="fr">Après · le jeu</span><span class="en">After · the game</span></span>
+    </div>
+    <div class="curseur"><span class="fr">Avant</span><span class="en">Before</span><input type="range" id="pos" min="0" max="100" value="50" aria-label="Avant / après · Before / after"><span class="fr">Après</span><span class="en">After</span></div>
+    <p style="margin-top:2.5rem"><a class='cta' href='/module/'><span class="fr">Jouer</span><span class="en">Play</span> <span class="mono">4 min</span></a></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="grille">
+  <div class="g1">
+    <p class="etiq"><span class="fr">Crédits</span><span class="en">Credits</span></p>
+    <p><span class="fr">Analyse, objectifs, scénario, mécaniques, feedbacks et direction artistique : Stéphanie Amsellem.<br>Développement assisté par IA (Claude), images générées avec Gemini, contenus vérifiés par la conceptrice.<br>Typographie IBM Plex, licence SIL Open Font.</span><span class="en">Analysis, objectives, scenario, mechanics, feedback and art direction: Stéphanie Amsellem.<br>AI-assisted development (Claude), images generated with Gemini, content checked by the designer.<br>IBM Plex typeface, SIL Open Font License.</span></p>
+  </div>
+  <div class="g2">
+    <p class="etiq"><span class="fr">À propos</span><span class="en">About</span></p>
+    <p><span class="fr">Projet de démonstration sur commande fictive : l'Imprimerie Sorel, Maison Ferrand et tous les chiffres sont inventés.<br>master IPM, 2026.</span><span class="en">Demonstration project on a fictional brief: Sorel Printing, Maison Ferrand and all figures are invented.<br>Another project: , IPM master's, 2026.</span></p>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+var H=document.documentElement,b=document.getElementById('bLang'),lang='fr';
+try{lang=localStorage.getItem('bat-lang')||((navigator.language||'fr').slice(0,2)==='en'?'en':'fr')}catch(e){}
+function set(l){lang=l;H.lang=l;H.className='l-'+l;b.textContent=l==='fr'?'EN':'FR';b.setAttribute('aria-label',l==='fr'?'Switch to English':'Passer en français');document.title=l==='fr'?'Bon à tirer · Étude de cas · Stéphanie Amsellem':'Press proof · Case study · Stéphanie Amsellem';try{localStorage.setItem('bat-lang',l)}catch(e){}}
+b.onclick=function(){set(lang==='fr'?'en':'fr')};set(lang);
+var c=document.getElementById('comparer'),r=document.getElementById('pos');
+function pos(v){c.style.setProperty('--pos',v+'%')}
+r.addEventListener('input',function(){pos(r.value)});
+c.addEventListener('pointerdown',function(e){function mv(ev){var bb=c.getBoundingClientRect(),v=Math.max(0,Math.min(100,(ev.clientX-bb.left)/bb.width*100));r.value=Math.round(v);pos(v)}mv(e);c.setPointerCapture(e.pointerId);c.onpointermove=mv;c.onpointerup=function(){c.onpointermove=null}});
+})();
+</script>
+
+</body>
+</html>

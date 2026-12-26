@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un module efficace ? / An effective module? — Stéphanie Amsellem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(160deg,#fdf6ec,#e8f6f3 55%,#e3ecfb);color:#102a43;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;filter:blur(18px) contrast(1.05) saturate(1.2)}
+.wrap{position:relative;z-index:1;max-width:860px;margin:auto;padding:44px 24px 80px}
+.tag{letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:#c49a52;font-weight:bold}
+h1{font-size:clamp(36px,6.5vw,64px);line-height:1.08;margin:14px 0}h1 em{color:#2dd4bf}
+.lead{font-size:19px;line-height:1.6;color:#33505f}
+.lang button{display:inline-block;width:auto;padding:10px 22px;margin-right:10px}
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(196,154,82,.6);border-radius:20px;padding:28px;margin:26px 0;backdrop-filter:blur(8px);animation:up .7s ease both}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+button{display:block;width:100%;text-align:left;margin:12px 0;padding:16px 18px;border:1px solid rgba(45,212,191,.5);border-radius:14px;background:#ffffff;color:#102a43;font-size:17px;cursor:pointer;transition:.25s}
+button:hover{background:#e6f4f1;transform:translateX(6px)}
+.fb{border-left:4px solid #c49a52;padding:6px 18px;margin:18px 0;font-size:18px;line-height:1.6}
+.progress{height:8px;background:rgba(16,42,67,.12);border-radius:99px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#087f7b,#2dd4bf,#c49a52);transition:width .6s}
+a.cta{display:inline-block;background:#c49a52;color:#071627;font-weight:bold;padding:16px 26px;border-radius:999px;text-decoration:none;font-size:18px;margin:8px 8px 0 0}
+</style></head><body><canvas id="c"></canvas><div class="wrap">
+<p class="tag">Stéphanie Amsellem · Ingénieure pédagogique · Instructional Designer</p>
+<div class="lang"><button onclick="setLang('fr')">Français</button><button onclick="setLang('en')">English</button></div>
+<div id="head"></div><div class="card" id="app"></div><div id="foot"></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,t=0;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;}
+size();addEventListener('resize',size);
+const blobs=Array.from({length:14},(_,k)=>({h:[174,42,210,16,280,140,330][k%7],r:.16+((k*37)%20)/100,sx:.00005+((k*13)%7)*.000012,sy:.00004+((k*17)%7)*.000011,p:k*1.37}));
+(function draw(){t+=16;x.clearRect(0,0,W,H);
+blobs.forEach(b=>{const cx=W*(.5+.38*Math.sin(t*b.sx+b.p)),cy=H*(.5+.36*Math.cos(t*b.sy+b.p*1.7)),r=Math.max(W,H)*b.r*(0.85+0.15*Math.sin(t*.00008+b.p));
+const g=x.createRadialGradient(cx,cy,0,cx,cy,r);
+g.addColorStop(0,`hsla(${b.h+25*Math.sin(t*.00005+b.p)},80%,68%,.75)`);
+g.addColorStop(.6,`hsla(${b.h},70%,80%,.28)`);
+g.addColorStop(1,'hsla(0,0%,100%,0)');
+x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();});
+requestAnimationFrame(draw);})();
+
+const T={
+fr:{title:"Qu'est-ce qui rend un module <em>efficace</em> ?",
+lead:"8 idées reçues en psychologie cognitive, 8 questions pour réfléchir. Choisis, trompe-toi, ajuste : c'est exactement comme ça qu'on apprend.",
+challenge:"Question",cont:"Continuer →",replay:"↺ Rejouer",
+conclTitle:"Je suis la personne qu'il vous faut.",
+concl:"Parce que je ne produis pas des slides, je conçois des expériences d'apprentissage fondées sur les sciences cognitives : attention, mémoire, stratégies, feedback. 20 ans d'expérience pédagogique, 150+ séances de remédiation cognitive, un master en ingénierie pédagogique multimodale, et une conviction : un apprenant qui décide, se trompe et ajuste, apprend pour de bon.",
+cta:"Voir mon CV →",
+steps:[
+["« Chacun a son style d'apprentissage : visuel, auditif, kinesthésique. » Vrai ?",[["Oui, il faut adapter à chaque style","Idée reçue n°1 : les styles d'apprentissage n'ont pas de preuve scientifique solide. Ce qui compte, c'est adapter la représentation au contenu, pas à un prétendu style.",0],["Non, c'est un mythe tenace","Exact. Aucune étude sérieuse ne valide les styles. Un bon module multiplie les représentations utiles pour tous.",1]]],
+["Pour retenir, mieux vaut relire son cours plusieurs fois ?",[["Oui, la relecture ancre","Relire crée une illusion de maîtrise. On reconnaît, on ne sait pas rappeler.",0],["Non, se tester soi-même","La récupération active est l'effet le plus robuste : s'interroger renforce la mémoire.",1]]],
+["Un module efficace doit être le plus complet possible ?",[["Oui, tout le contenu, rien d'oublié","Trop d'informations sature la mémoire de travail. Complet ne veut pas dire efficace.",0],["Non, l'essentiel, bien séquencé","Gérer la charge cognitive : peu à la fois, dans le bon ordre, avec des exemples travaillés.",1]]],
+["L'attention des apprenants dure combien de temps ?",[["10 minutes, c'est biologique","Le fameux « 10 minutes » est un mythe. L'attention varie selon l'engagement et la tâche.",0],["Ça dépend de ce qu'on leur fait faire","Décider, prédire, se tromper relance l'attention bien mieux qu'un minuteur.",1]]],
+["Faut-il éviter les erreurs pendant la formation ?",[["Oui, l'erreur décourage","L'erreur suivie d'un feedback est un moteur d'apprentissage, pas un échec.",0],["Non, l'erreur guidée fait apprendre","Se tromper puis comprendre pourquoi crée des traces durables. C'est le cœur de mes simulations.",1]]],
+["Un quiz en fin de module, ça suffit pour évaluer ?",[["Oui, note finale = preuve","Un quiz final mesure la reconnaissance immédiate, pas le transfert en situation réelle.",0],["Non, il faut des situations de décision","Évaluer, c'est observer l'apprenant décider dans un contexte proche du réel.",1]]],
+["Réviser tout d'un coup la veille, efficace ?",[["Oui, si on est concentré","Le bachotage s'évapore. La mémoire aime l'espacement.",0],["Non, espacé vaut mieux que massé","Des rappels espacés dans le temps multiplient la rétention à long terme.",1]]],
+["L'IA peut concevoir un module toute seule ?",[["Oui, elle génère tout en minutes","Elle génère du contenu, pas une ingénierie : objectifs, séquençage, feedbacks restent humains.",0],["Non, elle assiste, l'expert décide","Ma méthode : l'IA propose des variantes, je vérifie, je scénarise, je garantis la cohérence pédagogique.",1]]]]},
+en:{title:"What makes a module <em>effective</em>?",
+lead:"8 misconceptions from cognitive psychology, 8 questions to think about. Choose, make mistakes, adjust: that is exactly how learning works.",
+challenge:"Question",cont:"Continue →",replay:"↺ Replay",
+conclTitle:"I am the person you need.",
+concl:"Because I do not produce slides, I design learning experiences grounded in cognitive science: attention, memory, strategies, feedback. 20 years of teaching experience, 150+ cognitive remediation sessions, a master's in multimodal instructional design, and one conviction: learners who decide, make mistakes and adjust, learn for good.",
+cta:"View my CV →",
+steps:[
+["\"Everyone has a learning style: visual, auditory, kinaesthetic.\" True?",[["Yes, adapt to each style","Misconception #1: learning styles lack solid scientific evidence. Match representations to content, not to a supposed style.",0],["No, it is a stubborn myth","Exactly. No serious study validates styles. Good modules use useful representations for everyone.",1]]],
+["To remember, is rereading your course several times best?",[["Yes, rereading anchors it","Rereading creates an illusion of mastery. You recognise, you cannot recall.",0],["No, test yourself","Retrieval practice is the most robust effect: self-testing strengthens memory.",1]]],
+["Should an effective module be as complete as possible?",[["Yes, all the content, nothing missing","Too much information overloads working memory. Complete does not mean effective.",0],["No, the essentials, well sequenced","Manage cognitive load: little at a time, in the right order, with worked examples.",1]]],
+["How long does learner attention last?",[["10 minutes, it is biological","The famous '10 minutes' is a myth. Attention varies with engagement and task.",0],["It depends on what they do","Deciding, predicting, erring revives attention far better than a timer.",1]]],
+["Should mistakes be avoided during training?",[["Yes, mistakes discourage","Mistakes followed by feedback drive learning, they are not failures.",0],["No, guided error teaches","Erring then understanding why leaves lasting traces. That is the heart of my simulations.",1]]],
+["Is a final quiz enough to assess learning?",[["Yes, final score = proof","A final quiz measures immediate recognition, not transfer to real situations.",0],["No, you need decision situations","Assessment means watching learners decide in near-real contexts.",1]]],
+["Cramming everything the night before, effective?",[["Yes, if focused","Cramming evaporates. Memory loves spacing.",0],["No, spaced beats massed","Spaced retrieval over time multiplies long-term retention.",1]]],
+["Can AI design a module on its own?",[["Yes, it generates everything in minutes","It generates content, not instructional design: objectives, sequencing and feedback remain human.",0],["No, it assists, the expert decides","My method: AI proposes variants, I verify, storyboard and guarantee pedagogical coherence.",1]]]]}};
+let lang='fr',i=0,score=0,ans=[];
+const app=document.getElementById('app'),head=document.getElementById('head'),foot=document.getElementById('foot');
+function setLang(l){lang=l;i=0;score=0;ans=[];render();}
+function render(){const t=T[lang];
+head.innerHTML=`<h1>${t.title}</h1><p class="lead">${t.lead}</p>`;
+if(i>=t.steps.length){app.innerHTML=`<p class="tag">${score}/${t.steps.length}</p><h2 style="font-size:36px">${t.conclTitle}</h2><p class="lead">${t.concl}</p><button onclick="i=0;score=0;ans=[];render()">${t.replay}</button>`;
+foot.innerHTML=`<a class="cta" href="${lang==='fr'?'cv-stephanie-amsellem-fr.pdf':'cv-stephanie-amsellem-en.pdf'}" target="_blank" rel="noopener">${t.cta}</a><a class="cta" href="mailto:stephanie.partouche.amsellem@gmail.com">${lang==='fr'?'Me contacter':'Contact me'}</a>`;return;}
+foot.innerHTML='';const s=t.steps[i];
+app.innerHTML=`<div class="progress"><div style="width:${i/t.steps.length*100}%"></div></div><p class="tag" style="margin-top:18px">${t.challenge} ${i+1} / ${t.steps.length}</p><h2 style="font-size:25px;line-height:1.4">${s[0]}</h2>`+s[1].map((o,j)=>[o,j]).sort((a,b)=>([0,1,1,0,1,0,0,1][i]?b[1]-a[1]:a[1]-b[1])).map(([o,j])=>[o,j]).sort((a,b)=>([0,1,1,0,1,0,0,1][i]?b[1]-a[1]:a[1]-b[1])).map(([o,j])=>`<button onclick="pick(${j})">${o[0]}</button>`).join('')+'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">'+(i>0?'<button onclick="i--;render()">'+(lang==='fr'?'← Revenir en arrière':'← Back')+'</button>':'')+'<button onclick="i=0;score=0;ans=[];render()">'+(lang==='fr'?'↺ Retour au début':'↺ Back to start')+'</button></div>';}
+let AC;function beep(good){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=good?[523,659,784]:[220,185];notes.forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,AC.currentTime+k*.14);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+k*.14+.35);o.connect(g).connect(AC.destination);o.start(AC.currentTime+k*.14);o.stop(AC.currentTime+k*.14+.4);});}catch(e){}}
+function pick(j){const t=T[lang],o=t.steps[i][1][j];ans[i]=o[2];score=ans.reduce((a,b)=>a+(b||0),0);beep(o[2]===1);
+const good=o[2]===1,fr=lang==='fr';
+app.innerHTML=`<div style="border-radius:16px;padding:22px;background:${good?'#e2f5e9':'#fde8e0'};border:2px solid ${good?'#1e9e62':'#e0653a'}"><p style="font-size:26px;margin:0 0 10px">${good?'✅ '+(fr?'Bonne réponse !':'Correct!'):'❌'}</p><p style="font-size:18px;line-height:1.6;margin:0">${o[1]}</p></div><button onclick="i++;render()">${t.cont}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button>`;}
+render();
+</script></body></html>
