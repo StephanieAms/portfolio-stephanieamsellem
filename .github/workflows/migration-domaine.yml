@@ -57,7 +57,7 @@ jobs:
               'https://idees-recues-stephanieamsellem.netlify.app/': '/quiz/',
               'https://idees-recues-stephanieamsellem.netlify.app': '/quiz/',
           }
-          lecteur = '<div class="video-carte"><video controls preload="metadata" poster="capture-affiche-video-choisie-visuel4.jpg" style="width:100%;height:100%;display:block;background:#000;object-fit:cover" src="video/presentationcvok-web.mp4"></video></div>'
+          lecteur = '<div style="position:relative;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(13,44,82,.20);aspect-ratio:16/9;max-height:600px;background:#0d2c52"><video controls preload="metadata" poster="capture-affiche-video-choisie-visuel4.jpg" style="width:100%;height:100%;display:block;background:#000;object-fit:cover" src="video/presentationcvok-web.mp4"></video></div>'
           for page in root.rglob('*.html'):
               if 'agent-ia' in page.parts: continue
               texte = page.read_text(encoding='utf-8', errors='ignore')
@@ -65,8 +65,11 @@ jobs:
               texte = texte.replace(ancienne, nouvelle)
               for ext, interne in liens.items():
                   texte = texte.replace(ext, interne)
-              texte = re.sub(r'<a[^>]*class="video-carte"[^>]*>.*?</a>', lecteur, texte, flags=re.S)
+              texte = re.sub(r'<a[^>]*class="video-hero"[^>]*>.*?</a>', lecteur, texte, flags=re.S)
               texte = re.sub(r'https://www\.dropbox\.com/[^" ]*presentationcvok[^" ]*', 'video/presentationcvok-web.mp4', texte)
+              texte = texte.replace('Dropbox', 'le service externe')
+              if 'netlify.app' in texte: print('reste netlify dans', page)
+              if 'dropbox' in texte.lower(): print('reste dropbox dans', page)
               if texte != avant:
                   page.write_text(texte, encoding='utf-8')
                   print('corrige', page)
