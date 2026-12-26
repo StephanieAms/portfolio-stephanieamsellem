@@ -262,7 +262,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--or2);outline-offset
         <li><b>4</b> Gérer une nouvelle difficulté</li>
         <li><b>5</b> Transmettre l’incident</li>
       </ol>
-      <p class="sig" style="margin-top:16px">Conception pédagogique — Stéphanie Amsellem<small>Ingénieure pédagogique, spécialisée en remédiation cognitive et IA</small></p>
+      <p class="sig" style="margin-top:16px">Conception pédagogique — Stéphanie Amsellem<small>Ingénieure et conceptrice pédagogique, spécialisée en remédiation cognitive et IA</small></p>
     </aside>
   </div>
 </section>
@@ -1071,7 +1071,7 @@ function afficherDebrief(){
   "<button class='btn ghost' id='btn-recruteur-debrief'>Le regard du recruteur</button></div>"+
   "<div class='signature'><p class='phrase'>« Elle pourrait réaliser ma formation. »</p>"+
   "<p>Scénarisation complexe, pédagogie pour adultes, arborescences à conséquences, information cachée qui ne se révèle qu’à la bonne question, remédiation personnalisée au point de bascule : cette simulation est un échantillon de ce que je conçois pour les entreprises.</p>"+
-  "<p class='nom'>Stéphanie Amsellem<small>Ingénieure pédagogique, spécialisée en remédiation cognitive et IA</small></p><p style='margin-top:18px'><a href='cv-stephanie-amsellem.pdf' target='_blank' rel='noopener'><img src='miniature-cv.jpg' alt='CV de Stéphanie Amsellem' style='max-width:220px;width:100%;border-radius:10px;border:1px solid #c49a52'></a></p><p><a class='btn' style='display:inline-block;text-decoration:none' href='cv-stephanie-amsellem.pdf' target='_blank' rel='noopener'>Voir mon CV</a> <a class='btn vert' style='display:inline-block;text-decoration:none' href='mailto:stephanie.partouche.amsellem@gmail.com'>Me contacter</a></p></div>";
+  "<p class='nom'>Stéphanie Amsellem<small>Ingénieure et conceptrice pédagogique, spécialisée en remédiation cognitive et IA</small></p><p style='margin-top:18px'><a href='cv-stephanie-amsellem.pdf' target='_blank' rel='noopener'><img src='miniature-cv.jpg' alt='CV de Stéphanie Amsellem' style='max-width:220px;width:100%;border-radius:10px;border:1px solid #c49a52'></a></p><p><a class='btn' style='display:inline-block;text-decoration:none' href='cv-stephanie-amsellem.pdf' target='_blank' rel='noopener'>Voir mon CV</a> <a class='btn vert' style='display:inline-block;text-decoration:none' href='mailto:stephanie.partouche.amsellem@gmail.com'>Me contacter</a></p></div>";
  $("btn-pivot").onclick=function(){
   if(!pivot||!pivot.avant)return;
   S=clone(pivot.avant);
@@ -1099,7 +1099,7 @@ function telechargerCompteRendu(){
  COMP_DEF.forEach(function(c){lignes.push(c.t+" : "+clamp(S.scores[c.k])+" %")});
  lignes.push("","CE QUE VOUS AURIEZ PU ENVISAGER");
  alternatives().forEach(function(a){lignes.push("- "+a)});
- lignes.push("","Conception pédagogique : Stéphanie Amsellem, ingénieure pédagogique spécialisée en remédiation cognitive et IA.");
+ lignes.push("","Conception pédagogique : Stéphanie Amsellem, ingénieure et conceptrice pédagogique spécialisée en remédiation cognitive et IA.");
  var blob=new Blob([lignes.join("\n")],{type:"text/plain;charset=utf-8"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="la-chambre-407-compte-rendu.txt";document.body.appendChild(a);a.click();
@@ -1127,7 +1127,7 @@ function ouvrirRecruteur(){
  "<tr><td>Gérer une nouvelle difficulté</td><td>Adaptabilité</td><td>Horaire avancé, plan à réorganiser</td></tr>"+
  "<tr><td>Transmettre l’incident</td><td>Traçabilité professionnelle</td><td>Note à composer, discrétion évaluée</td></tr></table>"+
  "<p style='line-height:1.65;color:var(--doux)'>Ce format se transpose à vos métiers : accueil, vente, soin, management, relation client. Même exigence : une situation vraie, des décisions qui comptent, un débriefing qui fait progresser.</p>"+
- "<p style='font-weight:800'>Stéphanie Amsellem — <span style='color:var(--or2)'>ingénieure pédagogique, spécialisée en remédiation cognitive et IA</span></p>",true);
+ "<p style='font-weight:800'>Stéphanie Amsellem — <span style='color:var(--or2)'>ingénieure et conceptrice pédagogique, spécialisée en remédiation cognitive et IA</span></p>",true);
 }
 
 /* ================= NAVIGATION ================= */
