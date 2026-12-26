@@ -29,6 +29,20 @@ jobs:
               if cible.exists(): shutil.rmtree(cible)
               shutil.copytree(tmp, cible, ignore=shutil.ignore_patterns('.git','.github','netlify.toml','README.md','.gitignore'))
               print('copie', repo, '->', dest)
+              # Chemins absolus /module/, /img/... : les prefixer par le sous-dossier du projet
+              for page in cible.rglob('*'):
+                  if page.suffix.lower() not in ('.html','.css','.js'): continue
+                  texte = page.read_text(encoding='utf-8', errors='ignore')
+                  avant = texte
+                  texte = re.sub(r'((?:href|src|action)=["\'])/(?![/"\'])', r'\g<1>/' + dest + '/', texte)
+                  texte = re.sub(r'url\(\s*/(?![/\s])', 'url(/' + dest + '/', texte)
+                  texte = re.sub(r"(fetch\(\s*[\"'])/(?![/\"'])", r'\g<1>/' + dest + '/', texte)
+                  texte = texte.replace('/' + dest + '/' + dest + '/', '/' + dest + '/')
+                  texte = texte.replace('/' + dest + '/portefolio', '/portefolio')
+                  texte = texte.replace('/' + dest + '/portfolio', '/portfolio')
+                  if texte != avant:
+                      page.write_text(texte, encoding='utf-8')
+                      print('chemins corriges', page)
           agent = root / 'agent-ia'
           if agent.exists(): shutil.rmtree(agent)
           agent.mkdir()
