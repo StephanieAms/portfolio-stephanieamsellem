@@ -63,10 +63,10 @@ jobs:
           video = video_dir / 'presentationcvok-web.mp4'
           url = 'https://www.dropbox.com/scl/fi/ln80wgw24yi756rc8lbtz/presentationcvok-web.mp4?rlkey=75ijdjd5rzppqxjdegf94qn7l&st=vwb7k5ng&dl=1'
           subprocess.run(['curl','-L','--fail','-o',str(video),url], check=True)
-          for motif, cible_cv in [('CV-Stephanie-Amsellem-FR*.pdf','cv-stephanie-amsellem-fr.pdf'),('CV-Stephanie-Amsellem-EN*.pdf','cv-stephanie-amsellem-en.pdf')]:
+          for motif in ['CV-*.pdf','cv-*.pdf','cv-*.html','cv-*.doc']:
               for f in sorted(root.glob(motif)):
-                  shutil.copy(f, root / cible_cv)
-                  print('cv copie', f, cible_cv)
+                  print(f)
+                  f.unlink(); print('cv supprime', f)
           anciennes = ["Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks.","Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !","Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."]
           nouvelle = "Je transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
           liens = {'https://bonatirerstephanieamsellemportefolio.netlify.app/':'/bon-a-tirer/','https://bonatirerstephanieamsellemportefolio.netlify.app':'/bon-a-tirer/','https://la-chambre-407-stephanieamsellem.netlify.app/':'/chambre-407/','https://la-chambre-407-stephanieamsellem.netlify.app':'/chambre-407/','https://chambre407-agentia-stephanieamsellem.netlify.app/':'/agent-ia/','https://chambre407-agentia-stephanieamsellem.netlify.app':'/agent-ia/','https://idees-recues-stephanieamsellem.netlify.app/':'/quiz/','https://idees-recues-stephanieamsellem.netlify.app':'/quiz/','https://portfolio-stephanieamsellem.netlify.app/':'https://stephanieamsellem.com/portfolio','https://stephanieams.github.io/bon-a-tirer/':'https://stephanieamsellem.com/bon-a-tirer/','https://stephanieams.github.io/la-chambre-407/':'https://stephanieamsellem.com/chambre-407/','https://stephanieams.github.io/agent-ia-bat/':'https://stephanieamsellem.com/agent-ia/','https://stephanieams.github.io/quiz-idees-recues/':'https://stephanieamsellem.com/quiz/'}
@@ -85,7 +85,7 @@ jobs:
               texte = re.sub(r'<a[^>]*class="video-hero"[^>]*>.*?</a>', lecteur, texte, flags=re.S)
               texte = texte.replace('<div style="position:relative;border-radius:20px', '<div id="video" style="position:relative;border-radius:20px')
               texte = re.sub(r'https://www\.dropbox\.com/[^" ]*presentationcvok[^" ]*', 'video/presentationcvok-web.mp4', texte)
-              texte = texte.replace('Dropbox', 'le service externe').replace('/cv-stephanie-amsellem-fr.pdf','/CV-Stephanie-Amsellem-FR-bandeau-bordeau-clair.pdf').replace('/cv-stephanie-amsellem-en.pdf','/CV-Stephanie-Amsellem-EN-bandeau-bordeau-clair.pdf')
+              texte = re.sub(r'\s*·\s*<a[^>]*href="[^"]*cv[^"]*"[^>]*>CV (?:FR|EN)</a>', '', texte, flags=re.I); texte = texte.replace('Dropbox', 'le service externe')
               if page.name in ('index.html','portfolio.html','portefolio.html','maquette-b-video.html') and 'cv-stephanie-amsellem-fr.pdf' not in texte:
                   texte = re.sub(r'(<a[^>]*linkedin\.com/in/stephanie-amsellem[^>]*>.*?</a>)', r'\g<1>' + boutons_cv, texte, count=1, flags=re.S|re.I)
               if texte != avant: page.write_text(texte, encoding='utf-8')
