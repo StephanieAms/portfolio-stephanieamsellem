@@ -67,7 +67,7 @@ jobs:
               "Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks.",
               "Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !",
           ]
-          nouvelle = "Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
+          anciennes.append("Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."); nouvelle = "Je transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
           liens = {
               'https://bonatirerstephanieamsellemportefolio.netlify.app/': '/bon-a-tirer/',
               'https://bonatirerstephanieamsellemportefolio.netlify.app': '/bon-a-tirer/',
