@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a7fc2de6-ed3f-49f3-b979-17e6bda0cf9e
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4:00 avant la presse · Bon à tirer</title>
+<style>
+@font-face{font-family:"Plex Sans";src:url(fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(fonts/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url(fonts/plex-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--papier:#FBFBF8;--encre:#141414;--gris:#5E5E5A;--filet:#D6D5CF;--verm:#D23F1C;--verm-txt:#B8340F;--vert:#2F6B4F;--mono:"Plex Mono",ui-monospace,monospace;--sans:"Plex Sans",system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0E0E0D;color:var(--encre);font:16px/1.45 var(--sans);min-height:100%}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:2px solid #FF7A55;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* HUD */
+.hud{display:flex;align-items:center;gap:1.2rem;padding:.55rem 1rem;background:var(--encre);color:var(--papier);font-family:var(--mono);font-size:.8rem;flex-wrap:wrap}
+.hud .titre{font-weight:500;margin-right:auto;letter-spacing:.02em}
+#chrono{font-size:1.35rem;font-weight:500;min-width:4.2ch}
+#chrono.urgent{color:#FF7A55;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.jetons{display:flex;align-items:center;gap:.4rem}
+.jetons i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:#E8B23A;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.code{display:flex;gap:.25rem}
+.code span{width:1.6rem;height:1.9rem;border:1px solid #555;display:grid;place-items:center;font-size:1rem;background:#1F1F1D;transition:transform .35s,background .35s}
+.code span.on{background:var(--verm);border-color:var(--verm);color:#fff;transform:rotateX(360deg)}
+.hud button{background:none;border:1px solid #555;color:var(--papier);min-height:32px;min-width:32px;padding:.2rem .6rem;font-family:var(--mono);font-size:.78rem}
+.hud button:hover{border-color:var(--papier)}
+.hud button[aria-pressed=true]{background:var(--papier);color:var(--encre)}
+/* scène */
+.cadre{display:flex;justify-content:center}
+.scene{position:relative;width:min(100vw,calc((100vh - 52px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#222}
+.scene>img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}
+.scene.sombre>img.fond{filter:brightness(.55) saturate(.8)}
+.scene.froid>img.fond{filter:grayscale(.7) brightness(.6) contrast(1.1)}
+.calque{position:absolute;inset:0}
+.calque[hidden]{display:none}
+/* titre */
+.ouverture{position:absolute;left:5cqw;bottom:6cqw;max-width:52cqw;color:#fff}
+.ouverture .etiq{font-family:var(--mono);font-size:max(.7rem,1.05cqw);letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.ouverture h1{font-size:clamp(2rem,7cqw,6rem);line-height:.95;letter-spacing:-.03em;margin:.4rem 0 1rem;font-weight:600}
+.ouverture h1 b{color:#FF7A55;font-weight:600}
+.ouverture p{font-size:max(.9rem,1.5cqw);margin:0 0 1.4rem;max-width:40em}
+.voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,9,.82) 0%,rgba(10,10,9,.55) 45%,rgba(10,10,9,0) 75%)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:46px;padding:.65rem 1.2rem;background:var(--verm-txt);border:0;color:#fff;font-weight:500}
+.btn:hover{background:#962A0B}
+.btn.clair{background:var(--papier);color:var(--encre)}
+.btn.clair:hover{background:#fff}
+.btn.ligne{background:transparent;border:1.5px solid currentColor;color:var(--encre);text-decoration:none}
+.btn{text-decoration:none}
+.record{font-family:var(--mono);font-size:max(.72rem,1cqw);margin-top:1rem;opacity:.85}
+/* hub */
+.poste{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;background:rgba(20,20,20,.85);color:#fff;border:1.5px solid #fff;padding:.35rem .7rem .35rem .35rem;font-size:max(.75rem,1.15cqw);min-height:40px;white-space:nowrap;transition:transform .15s}
+.poste:hover{transform:translate(-50%,-50%) scale(1.06);background:var(--verm-txt);border-color:var(--verm-txt)}
+.poste .pastille{width:max(26px,2.3cqw);height:max(26px,2.3cqw);border-radius:50%;background:#fff;color:var(--encre);display:grid;place-items:center;font-family:var(--mono);font-weight:500}
+.poste.fait{background:rgba(47,107,79,.92);border-color:#7FC4A0;pointer-events:none}
+.poste.fait .pastille{background:#7FC4A0}
+.poste.verrou{opacity:.55;pointer-events:none}
+.poste.pupitre.pret{animation:appel 1.2s infinite}
+@keyframes appel{50%{box-shadow:0 0 0 8px rgba(210,63,28,.35)}}
+.consigne{position:absolute;left:2cqw;top:2cqw;background:rgba(20,20,20,.85);color:#fff;font-size:max(.78rem,1.1cqw);padding:.5rem .8rem;max-width:44cqw}
+/* éléments diégétiques */
+.doc{position:absolute;background:#fff;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);font-size:max(.62rem,1.05cqw);padding:1.4cqw 1.6cqw;color:var(--encre)}
+.doc h3{font-size:max(.7rem,1.2cqw);margin:0 0 .6cqw;font-family:var(--mono);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.doc table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:max(.6rem,.95cqw)}
+.doc td{border-top:1px solid var(--filet);padding:.45cqw .3cqw}
+.doc td:first-child{color:var(--gris)}
+.ecran-pao{position:absolute;left:29.6%;top:22.3%;width:25.8%;height:36.6%;background:#2B2B2A;display:flex;flex-direction:column;font-family:var(--mono);font-size:max(.55rem,.8cqw);color:#ddd}
+.ecran-pao .barre{background:#3C3C3A;padding:.3cqw .6cqw}
+.ecran-pao .vue{flex:1;position:relative;overflow:hidden;margin:.6cqw}
+.ecran-pao .vue img{width:100%;height:100%;object-fit:cover}
+.ecran-pao .infos{padding:.3cqw .6cqw .5cqw;line-height:1.5}
+.page{position:absolute;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.35)}
+.page .img{position:absolute;overflow:hidden}
+.page .img img{width:100%;height:100%;object-fit:cover}
+.page .txt{position:absolute;font-family:var(--serif);color:#2A251F;line-height:1.1}
+.page .l{position:absolute;pointer-events:none}
+.l.coupe{border:1px solid #000}
+.l.fp{border:1px dashed var(--verm)}
+.l.secu{border:1px dashed var(--vert)}
+.hachure{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 3px,rgba(210,63,28,.35) 3px 4px)}
+.legende{position:absolute;font-family:var(--mono);font-size:max(.55rem,.8cqw);background:rgba(255,255,255,.92);padding:.2cqw .5cqw;display:flex;gap:1cqw}
+.epreuve{position:absolute;left:6%;top:12%;width:46%;background:#fff;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);padding:2cqw 2.2cqw;font-family:var(--serif);color:#2A251F}
+.epreuve .rub{font:500 max(.55rem,.8cqw) var(--sans);letter-spacing:.2em;color:#7A6A55}
+.epreuve h3{font-size:max(1rem,2.2cqw);font-weight:400;margin:.4cqw 0 1cqw}
+.ligne-ep{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed transparent;padding:.55cqw .3cqw;font:max(.72rem,1.15cqw)/1.35 var(--serif);color:#2A251F;min-height:28px}
+.ligne-ep:hover,.ligne-ep:focus-visible{background:#FFF2CC;border-bottom-color:var(--verm)}
+.ligne-ep[aria-pressed=true]{background:#FBE0D6;border-bottom:1.5px solid var(--verm)}
+/* panneau */
+.panneau{position:absolute;right:2cqw;top:2cqw;bottom:2cqw;width:38cqw;background:var(--papier);padding:2cqw 2.2cqw;overflow:auto;display:flex;flex-direction:column}
+.panneau .etiq{font-family:var(--mono);font-size:max(.65rem,.85cqw);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+.panneau h2{font-size:max(1.05rem,1.9cqw);line-height:1.15;margin:.5cqw 0 1.2cqw;letter-spacing:-.01em}
+.panneau p{font-size:max(.85rem,1.15cqw);margin:0 0 1cqw}
+.opts{display:grid;gap:.6cqw;margin:.6cqw 0 1cqw}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--encre);padding:.8cqw 1cqw;font-size:max(.85rem,1.15cqw);min-height:44px}
+.opt:hover{background:#F0EFEA}
+.opt[aria-pressed=true]{background:var(--encre);color:var(--papier)}
+.mise{border-top:1.5px solid var(--encre);padding-top:1cqw;margin-top:auto}
+.mise[hidden]{display:none}
+.mise .boutons{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin-top:.5cqw}
+.mise button{border:1.5px solid var(--encre);background:#fff;min-height:52px;font-family:var(--mono);font-size:max(.75rem,1cqw);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem}
+.mise button:hover{background:#E8B23A}
+.mise button .pions{display:flex;gap:2px}
+.mise button .pions i{width:.6rem;height:.6rem;border-radius:50%;background:#E8B23A;border:1px solid #9a7316}
+.retour{margin-top:auto;padding-top:1cqw;border-top:1.5px solid var(--encre)}
+.verdict{font-family:var(--mono);font-weight:500;font-size:max(.95rem,1.5cqw)}
+.verdict.ok{color:var(--vert)}.verdict.ko{color:var(--verm-txt)}
+.regle{background:#FBE9E3;padding:.7cqw .9cqw;font-size:max(.8rem,1.05cqw);margin:.6cqw 0 1cqw}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.flash.ok{background:rgba(47,107,79,.35);animation:flash .6s}
+.flash.ko{background:rgba(210,63,28,.4);animation:flash .6s}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.serie{position:absolute;top:2cqw;left:50%;transform:translateX(-50%);background:#E8B23A;color:var(--encre);font-family:var(--mono);font-weight:500;padding:.4cqw 1cqw;font-size:max(.8rem,1.2cqw);opacity:0;transition:opacity .3s}
+.serie.vu{opacity:1}
+/* pupitre */
+.lcd{position:absolute;left:27.2%;top:35.4%;width:17.8%;height:19.6%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:4cqw;letter-spacing:.6cqw;color:#9BE3B4;text-shadow:0 0 1cqw rgba(155,227,180,.7);background:rgba(10,25,15,.55)}
+.clavier{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin:1cqw 0}
+.clavier button{min-height:46px;border:1.5px solid var(--encre);background:#fff;font-family:var(--mono);font-size:max(1rem,1.5cqw)}
+.clavier button:hover{background:#F0EFEA}
+.rappel-code{font-family:var(--mono);font-size:max(.8rem,1.1cqw);color:var(--gris)}
+/* fin */
+.fin{position:absolute;left:4cqw;top:4cqw;bottom:4cqw;width:52cqw;background:var(--papier);padding:2.4cqw 2.6cqw;overflow:auto}
+.fin h2{font-size:max(1.4rem,3cqw);line-height:1.05;margin:.4cqw 0 1cqw;letter-spacing:-.02em}
+.gros{font-family:var(--mono);font-size:max(2rem,5cqw);font-weight:500;line-height:1}
+.gros small{font-size:.35em;color:var(--gris)}
+.nouveau{display:inline-block;background:#E8B23A;font-family:var(--mono);font-size:.75rem;padding:.15rem .5rem;margin-left:.6rem;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--encre);border-bottom:1px solid var(--filet);margin:1.2cqw 0}
+.stats div{padding:.8cqw 0}
+.stats b{display:block;font-family:var(--mono);font-size:max(1.1rem,2cqw);font-weight:500}
+.stats span{font-size:max(.7rem,.9cqw);color:var(--gris)}
+details{border-bottom:1px solid var(--filet);padding:.6cqw 0;font-size:max(.85rem,1.1cqw)}
+summary{cursor:pointer;min-height:30px}
+summary b{font-family:var(--mono);font-weight:500}
+.ok{color:var(--vert)}.ko{color:var(--verm-txt)}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4cqw}
+.poste.actif{animation:appel 1.4s infinite}
+.montage{position:fixed;inset:0;background:rgba(10,10,9,.94);z-index:50;overflow:auto;padding:2rem}
+.montage-in{max-width:1200px;margin:0 auto;color:var(--papier)}
+.montage-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.2rem}
+.montage-tete h2{margin:0 0 .3rem;font-size:1.6rem}
+.montage-tete p{margin:0;opacity:.85}
+.montage-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.montage figure{margin:0}
+.vignette{display:block;padding:0;border:2px solid transparent;background:none;width:100%}
+.vignette:hover{border-color:#FF7A55}
+.vignette img{width:100%;display:block}
+.montage figcaption{font-family:var(--mono);font-size:.8rem;margin-top:.4rem}
+.agrandi{position:fixed;inset:0;background:rgba(10,10,9,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem}
+.agrandi[hidden]{display:none}
+.agrandi img{max-width:100%;max-height:82vh}
+@media (max-width:820px){.montage-grille{grid-template-columns:1fr 1fr}}
+
+@media (max-width:820px){
+  .scene{width:100vw}
+  .panneau,.fin{position:relative;inset:auto;width:auto;margin:0;right:auto;top:auto;bottom:auto;left:auto}
+  .cadre{flex-direction:column}
+  .ouverture{max-width:80cqw}
+  .epreuve{position:relative;left:auto;top:auto;width:auto;box-shadow:none;border-bottom:1px solid var(--filet);padding:1rem}
+  .epreuve h3{font-size:1.3rem}.epreuve .rub{font-size:.7rem}.ligne-ep{font-size:1rem;min-height:44px}
+  .doc{font-size:2.4cqw;padding:2cqw}.doc h3{font-size:2.4cqw}.doc table{font-size:2.2cqw}
+  .ecran-pao{font-size:1.9cqw}.ecran-pao .infos{line-height:1.25}.legende{font-size:2cqw}
+  .consigne{font-size:2.6cqw;max-width:70cqw}
+  #calque .poste{padding:.15rem;min-height:0}#calque .poste .lib{display:none}
+  .liste-postes{display:grid;gap:.4rem;padding:.8rem;background:var(--papier)}
+  .liste-postes .poste{position:static;transform:none;width:100%;font-size:.95rem;min-height:48px}
+  .liste-postes .poste:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hud" role="banner">
+  <span class="titre" data-t="hudTitre"></span>
+  <span class="jetons" aria-live="off"><span class="sr" data-t="jetonsSr"></span><i aria-hidden="true"></i><b id="nbJetons">5</b></span>
+  <span class="code" id="code" aria-label=""><span>·</span><span>·</span><span>·</span><span>·</span></span>
+  <span id="chrono" role="timer" aria-live="off">4:00</span>
+  <button id="bSon" aria-pressed="true" data-t="son"></button>
+  <button id="bLang" lang="en">EN</button>
+</div>
+<div id="annonce" class="sr" aria-live="polite"></div>
+<div class="cadre">
+  <div class="scene" id="scene">
+    <img class="fond" id="fond" src="img/atelier.jpg" alt="">
+    <div class="calque" id="calque"></div>
+    <div class="flash" id="flash"></div>
+    <div class="serie" id="serie" aria-hidden="true"></div>
+  </div>
+  <div id="sous-scene"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ===== SCORM 1.2, inactif hors LMS ===== */
+var API=null;(function(){var w=window,n=0;while(w&&n<10){if(w.API){API=w.API;break}if(w.parent===w)break;w=w.parent;n++}try{API&&API.LMSInitialize("")}catch(e){API=null}})();
+function scorm(pct,ok){if(!API)return;try{API.LMSSetValue("cmi.core.score.min","0");API.LMSSetValue("cmi.core.score.max","100");API.LMSSetValue("cmi.core.score.raw",String(pct));API.LMSSetValue("cmi.core.lesson_status",ok?"passed":"failed");API.LMSCommit("")}catch(e){}}
+addEventListener("beforeunload",function(){try{API&&API.LMSFinish("")}catch(e){}});
+
+/* ===== Textes ===== */
+var T={
+fr:{hudTitre:"Bon à tirer · Imprimerie Sorel",jetonsSr:"Jetons :",son:"Son",codeSr:"Code de blocage",
+ etiq:"Simulation · 4 minutes",titre:'4:00 avant <b>la presse.</b>',
+ intro:"Vous arrivez à l'atelier ce matin, avant tout le monde. Le catalogue de Maison Ferrand part en impression dans 4 minutes : 8 000 exemplaires, et personne n'a encore contrôlé le fichier. Votre mission : vérifier chaque poste et repérer les erreurs avant le lancement. Tout repose sur vous et sur votre expertise.",intro2:"Misez vos jetons sur chaque réponse : plus vous êtes sûr·e, plus vous gagnez, ou perdez.",
+ go:"Prendre le poste",record:"Record : ",pts:" pts",
+ consigne:"Suivez l'ordre des postes : chacun s'ouvre quand le précédent est résolu. Chaque poste résolu vous donne un chiffre du code du pupitre.",
+ postes:{bureau:"Bureau · format",pao:"PAO · résolution",table:"Table lumineuse · fonds perdus",relecture:"Relecture · contenu",pupitre:"Pupitre de la presse"},
+ miseTitre:"Votre certitude ?",mise:["Je doute","Plutôt sûr·e","Certain·e"],
+ juste:"Juste",faux:"Erreur",gagne:"+{n} jeton(s)",perdu:"−{n} jeton(s) · −15 s",indice:"Indice",reessayer:"Choisissez une autre réponse et misez à nouveau.",premier:"Du premier coup",comparer:"Comparer avec les diapositives d'origine",compTitre:"Le support d'origine : 6 diapositives",compTexte:"Voici le PowerPoint que ce jeu remplace. Chaque poste reprend une diapositive. Cliquez pour agrandir.",fermer:"Fermer",telecharger:"Télécharger le PowerPoint d'origine (.pptx)",remplace:"remplace la diapositive",chiffre:"Chiffre obtenu : ",
+ continuer:"Retour à l'atelier",serie:"Série de 3 · +2 jetons",
+ pupTitre:"Saisissez le code de blocage",pupTexte:"Vos chiffres, dans l'ordre de l'atelier : ",effacer:"Effacer",valider:"OK",codeFaux:"Code incorrect · −10 s",
+ decTitre:"Presse bloquée. Que faites-vous du dossier ?",decQ:"D'après vos vérifications :",
+ dec:{client:"Renvoyer au client avec la liste des corrections",lancer:"Débloquer et lancer l'impression",resp:"Appeler le responsable de fabrication"},
+ finOkT:"Le bon tirage, au bon moment.",finKoT:"8 000 catalogues à refaire.",finTempsT:"10:00. La presse a démarré.",
+ finOk:"Votre décision protège le client et l'imprimerie.",finKo:"La décision finale ne correspond pas à l'état réel du dossier.",finTemps:"Le temps a manqué : le fichier part tel quel en impression.",
+ score:"Score",temps:"Temps restant",calib:"Mises « certain·e » justes",
+ lecture:{sur:"Vous avez misé gros sur une réponse fausse. En atelier, c'est l'erreur que personne ne questionne : revoyez ce point d'abord.",doute:"Vous avez souvent douté de réponses justes. Vos contrôles sont fiables : osez trancher.",cal:"Votre certitude suit vos résultats : vous savez quand vous savez."},
+ detail:"Revoir chaque vérification",rejouer:"Rejouer · nouveaux dossiers",battre:"Battre mon record",nouveau:"Nouveau record",
+ decRegle:"Défaut dans le fichier : renvoi au client avec une liste écrite. Doute réel ou litige : responsable. Aucun défaut : lancement.",
+ votreRep:"Votre réponse : ",bonneRep:"Bonne réponse : ",aucun:"aucune (temps écoulé)"},
+en:{hudTitre:"Press proof · Sorel Printing",jetonsSr:"Tokens:",son:"Sound",codeSr:"Lock code",
+ etiq:"Simulation · 4 minutes",titre:'4:00 before <b>the press.</b>',
+ intro:"You arrive at the workshop this morning, before anyone else. Maison Ferrand's catalogue goes to press in 4 minutes: 8,000 copies, and nobody has checked the file yet. Your mission: inspect each station and catch the errors before the run starts. It all rests on you and your expertise.",intro2:"Bet your tokens on each answer: the surer you are, the more you win, or lose.",
+ go:"Start your shift",record:"Best: ",pts:" pts",
+ consigne:"Follow the stations in order: each one opens once the previous one is solved. Each solved station gives you one digit of the control panel code.",
+ postes:{bureau:"Office · format",pao:"Prepress · resolution",table:"Light table · bleed",relecture:"Proofreading · content",pupitre:"Press control panel"},
+ miseTitre:"How sure are you?",mise:["Not sure","Fairly sure","Certain"],
+ juste:"Correct",faux:"Wrong",gagne:"+{n} token(s)",perdu:"−{n} token(s) · −15 s",indice:"Hint",reessayer:"Pick another answer and bet again.",premier:"First try",comparer:"Compare with the original slides",compTitre:"The original deck: 6 slides",compTexte:"This is the PowerPoint the game replaces (in French). Each station draws on one slide. Click to enlarge.",fermer:"Close",telecharger:"Download the original PowerPoint (.pptx, in French)",remplace:"replaces slide",chiffre:"Digit unlocked: ",
+ continuer:"Back to the workshop",serie:"3 in a row · +2 tokens",
+ pupTitre:"Enter the lock code",pupTexte:"Your digits, in workshop order: ",effacer:"Clear",valider:"OK",codeFaux:"Wrong code · −10 s",
+ decTitre:"Press locked. What do you do with the job?",decQ:"Based on your checks:",
+ dec:{client:"Send it back to the client with a list of corrections",lancer:"Unlock and run the print job",resp:"Call the production manager"},
+ finOkT:"The right print run, right on time.",finKoT:"8,000 catalogues to reprint.",finTempsT:"10:00. The press has started.",
+ finOk:"Your decision protects both the client and the print shop.",finKo:"Your final decision does not match the real state of the file.",finTemps:"You ran out of time: the file goes to press as it is.",
+ score:"Score",temps:"Time left",calib:"“Certain” bets that were right",
+ lecture:{sur:"You bet big on a wrong answer. On the shop floor, that's the error nobody questions: review it first.",doute:"You often doubted correct answers. Your checks are reliable: trust them.",cal:"Your confidence matches your results: you know when you know."},
+ detail:"Review each check",rejouer:"Play again · new files",battre:"Beat my record",nouveau:"New record",
+ decRegle:"Defect in the file: send it back to the client with a written list. Real doubt or dispute: manager. No defect: print.",
+ votreRep:"Your answer: ",bonneRep:"Correct answer: ",aucun:"none (time ran out)"}
+};
+
+/* ===== Réserve de vérifications ===== */
+// défaut:true si le dossier contient un vrai problème
+var POOL={
+bureau:[
+ {id:"b1",defaut:true,bc:["A4 · 210 × 297 mm","216 × 303 mm (3 mm)","16"],pdf:["215,9 × 279,4 mm","16"],pdfEn:["215.9 × 279.4 mm","16"],
+  fr:{i:"Comparez la largeur et la hauteur du PDF avec le format attendu, ligne par ligne.",q:"Le fichier correspond-il au bon de commande ?",o:["Oui, il est conforme","Non : format US Letter","Non : il manque seulement les fonds perdus"],r:1,e:"215,9 × 279,4 mm, c'est le format US Letter. Le client a utilisé un modèle américain : ni la largeur ni la hauteur ne correspondent à l'A4.",g:"Comparez les propriétés du PDF au bon de commande avant d'ouvrir les pages."},
+  en:{i:"Compare the PDF's width and height with the expected size, line by line.",q:"Does the file match the order form?",o:["Yes, it matches","No: US Letter size","No: only the bleed is missing"],r:1,e:"215.9 × 279.4 mm is US Letter. The client used an American template: neither width nor height matches A4.",g:"Compare the PDF properties with the order form before opening the pages."}},
+ {id:"b2",defaut:false,bc:["A5 · 148 × 210 mm","154 × 216 mm (3 mm)","24"],pdf:["154 × 216 mm","24"],pdfEn:["154 × 216 mm","24"],
+  fr:{i:"Un fichier avec fonds perdus est plus grand que le format fini. De combien de millimètres ?",q:"Le fichier correspond-il au bon de commande ?",o:["Oui, il est conforme","Non : il est trop grand","Non : il est trop petit"],r:0,e:"154 × 216 mm, c'est l'A5 plus 3 mm de fonds perdus de chaque côté. Le fichier est exactement celui attendu.",g:"Format du fichier = format fini + 6 mm. Plus grand ne veut pas dire faux."},
+  en:{i:"A file with bleed is larger than the trim size. By how many millimetres?",q:"Does the file match the order form?",o:["Yes, it matches","No: it's too large","No: it's too small"],r:0,e:"154 × 216 mm is A5 plus 3 mm bleed on each side. The file is exactly what was expected.",g:"File size = trim size + 6 mm. Larger does not mean wrong."}},
+ {id:"b3",defaut:true,bc:["A4 · 210 × 297 mm","216 × 303 mm (3 mm)","16"],pdf:["216 × 303 mm","15"],pdfEn:["216 × 303 mm","15"],
+  fr:{i:"Regardez le nombre de pages. Comment se plie un catalogue agrafé ?",q:"Le fichier correspond-il au bon de commande ?",o:["Oui, il est conforme","Non : le format est faux","Non : 15 pages, impossible en dos piqué"],r:2,e:"Un catalogue piqué se plie en cahiers de 4 pages. 15 pages, c'est une page manquante, sans doute une page blanche oubliée.",g:"En dos piqué, le nombre de pages est toujours un multiple de 4."},
+  en:{i:"Look at the page count. How is a stapled catalogue folded?",q:"Does the file match the order form?",o:["Yes, it matches","No: wrong size","No: 15 pages can't be saddle-stitched"],r:2,e:"A saddle-stitched catalogue is folded in 4-page sections. 15 pages means one page is missing, probably a forgotten blank page.",g:"For saddle stitching, the page count is always a multiple of 4."}}
+],
+pao:[
+ {id:"p1",defaut:true,img:"img/lin-argile-basse.jpg",px:"520 × 390 px",taille:"138 mm",meta:"72",
+  fr:{i:"Divisez les pixels par la largeur imprimée en pouces (mm ÷ 25,4).",q:"Cette photo peut-elle partir en impression offset ?",o:["Oui, environ 300 ppp","Non, environ 96 ppp","Limite, environ 190 ppp, à tolérer"],r:1,e:"520 px ÷ (138 mm ÷ 25,4) ≈ 96 ppp. Très loin des 250 ppp minimum : le lin deviendra une mosaïque floue.",g:"Résolution effective = pixels ÷ taille imprimée en pouces. Visez 300 ppp, jamais moins de 250."},
+  en:{i:"Divide the pixels by the printed width in inches (mm ÷ 25.4).",q:"Can this photo go to offset print?",o:["Yes, about 300 ppi","No, about 96 ppi","Borderline, about 190 ppi, acceptable"],r:1,e:"520 px ÷ (138 mm ÷ 25.4) ≈ 96 ppi. Far below the 250 ppi minimum: the linen will print as a blurry mosaic.",g:"Effective resolution = pixels ÷ printed size in inches. Aim for 300 ppi, never below 250."}},
+ {id:"p2",defaut:false,img:"img/lin-sauge.jpg",px:"2 480 × 1 395 px",taille:"210 mm",meta:"72",
+  fr:{i:"La résolution inscrite dans le fichier compte-t-elle vraiment ? Calculez avec les pixels et la taille imprimée.",q:"Cette photo peut-elle partir en impression offset ?",o:["Non : les propriétés indiquent 72 ppp","Oui : environ 300 ppp à cette taille","Non : environ 150 ppp"],r:1,e:"2 480 px ÷ (210 mm ÷ 25,4) = 300 ppp. Les « 72 ppp » des propriétés ne veulent rien dire tant qu'on ignore la taille d'impression.",g:"Seule compte la résolution à la taille imprimée, pas la valeur inscrite dans le fichier."},
+  en:{i:"Does the stored resolution really matter? Work it out from the pixels and the printed size.",q:"Can this photo go to offset print?",o:["No: properties say 72 ppi","Yes: about 300 ppi at this size","No: about 150 ppi"],r:1,e:"2,480 px ÷ (210 mm ÷ 25.4) = 300 ppi. The “72 ppi” in the properties means nothing until you know the printed size.",g:"Only the resolution at printed size counts, not the value stored in the file."}},
+ {id:"p3",defaut:true,img:"img/lin-argile-basse.jpg",px:"600 × 400 px",taille:"150 mm",meta:"300",
+  fr:{i:"Ne vous fiez pas à la résolution inscrite : divisez les pixels par la largeur imprimée en pouces.",q:"Cette photo peut-elle partir en impression offset ?",o:["Oui : les propriétés indiquent 300 ppp","Non : environ 100 ppp à cette taille","Oui : environ 260 ppp"],r:1,e:"600 px ÷ (150 mm ÷ 25,4) ≈ 102 ppp. Le « 300 ppp » affiché est trompeur : l'image est trop petite pour cette taille.",g:"Ne vous fiez jamais à la résolution inscrite : calculez-la à la taille imprimée."},
+  en:{i:"Don't trust the stored resolution: divide the pixels by the printed width in inches.",q:"Can this photo go to offset print?",o:["Yes: properties say 300 ppi","No: about 100 ppi at this size","Yes: about 260 ppi"],r:1,e:"600 px ÷ (150 mm ÷ 25.4) ≈ 102 ppi. The “300 ppi” shown is misleading: the image is too small for this size.",g:"Never trust the stored resolution: calculate it at printed size."}}
+],
+table:[
+ {id:"t1",defaut:true,cas:"sansfp",
+  fr:{i:"Regardez la zone hachurée rouge : la photo la remplit-elle ?",q:"Les repères sont posés sur la couverture. Votre constat ?",o:["Fonds perdus manquants","Texte hors zone de sécurité","Conforme"],r:0,e:"La zone hachurée reste blanche : la photo s'arrête au trait de coupe. Au massicot, un filet blanc apparaîtra sur une partie du tirage.",g:"Tout ce qui touche un bord doit dépasser de 3 mm au-delà du trait de coupe."},
+  en:{i:"Look at the red hatched area: does the photo fill it?",q:"The marks are laid on the cover. What do you see?",o:["Missing bleed","Text outside the safe zone","Compliant"],r:0,e:"The hatched area stays white: the photo stops at the trim line. When trimmed, a white edge will show on part of the run.",g:"Anything touching an edge must extend 3 mm past the trim line."}},
+ {id:"t2",defaut:true,cas:"texte",
+  fr:{i:"Regardez la ligne verte : le titre reste-t-il à l'intérieur ?",q:"Les repères sont posés sur la couverture. Votre constat ?",o:["Fonds perdus manquants","Texte hors zone de sécurité","Conforme"],r:1,e:"La photo déborde bien, mais le titre touche presque le trait de coupe, hors de la zone verte. Il risque d'être rogné.",g:"Aucun texte important à moins de 5 mm du bord fini."},
+  en:{i:"Look at the green line: does the title stay inside it?",q:"The marks are laid on the cover. What do you see?",o:["Missing bleed","Text outside the safe zone","Compliant"],r:1,e:"The photo bleeds correctly, but the title almost touches the trim line, outside the green zone. It may be cut off.",g:"No important text within 5 mm of the trimmed edge."}},
+ {id:"t3",defaut:false,cas:"ok",
+  fr:{i:"Vérifiez la zone hachurée, puis la ligne verte. Y a-t-il vraiment un défaut ?",q:"Les repères sont posés sur la couverture. Votre constat ?",o:["Fonds perdus manquants","Texte hors zone de sécurité","Conforme"],r:2,e:"La photo remplit la zone hachurée et le titre reste dans la zone verte. Rien à signaler.",g:"Un bon contrôle sait aussi dire « conforme » sans chercher un défaut à tout prix."},
+  en:{i:"Check the hatched area, then the green line. Is there really a defect?",q:"The marks are laid on the cover. What do you see?",o:["Missing bleed","Text outside the safe zone","Compliant"],r:2,e:"The photo fills the hatched area and the title stays inside the green zone. Nothing to report.",g:"A good check can also say “compliant” without hunting for a defect."}}
+],
+relecture:[
+ {id:"r1",defaut:true,
+  fr:{i:"Relisez les dates : chaque mois a-t-il ce nombre de jours ?",rub:"OFFRE DE LANCEMENT",h:"−20 % sur le lin lavé",l:["Une remise valable sur toute la collection.","Du 15 mars au 31 avril 2027, en boutique et en ligne.","Hors articles déjà remisés.","Dans la limite des stocks disponibles."],r:1,e:"Avril compte 30 jours. Aucun contrôle automatique ne lit ce genre d'erreur : seul un œil humain la voit.",g:"Relisez toujours les dates, les prix et les conditions d'une offre."},
+  en:{i:"Reread the dates: does every month have that many days?",rub:"LAUNCH OFFER",h:"20% off washed linen",l:["A discount on the whole collection.","From March 15 to April 31, 2027, in store and online.","Excludes items already on sale.","While stocks last."],r:1,e:"April has 30 days. No automatic check reads this kind of error: only a human eye catches it.",g:"Always proofread the dates, prices and conditions of an offer."}},
+ {id:"r2",defaut:true,
+  fr:{i:"Comptez les chiffres du numéro de téléphone.",rub:"NOUS CONTACTER",h:"Maison Ferrand",l:["12, rue des Tisserands, 88400 Gérardmer","Téléphone : 03 29 60 12 4","Du lundi au samedi, de 9 h à 18 h","contact@ferrand-maison.fr"],r:1,e:"Un numéro français compte 10 chiffres. Il en manque un : les clients ne pourront pas appeler.",g:"Vérifiez les coordonnées chiffre par chiffre : une erreur coûte des appels perdus."},
+  en:{i:"Count the digits in the phone number.",rub:"CONTACT US",h:"Maison Ferrand",l:["12 rue des Tisserands, 88400 Gérardmer, France","Phone: +33 3 29 60 12 4","Monday to Saturday, 9 am to 6 pm","contact@ferrand-maison.fr"],r:1,e:"A French phone number has 9 digits after +33. One is missing: customers won't get through.",g:"Check contact details digit by digit: one mistake means lost calls."}},
+ {id:"r3",defaut:true,
+  fr:{i:"Comparez les montants cités dans deux lignes différentes.",rub:"LIVRAISON",h:"Chez vous en 48 h",l:["Livraison offerte dès 50 € d'achat.","Expédition sous 24 h depuis nos ateliers.","Conditions : livraison gratuite à partir de 60 €.","Retours acceptés sous 30 jours."],r:2,e:"Deux seuils différents pour la même offre : 50 € puis 60 €. Le client devra choisir, et l'imprimerie le signaler.",g:"Cherchez les contradictions entre deux passages d'une même page."},
+  en:{i:"Compare the amounts mentioned in two different lines.",rub:"DELIVERY",h:"At your door in 48 h",l:["Free delivery on orders over €50.","Shipped within 24 h from our workshops.","Terms: free shipping from €60.","Returns accepted within 30 days."],r:2,e:"Two different thresholds for the same offer: €50, then €60. The client must decide, and the printer must flag it.",g:"Look for contradictions between two passages on the same page."}}
+]
+};
+var ORDRE=["bureau","pao","table","relecture"];
+var DIAPO={bureau:2,pao:4,table:3,relecture:5,pupitre:6};
+var POS={bureau:[17,77],pao:[16,36],table:[54,52],relecture:[84,45],pupitre:[52,30]};
+var IMG={bureau:"img/bureau.jpg",pao:"img/pao.jpg",table:"img/table-lumineuse.jpg",relecture:"img/relecture.jpg",pupitre:"img/pupitre.jpg"};
+
+/* ===== État ===== */
+var lang=(navigator.language||"fr").slice(0,2)==="en"?"en":"fr";
+try{var l=localStorage.getItem("bat-lang");if(l)lang=l}catch(e){}
+var son=true,S,timer=null,vue="titre",actuel=null,choixTmp=null;
+function nouvellePartie(){
+  S={t:240,jetons:5,serie:0,dossiers:{},res:{},digits:{},fini:false,decision:null,decMise:null};
+  ORDRE.forEach(function(k){var a=POOL[k];S.dossiers[k]=a[Math.floor(Math.random()*a.length)];S.digits[k]=Math.floor(Math.random()*10)});
+}
+nouvellePartie();
+
+/* ===== Utilitaires ===== */
+function $(s){return document.querySelector(s)}
+function tx(){return T[lang]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function annonce(m){var a=$("#annonce");a.textContent="";setTimeout(function(){a.textContent=m},40)}
+function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function record(){try{return +localStorage.getItem("bat-record")||0}catch(e){return 0}}
+function setRecord(v){try{localStorage.setItem("bat-record",v)}catch(e){}}
+var AC=null;
+function bip(type){if(!son)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.connect(g);g.connect(AC.destination);
+  var f={ok:[660,990],ko:[220,140],clic:[520,520],fin:[440,880]}[type]||[500,500];o.type=type==="ko"?"sawtooth":"triangle";o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)}catch(e){}}
+function flash(k){var f=$("#flash");f.className="flash";void f.offsetWidth;f.className="flash "+k}
+
+/* ===== HUD ===== */
+function hud(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=tx()[e.dataset.t]});
+  $("#bLang").textContent=lang==="fr"?"EN":"FR";$("#bLang").lang=lang==="fr"?"en":"fr";
+  $("#bLang").setAttribute("aria-label",lang==="fr"?"Switch to English":"Passer en français");
+  $("#nbJetons").textContent=S.jetons;
+  var c=$("#code");c.setAttribute("aria-label",tx().codeSr);
+  ORDRE.forEach(function(k,i){var sp=c.children[i];if(S.res[k]){sp.textContent=S.digits[k];sp.classList.add("on")}else{sp.textContent="·";sp.classList.remove("on")}});
+  var ch=$("#chrono");ch.textContent=fmt(S.t);ch.classList.toggle("urgent",S.t<=30&&!S.fini);
+}
+function tic(){if(S.fini)return;S.t--;hud();if(S.t===60||S.t===30)annonce(fmt(S.t));if(S.t<=0){finPartie("temps")}}
+function demarrerChrono(){clearInterval(timer);timer=setInterval(tic,1000)}
+function penalite(s){S.t=Math.max(1,S.t-s);hud()}
+
+/* ===== Écrans ===== */
+function fond(src,mode){var f=$("#fond");if(f.getAttribute("src")!==src)f.src=src;$("#scene").className="scene"+(mode?" "+mode:"")}
+function calque(html){$("#sous-scene").innerHTML="";var c=$("#calque");c.innerHTML=html;return c}
+function focusPremier(){var b=$("#calque button, #calque [tabindex]");if(b)b.focus({preventScroll:true})}
+
+function ecranTitre(){
+  vue="titre";fond("img/atelier.jpg","");
+  var r=record();
+  calque('<div class="voile"></div><div class="ouverture"><div class="etiq">'+tx().etiq+'</div><h1>'+tx().titre+'</h1><p>'+tx().intro+'</p><p>'+tx().intro2+'</p><button class="btn" id="bGo">'+tx().go+' →</button>'+(r?'<div class="record">'+tx().record+r+tx().pts+'</div>':'')+'</div>');
+  $("#bGo").onclick=function(){bip("clic");demarrerChrono();ecranHub()};
+}
+
+function ecranHub(){
+  vue="hub";actuel=null;fond("img/atelier.jpg","");
+  var tous=ORDRE.every(function(k){return S.res[k]&&S.res[k].ok});
+  var h='<div class="consigne">'+tx().consigne+'</div>';
+  ORDRE.forEach(function(k,i){var fait=!!(S.res[k]&&S.res[k].ok),ouvert=i===0||(S.res[ORDRE[i-1]]&&S.res[ORDRE[i-1]].ok),cls=fait?' fait':(ouvert?' actif':' verrou');
+    h+='<button class="poste'+cls+'" style="left:'+POS[k][0]+'%;top:'+POS[k][1]+'%" data-k="'+k+'"'+(fait||!ouvert?' aria-disabled="true" tabindex="-1"':'')+'><span class="pastille">'+(fait?S.digits[k]:i+1)+'</span><span class="lib">'+tx().postes[k]+'</span></button>'});
+  h+='<button class="poste pupitre'+(tous?' pret':' verrou')+'" style="left:'+POS.pupitre[0]+'%;top:'+POS.pupitre[1]+'%" data-k="pupitre"'+(tous?'':' aria-disabled="true" tabindex="-1"')+'><span class="pastille">5</span><span class="lib">'+tx().postes.pupitre+'</span></button>';
+  calque(h);
+  if(window.innerWidth<=820){var l='<div class="liste-postes">';document.querySelectorAll(".poste").forEach(function(b){l+=b.outerHTML});$("#sous-scene").innerHTML=l+'</div>';document.querySelectorAll("#calque .poste").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")})}
+  document.querySelectorAll(".poste").forEach(function(b){b.onclick=function(){if(b.classList.contains("verrou")||b.classList.contains("fait"))return;bip("clic");var k=b.dataset.k;k==="pupitre"?ecranPupitre():ecranPoste(k)}});
+  var act=document.querySelector(".liste-postes .actif, .liste-postes .pret")||document.querySelector("#calque .actif, #calque .pret");if(act)act.focus({preventScroll:true});
+}
+
+/* ----- visuels de poste ----- */
+function visuel(k,d){
+  var L=lang==="fr"?"fr":"en";
+  if(k==="bureau"){
+    var pdf=lang==="fr"?d.pdf:d.pdfEn;
+    var lb=lang==="fr"?["Bon de commande · BC 27-0412","Client","Format fini","Fichier attendu","Pages","Propriétés du PDF","Format de page","Pages","Couleurs"]:["Order form · PO 27-0412","Client","Trim size","Expected file","Pages","PDF properties","Page size","Pages","Colours"];
+    return '<div class="doc" style="left:6%;top:10%;width:30%;transform:rotate(-1.5deg)"><h3>'+lb[0]+'</h3><table><tr><td>'+lb[1]+'</td><td>Maison Ferrand</td></tr><tr><td>'+lb[2]+'</td><td>'+d.bc[0]+'</td></tr><tr><td>'+lb[3]+'</td><td>'+d.bc[1]+'</td></tr><tr><td>'+lb[4]+'</td><td>'+d.bc[2]+'</td></tr></table></div>'+
+      '<div class="doc" style="left:26%;top:52%;width:28%;transform:rotate(1.2deg)"><h3>'+lb[5]+'</h3><table><tr><td>'+lb[6]+'</td><td><b>'+pdf[0]+'</b></td></tr><tr><td>'+lb[7]+'</td><td><b>'+pdf[1]+'</b></td></tr><tr><td>'+lb[8]+'</td><td>CMYK</td></tr></table></div>';
+  }
+  if(k==="pao"){
+    var lb2=lang==="fr"?["Image","Pixels","Taille imprimée","Résolution inscrite"]:["Image","Pixels","Printed width","Stored resolution"];
+    return '<div class="ecran-pao"><div class="barre">ferrand_p07.tif · 100 %</div><div class="vue"><img src="'+d.img+'" alt=""></div><div class="infos">'+lb2[1]+' : '+d.px+'<br>'+lb2[2]+' : '+d.taille+'<br>'+lb2[3]+' : '+d.meta+' ppp</div></div>';
+  }
+  if(k==="table"){
+    // page 26% de large, ratio A4
+    var fp=d.cas!=="sansfp",txtBord=d.cas==="texte";
+    var w=24,h=w*1.414*16/9; // % de hauteur de scène
+    var lg=lang==="fr"?["coupe","fonds perdus 3 mm","sécurité 5 mm"]:["trim","3 mm bleed","5 mm safe zone"];
+    var pad=4; // % de la page pour 3 mm (exagéré pour la lisibilité)
+    return '<div class="page" style="left:16%;top:8%;width:'+w+'%;height:'+h+'%;background:#fff">'+
+      '<div class="hachure"></div>'+
+      '<div class="img" style="left:'+(fp?0:pad)+'%;top:'+(fp?0:pad*0.7)+'%;right:'+(fp?0:pad)+'%;bottom:'+(fp?0:pad*0.7)+'%"><img src="img/lin-sauge.jpg" alt=""></div>'+
+      '<div class="txt" style="left:'+(txtBord?pad+1:pad+12)+'%;top:'+(txtBord?pad*0.7+1:pad*0.7+9)+'%;font-size:3.2cqw;color:#fff">Maison<br>Ferrand</div>'+
+      '<div class="l fp" style="inset:0"></div><div class="l coupe" style="left:'+pad+'%;right:'+pad+'%;top:'+pad*0.7+'%;bottom:'+pad*0.7+'%"></div><div class="l secu" style="left:'+(pad+7)+'%;right:'+(pad+7)+'%;top:'+(pad*0.7+5)+'%;bottom:'+(pad*0.7+5)+'%"></div>'+
+      '</div><div class="legende" style="left:16%;top:'+(8+h+1.5)+'%"><span>— '+lg[0]+'</span><span style="color:var(--verm-txt)">- - '+lg[1]+'</span><span style="color:var(--vert)">- - '+lg[2]+'</span></div>';
+  }
+  if(k==="relecture"){
+    var c=d[L],h2='<div class="epreuve"><div class="rub">'+c.rub+'</div><h3>'+c.h+'</h3>';
+    c.l.forEach(function(t,i){h2+='<button class="ligne-ep" data-i="'+i+'" aria-pressed="false">'+esc(t)+'</button>'});
+    return h2+'</div>';
+  }
+  return "";
+}
+
+function ecranPoste(k){
+  vue="poste";actuel=k;choixTmp=null;
+  var d=S.dossiers[k],c=d[lang];fond(IMG[k],k==="table"||k==="pao"?"":"sombre");
+  var h=visuel(k,d);
+  h+='<div class="panneau" id="panneau"><div class="etiq">'+tx().postes[k]+'</div><h2>'+(k==="relecture"?(lang==="fr"?"Une ligne contient une erreur. Laquelle ?":"One line contains an error. Which one?"):c.q)+'</h2>';
+  if(k!=="relecture"){h+='<div class="opts">';c.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'" aria-pressed="false">'+esc(o)+'</button>'});h+='</div>'}
+  else h+='<p style="color:var(--gris)">'+(lang==="fr"?"Cliquez sur la ligne fautive dans l'épreuve.":"Click the faulty line on the proof.")+'</p>';
+  h+='<div class="mise" id="mise" hidden><div class="etiq">'+tx().miseTitre+'</div><div class="boutons">';
+  [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+(n>Math.max(1,S.jetons)?' disabled':'')+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
+  h+='</div></div></div>';
+  calque(h);
+  if(window.innerWidth<=820){var p=$("#panneau"),ep=document.querySelector(".epreuve");$("#sous-scene").innerHTML="";if(ep)$("#sous-scene").appendChild(ep);$("#sous-scene").appendChild(p)}
+  var sel=k==="relecture"?".ligne-ep":".opt";
+  document.querySelectorAll(sel).forEach(function(b){b.onclick=function(){bip("clic");choixTmp=+b.dataset.i;document.querySelectorAll(sel).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});var m=$("#mise");m.hidden=false;var b1=m.querySelector("button:not([disabled])");if(b1&&!m.dataset.vu){m.dataset.vu=1}}});
+  document.querySelectorAll("#mise button").forEach(function(b){b.onclick=function(){if(choixTmp===null)return;repondre(k,choixTmp,+b.dataset.m)}});
+  focusPremier();annonce(tx().postes[k]);
+}
+
+function repondre(k,choix,mise){
+  var d=S.dossiers[k],c=d[lang],ok=choix===c.r,bonus=0,r=S.res[k];
+  if(!r){r=S.res[k]={choix:choix,mise:mise,premier:ok,essais:0,ok:false}}
+  r.essais++;
+  if(ok){S.jetons+=mise;if(r.essais===1){S.serie++;if(S.serie%3===0){S.jetons+=2;bonus=2}}r.ok=true;bip("ok");flash("ok")}
+  else{S.jetons=Math.max(0,S.jetons-mise);S.serie=0;penalite(15);bip("ko");flash("ko")}
+  hud();
+  if(bonus){var sr=$("#serie");sr.textContent=tx().serie;sr.classList.add("vu");setTimeout(function(){sr.classList.remove("vu")},1800)}
+  var p=$("#panneau"),m=$("#mise"),old=p.querySelector(".retour");if(old)old.remove();
+  m.hidden=true;choixTmp=null;
+  var sel=k==="relecture"?".ligne-ep":".opt";
+  if(!ok){
+    document.querySelectorAll(sel).forEach(function(b){if(+b.dataset.i===choix){b.disabled=true;b.setAttribute("aria-pressed","false");b.style.opacity=".35";b.style.textDecoration="line-through"}else b.setAttribute("aria-pressed","false")});
+    var rr=document.createElement("div");rr.className="retour";
+    rr.innerHTML='<div class="verdict ko">'+tx().faux+' · '+tx().perdu.replace("{n}",mise)+'</div><div class="regle"><b>'+tx().indice+'.</b> '+c.i+'</div><p>'+tx().reessayer+'</p>';
+    p.insertBefore(rr,m);
+    m.querySelectorAll("button").forEach(function(b){b.disabled=+b.dataset.m>Math.max(1,S.jetons)});
+    annonce(tx().faux+". "+tx().indice+" : "+c.i);return;
+  }
+  p.querySelectorAll("button").forEach(function(b){b.disabled=true});
+  document.querySelectorAll(".ligne-ep").forEach(function(b){b.disabled=true});
+  var rt=document.createElement("div");rt.className="retour";
+  rt.innerHTML='<div class="verdict ok">'+tx().juste+' · '+tx().gagne.replace("{n}",mise)+'</div><p style="margin-top:.5rem">'+c.e+'</p><div class="regle">'+c.g+'</div><p style="font-family:var(--mono)">'+tx().chiffre+'<b style="color:var(--verm-txt);font-size:1.3em">'+S.digits[k]+'</b></p><button class="btn" id="bCont">'+tx().continuer+' →</button>';
+  p.appendChild(rt);$("#bCont").onclick=function(){bip("clic");ecranHub()};$("#bCont").focus();
+  annonce(tx().juste+". "+tx().chiffre+S.digits[k]);
+}
+
+function ecranPupitre(){
+  vue="pupitre";fond(IMG.pupitre,"");var saisie="";
+  var code=ORDRE.map(function(k){return S.digits[k]}).join("");
+  var h='<div class="lcd" id="lcd" aria-hidden="true">____</div><div class="panneau" id="panneau"><div class="etiq">'+tx().postes.pupitre+'</div><h2>'+tx().pupTitre+'</h2><p class="rappel-code">'+tx().pupTexte+ORDRE.map(function(k){return S.digits[k]}).join(" · ")+'</p><div class="clavier">';
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){h+='<button data-n="'+n+'">'+n+'</button>'});
+  h+='<button data-n="c">'+tx().effacer+'</button><button data-n="0">0</button><button data-n="ok" style="background:var(--encre);color:var(--papier)">'+tx().valider+'</button></div><div id="pupMsg" class="verdict ko" aria-live="polite"></div></div>';
+  calque(h);
+  if(window.innerWidth<=820){var p=$("#panneau");$("#sous-scene").innerHTML="";$("#sous-scene").appendChild(p)}
+  function maj(){$("#lcd").textContent=(saisie+"____").slice(0,4)}
+  document.querySelectorAll(".clavier button").forEach(function(b){b.onclick=function(){var n=b.dataset.n;bip("clic");
+    if(n==="c"){saisie=""}else if(n==="ok"){if(saisie===code){bip("ok");flash("ok");ecranDecision();return}else{bip("ko");flash("ko");penalite(10);$("#pupMsg").textContent=tx().codeFaux;saisie=""}}
+    else if(saisie.length<4)saisie+=n;maj()}});
+  focusPremier();
+}
+
+function ecranDecision(){
+  vue="decision";var choixD=null;
+  var h='<div class="lcd" aria-hidden="true">STOP</div><div class="panneau" id="panneau"><div class="etiq">'+tx().postes.pupitre+'</div><h2>'+tx().decTitre+'</h2><p>'+tx().decQ+'</p><ul style="margin:0 0 1rem;padding-left:1.1rem;font-size:.9rem">';
+  ORDRE.forEach(function(k){var r=S.res[k],c=S.dossiers[k][lang];h+='<li>'+tx().postes[k]+' : '+esc(k==="relecture"?c.l[c.r]:c.o[c.r])+'</li>'});
+  h+='</ul><div class="opts">';["client","lancer","resp"].forEach(function(o){h+='<button class="opt" data-o="'+o+'" aria-pressed="false">'+tx().dec[o]+'</button>'});
+  h+='</div><div class="mise" id="mise" hidden><div class="etiq">'+tx().miseTitre+'</div><div class="boutons">';
+  [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+(n>Math.max(1,S.jetons)?' disabled':'')+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
+  h+='</div></div></div>';
+  calque(h);
+  if(window.innerWidth<=820){var p=$("#panneau");$("#sous-scene").innerHTML="";$("#sous-scene").appendChild(p)}
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){bip("clic");choixD=b.dataset.o;document.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});$("#mise").hidden=false}});
+  document.querySelectorAll("#mise button").forEach(function(b){b.onclick=function(){if(!choixD)return;S.decision=choixD;S.decMise=+b.dataset.m;finPartie("decision")}});
+  focusPremier();
+}
+
+/* ===== Fin ===== */
+function attendu(){var defaut=ORDRE.some(function(k){return S.dossiers[k].defaut});return defaut?"client":"lancer"}
+function finPartie(raison){
+  if(S.fini)return;S.fini=true;clearInterval(timer);
+  var att=attendu(),decOk=raison==="decision"&&S.decision===att;
+  if(raison==="decision"){if(decOk)S.jetons+=S.decMise;else S.jetons=Math.max(0,S.jetons-S.decMise)}
+  var bonusT=raison==="temps"?0:Math.floor(S.t/15);
+  var score=S.jetons+bonusT,max=5+4*3+2+3+16;
+  var r=record(),neuf=score>r;if(neuf)setRecord(score);
+  var items=ORDRE.filter(function(k){return S.res[k]}).map(function(k){return {mise:S.res[k].mise,ok:S.res[k].premier}});
+  if(raison==="decision")items.push({mise:S.decMise,ok:decOk});
+  var toutJuste=ORDRE.every(function(k){return S.res[k]&&S.res[k].premier})&&decOk;
+  scorm(Math.round(Math.min(100,score/max*100)),toutJuste);
+  S.fin={raison:raison,att:att,decOk:decOk,score:score,neuf:neuf,premier:!r,items:items};
+  hud();bip(decOk?"fin":"ko");rendreFin();
+}
+function rendreFin(){
+  vue="fin";var F=S.fin,raison=F.raison,att=F.att,decOk=F.decOk,items=F.items;
+  var c3=items.filter(function(i){return i.mise===3}),c3ok=c3.filter(function(i){return i.ok}).length;
+  var surFaux=items.some(function(i){return i.mise===3&&!i.ok}),douteJuste=items.filter(function(i){return i.mise===1&&i.ok}).length;
+  var lec=surFaux?tx().lecture.sur:(douteJuste>=2?tx().lecture.doute:tx().lecture.cal);
+  var titre=raison==="temps"?tx().finTempsT:(decOk?tx().finOkT:tx().finKoT),txt=raison==="temps"?tx().finTemps:(decOk?tx().finOk:tx().finKo);
+  fond("img/palette.jpg",decOk?"":"froid");
+  var h='<div class="fin" id="fin"><div class="etiq" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)">'+(lang==="fr"?"Fin de poste":"End of shift")+'</div><h2>'+titre+'</h2><p>'+txt+'</p>'+
+    '<div class="gros">'+F.score+'<small>'+tx().pts+'</small>'+(F.neuf?'<span class="nouveau">'+tx().nouveau+'</span>':'')+'</div>'+
+    '<div class="stats"><div><b>'+ORDRE.filter(function(k){return S.res[k]&&S.res[k].premier}).length+'/4</b><span>'+tx().premier+'</span></div><div><b>'+fmt(raison==="temps"?0:S.t)+'</b><span>'+tx().temps+'</span></div><div><b>'+(c3.length?c3ok+'/'+c3.length:'–')+'</b><span>'+tx().calib+'</span></div></div>'+
+    '<p>'+lec+'</p><h3 style="font-size:.95rem;margin:1.2rem 0 .3rem">'+tx().detail+'</h3>';
+  ORDRE.forEach(function(k){var d=S.dossiers[k],c=d[lang],r=S.res[k];
+    var rep=r?(k==="relecture"?c.l[r.choix]:c.o[r.choix]):tx().aucun,bon=k==="relecture"?c.l[c.r]:c.o[c.r];
+    h+='<details><summary><b class="'+(r&&r.premier?'ok':'ko')+'">'+(r&&r.premier?'✓':'✗')+'</b> '+tx().postes[k]+'</summary><p>'+tx().votreRep+esc(rep)+(r&&!r.premier?'<br>'+tx().bonneRep+esc(bon):'')+'</p><p>'+c.e+'</p><div class="regle">'+c.g+'</div><p style="font-family:var(--mono);font-size:.8rem;color:var(--gris)">'+tx().postes[k]+' '+tx().remplace+' '+DIAPO[k]+'</p></details>'});
+  h+='<details><summary><b class="'+(decOk?'ok':'ko')+'">'+(decOk?'✓':'✗')+'</b> '+(lang==="fr"?"Décision finale":"Final decision")+'</summary><p>'+tx().bonneRep+tx().dec[att]+'</p><div class="regle">'+tx().decRegle+'</div></details>';
+  h+='<div class="actions"><button class="btn" id="bRejouer">'+(F.neuf||F.premier?tx().rejouer:tx().battre)+' →</button><button class="btn ligne" id="bComparer">'+tx().comparer+'</button><a class="btn ligne" href="avant-powerpoint-origine.pptx" download>'+tx().telecharger+'</a></div></div>';
+  calque(h);$("#sous-scene").innerHTML="";
+  if(window.innerWidth<=820){var f=$("#fin");$("#sous-scene").appendChild(f)}
+  $("#bRejouer").onclick=function(){bip("clic");nouvellePartie();hud();demarrerChrono();ecranHub()};
+  $("#bComparer").onclick=function(){bip("clic");montage()};
+  $("#bRejouer").focus({preventScroll:true});annonce(titre+" "+F.score+tx().pts);
+}
+
+function montage(){
+  var ancien=$("#montage");if(ancien)ancien.remove();
+  var inv={};Object.keys(DIAPO).forEach(function(k){inv[DIAPO[k]]=k});
+  var h='<div class="montage-in"><div class="montage-tete"><div><h2>'+tx().compTitre+'</h2><p>'+tx().compTexte+'</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn clair" href="avant-powerpoint-origine.pptx" download>'+tx().telecharger+'</a><button class="btn clair" id="bFermer">'+tx().fermer+' ✕</button></div></div><div class="montage-grille">';
+  for(var i=1;i<=6;i++){var k=inv[i];h+='<figure><button class="vignette" data-i="'+i+'"><img src="img/diapo-'+i+'.jpg" alt="'+(lang==="fr"?"Diapositive ":"Slide ")+i+'"></button><figcaption><b>'+i+'</b> · '+(k?tx().postes[k]:(lang==="fr"?"Titre":"Title"))+'</figcaption></figure>'}
+  h+='</div><div class="agrandi" id="agrandi" hidden><img id="imgGrand" alt=""><button class="btn clair" id="bRetourGrille">← '+(lang==="fr"?"Toutes les diapositives":"All slides")+'</button></div></div>';
+  var d=document.createElement("div");d.id="montage";d.className="montage";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",tx().compTitre);d.innerHTML=h;document.body.appendChild(d);
+  function touche(e){if(e.key==="Escape"){if(!$("#agrandi").hidden){$("#agrandi").hidden=true;$("#bFermer").focus()}else fermer()}}
+  function fermer(){document.removeEventListener("keydown",touche);d.remove();var b=$("#bComparer");if(b)b.focus()}
+  $("#bFermer").onclick=fermer;
+  document.addEventListener("keydown",touche);
+  d.querySelectorAll(".vignette").forEach(function(b){b.onclick=function(){$("#imgGrand").src="img/diapo-"+b.dataset.i+".jpg";$("#imgGrand").alt=b.querySelector("img").alt;$("#agrandi").hidden=false;$("#bRetourGrille").focus()}});
+  $("#bRetourGrille").onclick=function(){$("#agrandi").hidden=true;$("#bFermer").focus()};
+  $("#bFermer").focus();
+}
+
+/* ===== Langue et son ===== */
+$("#bLang").onclick=function(){lang=lang==="fr"?"en":"fr";try{localStorage.setItem("bat-lang",lang)}catch(e){}hud();
+  if(vue==="titre")ecranTitre();else if(vue==="hub")ecranHub();else if(vue==="poste")(S.res[actuel]?ecranHub():ecranPoste(actuel));else if(vue==="pupitre")ecranPupitre();else if(vue==="decision")ecranDecision();else if(vue==="fin")rendreFin();};
+$("#bSon").onclick=function(){son=!son;this.setAttribute("aria-pressed",String(son))};
+["atelier","bureau","pao","table-lumineuse","relecture","pupitre","palette","lin-sauge","lin-argile-basse"].forEach(function(n){var i=new Image();i.src="img/"+n+".jpg"});
+hud();ecranTitre();
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="a7fc2de6-ed3f-49f3-b979-17e6bda0cf9e" data-app-host="app.netlify.com" data-account-tier="free"></script>

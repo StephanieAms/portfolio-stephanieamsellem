@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="bon-a-tirer-amsellem" version="2.0" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
+  <organizations default="org1">
+    <organization identifier="org1">
+      <title>4:00 avant la presse / 4:00 before the press</title>
+      <item identifier="item1" identifierref="res1"><title>Bon à tirer / Press proof</title></item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="avant-powerpoint-origine.pptx"/>
+      <file href="fonts/plex-mono-400.woff2"/>
+      <file href="fonts/plex-mono-500.woff2"/>
+      <file href="fonts/plex-sans-400.woff2"/>
+      <file href="fonts/plex-sans-400i.woff2"/>
+      <file href="fonts/plex-sans-500.woff2"/>
+      <file href="fonts/plex-sans-600.woff2"/>
+      <file href="img/atelier.jpg"/>
+      <file href="img/bureau.jpg"/>
+      <file href="img/diapo-1.jpg"/>
+      <file href="img/diapo-2.jpg"/>
+      <file href="img/diapo-3.jpg"/>
+      <file href="img/diapo-4.jpg"/>
+      <file href="img/diapo-5.jpg"/>
+      <file href="img/diapo-6.jpg"/>
+      <file href="img/lin-argile-basse.jpg"/>
+      <file href="img/lin-argile.jpg"/>
+      <file href="img/lin-sauge.jpg"/>
+      <file href="img/palette.jpg"/>
+      <file href="img/pao.jpg"/>
+      <file href="img/pupitre.jpg"/>
+      <file href="img/relecture.jpg"/>
+      <file href="img/table-lumineuse.jpg"/>
+    </resource>
+  </resources>
+</manifest>
