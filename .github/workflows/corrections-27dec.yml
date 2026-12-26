@@ -1,0 +1,126 @@
+name: Corrections 27 decembre
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/corrections-27dec.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils
+        run: |
+          pip install -q pypdf pdfplumber python-docx
+          command -v soffice || (sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-writer fonts-liberation)
+      - name: Corrections
+        run: |
+          cat > /tmp/fix.py <<'PY'
+          import re, shutil, subprocess, pathlib
+          import pdfplumber
+          from pypdf import PdfWriter
+          from pypdf.generic import NameObject, ArrayObject
+          from docx import Document
+          ROOT=pathlib.Path('.')
+          CH='https://stephanieamsellem.com/chambre-407/'
+          AG='https://stephanieamsellem.com/agent-ia/'
+          def fix_pdf(src,dst):
+              rects={}
+              with pdfplumber.open(src) as pdf:
+                  pg=pdf.pages[0]; H=pg.height
+                  for term,url in [('chambre-407',CH),('agent-ia',AG)]:
+                      hits=pg.search(term)
+                      print(src,term,hits)
+                      assert hits, (src,term)
+                      h=hits[0]; cw=(h['x1']-h['x0'])/len(term)
+                      rects[url]=(max(0,h['x0']-cw*30-2),H-h['bottom']-1,h['x1']+cw+2,H-h['top']+1)
+              w=PdfWriter(clone_from=str(src))
+              page=w.pages[0]
+              annots=page.get('/Annots')
+              if annots:
+                  keep=[]
+                  for a in annots:
+                      o=a.get_object(); uri=''
+                      try: uri=o['/A']['/URI']
+                      except Exception: pass
+                      if 'stephanieamsellem.com/chambre-407' in uri or 'stephanieamsellem.com/agent-ia' in uri:
+                          continue
+                      keep.append(a)
+                  if keep: page[NameObject('/Annots')]=ArrayObject(keep)
+                  else: del page['/Annots']
+              for url,rect in rects.items(): w.add_uri(0,url,rect)
+              with open(dst,'wb') as f: w.write(f)
+              print('PDF corrige',src,'->',dst,rects)
+          docx_path=ROOT/'CV-Stephanie-Amsellem-EN-bandeau-bordeau-clair.docx'
+          doc=Document(str(docx_path))
+          def paras(container):
+              for p in container.paragraphs: yield p
+              for t in container.tables:
+                  for row in t.rows:
+                      for c in row.cells: yield from paras(c)
+          allp=list(paras(doc))
+          for s in doc.sections:
+              allp+=list(paras(s.header))+list(paras(s.footer))
+          for p in allp:
+              txt=p.text; new=txt
+              new=re.sub(r'Évaluations psychologiques.*?établissements scolaires','Psychological assessments, test administration, clinical interviews in different schools',new)
+              new=new.replace('Remédiation cognitive certifiée','Certified cognitive remediation')
+              new=re.sub(r'\bcertifiée\b','certified',new)
+              new=re.sub(r'\bCertifiée\b','Certified',new)
+              if new!=txt:
+                  print('EN:',txt,'=>',new)
+                  if p.runs:
+                      p.runs[0].text=new
+                      for r in p.runs[1:]: r.text=''
+          full='\n'.join(p.text for p in allp)
+          assert 'Évaluations psychologiques' not in full and 'certifiée' not in full, full
+          assert 'Psychological assessments, test administration, clinical interviews in different schools' in full
+          assert 'Certified cognitive remediation' in full
+          RT='http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink'
+          RID='{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id'
+          for h in doc.element.body.iter():
+              if h.tag.endswith('}hyperlink'):
+                  t=''.join(x.text or '' for x in h.iter() if x.tag.endswith('}t'))
+                  url=AG if 'agent-ia' in t else CH if 'chambre-407' in t else None
+                  if url:
+                      h.set(RID,doc.part.relate_to(url,RT,is_external=True)); print('lien docx',t,'->',url)
+          doc.save(str(docx_path))
+          subprocess.run(['soffice','--headless','--convert-to','pdf','--outdir','/tmp/en',str(docx_path)],check=True)
+          en_src=pathlib.Path('/tmp/en')/(docx_path.stem+'.pdf')
+          fix_pdf(en_src,'/tmp/cv-en.pdf')
+          fix_pdf(ROOT/'CV-Stephanie-Amsellem-FR--e7748ef2.pdf','/tmp/cv-fr.pdf')
+          for pdf in ROOT.rglob('*.pdf'):
+              n=pdf.name.lower()
+              if '-en' in n or 'en-bandeau' in n:
+                  shutil.copy('/tmp/cv-en.pdf',pdf); print('copie EN',pdf)
+              elif '-fr' in n or 'fr--' in n or 'fr-bandeau' in n or n=='cv-stephanie-amsellem.pdf':
+                  shutil.copy('/tmp/cv-fr.pdf',pdf); print('copie FR',pdf)
+          shutil.copy('/tmp/cv-en.pdf',ROOT/'cv-stephanie-amsellem-en.pdf')
+          shutil.copy('/tmp/cv-fr.pdf',ROOT/'cv-stephanie-amsellem-fr.pdf')
+          BTN='<a href="https://stephanieamsellem.com/portfolio" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#7a1f2b;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">\u2190 Retour portfolio</a>'
+          for d in ['bon-a-tirer','chambre-407','agent-ia','quiz']:
+              f=ROOT/d/'index.html'; s=f.read_text(encoding='utf-8',errors='ignore')
+              s=re.sub(r'<a[^>]*href="https://stephanieamsellem\.com/portfolio"[^>]*>\s*\u2190\s*Portfolio\s*</a>','',s)
+              if 'Retour portfolio' not in s:
+                  s=re.sub(r'</body>',BTN+'</body>',s,count=1,flags=re.I) if '</body>' in s.lower() else s+BTN
+              if d=='quiz':
+                  s=s.replace('https://stephanieamsellem.com/cv-stephanie-amsellem-fr.pdf','@@FR@@').replace('cv-stephanie-amsellem-fr.pdf','https://stephanieamsellem.com/cv-stephanie-amsellem-fr.pdf').replace('@@FR@@','https://stephanieamsellem.com/cv-stephanie-amsellem-fr.pdf')
+                  s=s.replace('https://stephanieamsellem.com/cv-stephanie-amsellem-en.pdf','@@EN@@').replace('cv-stephanie-amsellem-en.pdf','https://stephanieamsellem.com/cv-stephanie-amsellem-en.pdf').replace('@@EN@@','https://stephanieamsellem.com/cv-stephanie-amsellem-en.pdf')
+                  s,n=re.subn(r"20 ans d['\u2019]expérience pédagogique, 150\+ séances de remédiation cognitive, un master en ingénierie pédagogique multimodale","professeure depuis 2010, 150+ séances de remédiation cognitive, M2 IPM (Université de Lille) et M1 (Paris 8, 2008) en ingénierie pédagogique multimodale",s)
+                  print('quiz texte FR remplace',n)
+                  s,n2=re.subn(r"20 years[^.,<]*, 150\+[^.,<]*, a master[^.,<]*","a teacher since 2010, 150+ cognitive remediation sessions, M2 IPM (University of Lille) and M1 (Paris 8, 2008)",s)
+                  print('quiz texte EN remplace',n2)
+                  assert '20 ans' not in s and 'un master' not in s
+                  assert 'professeure depuis 2010' in s and 'M2 IPM' in s and 'Paris 8, 2008' in s
+              f.write_text(s,encoding='utf-8'); print('page',d,'Retour portfolio' in s)
+          PY
+          python3 /tmp/fix.py
+      - name: Publier
+        run: |
+          git config user.name 'Corrections 27 dec'
+          git config user.email 'actions@github.com'
+          git add -A
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m 'Corrections 27 dec : CV EN/FR liens agent IA, quiz, retour portfolio'
+          git push
