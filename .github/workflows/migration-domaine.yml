@@ -14,7 +14,7 @@ jobs:
       - name: Copier les projets, la video et corriger les liens
         run: |
           python3 - <<'PY'
-          import os, re, shutil, subprocess, pathlib
+          import os, re, shutil, subprocess, pathlib, urllib.parse
           root = pathlib.Path('.')
           projets = [
               ('bonatirer-stephanieamsellem', 'bon-a-tirer'),
@@ -38,33 +38,34 @@ jobs:
                   texte = re.sub(r"(fetch\(\s*[\"'])/(?![/\"'])", r'\g<1>/' + dest + '/', texte)
                   texte = texte.replace('/' + dest + '/' + dest + '/', '/' + dest + '/')
                   texte = texte.replace('/' + dest + '/portefolio', '/portefolio')
-                  texte = texte.replace('/' + dest + '/portfolio', '/portfolio'); texte = texte.replace('"/bon-a-tirer/module/"', '"#jeu"')
+                  texte = texte.replace('/' + dest + '/portfolio', '/portfolio')
                   if texte != avant:
                       page.write_text(texte, encoding='utf-8')
                       print('chemins corriges', page)
-          exec("""import urllib.parse
-base='https://6b2b00ba099cf1f7e716bc4b--bonatirerstephanieamsellemportefolio.netlify.app/module/'
-dest=root/'bon-a-tirer'/'module'
-dest.mkdir(parents=True,exist_ok=True)
-for nom in ['index.html','imsmanifest.xml','avant-powerpoint-origine.pptx']:
- subprocess.run(['curl','-L','--fail','-o',str(dest/nom),base+nom],check=True)
-refs=set()
-for nom in ['index.html','imsmanifest.xml']:
- t=(dest/nom).read_text(encoding='utf-8',errors='ignore')
- refs.update(re.findall(r'(?:src|href)=([^\s>]+)',t))
- refs.update(re.findall(r'url\(([^)]+)\)',t))
-for ref in sorted(refs):
- ref=ref.strip(chr(39)+chr(34))
- if not ref or ref.startswith(('http','data:','#','mailto:')): continue
- chemin=ref.split('#')[0].split('?')[0].lstrip('/')
- if chemin.startswith('module/'): chemin=chemin[7:]
- if chemin.startswith('./'): chemin=chemin[2:]
- if not chemin or chemin in ('index.html','imsmanifest.xml'): continue
- cible=dest/chemin
- cible.parent.mkdir(parents=True,exist_ok=True)
- r=subprocess.run(['curl','-L','--fail','-o',str(cible),base+urllib.parse.quote(chemin)])
- print('module',chemin,r.returncode)
-print('module fichiers',sum(1 for _ in dest.rglob('*') if _.is_file()))"""); agent = root / 'agent-ia'
+          # Module de jeu Bon a tirer, absent du depot source, recupere du deploiement manuel Netlify du 22 decembre 2026
+          base_module = 'https://6b2b00ba099cf1f7e716bc4b--bonatirerstephanieamsellemportefolio.netlify.app/module/'
+          dest_module = root / 'bon-a-tirer' / 'module'
+          dest_module.mkdir(parents=True, exist_ok=True)
+          for nom in ['index.html','imsmanifest.xml','avant-powerpoint-origine.pptx']:
+              subprocess.run(['curl','-L','--fail','-o',str(dest_module/nom),base_module+nom], check=True)
+          refs = set()
+          for nom in ['index.html','imsmanifest.xml']:
+              t = (dest_module/nom).read_text(encoding='utf-8', errors='ignore')
+              refs.update(re.findall(r'(?:src|href)=([^\s>]+)', t))
+              refs.update(re.findall(r'url\(([^)]+)\)', t))
+          for ref in sorted(refs):
+              ref = ref.strip(chr(39)+chr(34))
+              if not ref or ref.startswith(('http','data:','#','mailto:')): continue
+              chemin = ref.split('#')[0].split('?')[0].lstrip('/')
+              if chemin.startswith('module/'): chemin = chemin[7:]
+              if chemin.startswith('./'): chemin = chemin[2:]
+              if not chemin or chemin in ('index.html','imsmanifest.xml'): continue
+              cible = dest_module / chemin
+              cible.parent.mkdir(parents=True, exist_ok=True)
+              r = subprocess.run(['curl','-L','--fail','-o',str(cible),base_module+urllib.parse.quote(chemin)])
+              print('module', chemin, r.returncode)
+          print('module fichiers', sum(1 for _ in dest_module.rglob('*') if _.is_file()))
+          agent = root / 'agent-ia'
           if agent.exists(): shutil.rmtree(agent)
           agent.mkdir()
           (agent / 'index.html').write_text('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La chambre 407 - Version agent IA - Stephanie Amsellem</title><style>html,body{margin:0;height:100%;background:#14100d}iframe{border:0;width:100%;height:100%;display:block}.retour{position:fixed;right:12px;bottom:12px;z-index:10;background:#7a1f2b;color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:14px;padding:10px 16px;min-width:210px;text-align:center;box-sizing:border-box;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}</style></head><body><iframe src="https://chambre407-agentia-stephanieamsellem.netlify.app/" title="La chambre 407 - Version agent IA" allow="microphone"></iframe><a class="retour" href="/portefolio">&larr; Portfolio</a></body></html>', encoding='utf-8')
@@ -80,7 +81,6 @@ print('module fichiers',sum(1 for _ in dest.rglob('*') if _.is_file()))"""); age
               subprocess.run(['ffmpeg','-y','-i',str(video),'-vf','scale=min(1280\,iw):-2','-c:v','libx264','-crf','28','-preset','medium','-c:a','aac','-b:a','96k','-movflags','+faststart',str(tmpv)], check=True)
               tmpv.replace(video)
               print('video allegee', video.stat().st_size)
-          # CV fournis televerses dans le depot -> adresses publiques stables
           for motif, cible_cv in [('CV-Stephanie-Amsellem-FR*.pdf','cv-stephanie-amsellem-fr.pdf'), ('CV-Stephanie-Amsellem-EN*.pdf','cv-stephanie-amsellem-en.pdf')]:
               for f in sorted(root.glob(motif)):
                   shutil.copy(f, root / cible_cv)
@@ -88,8 +88,9 @@ print('module fichiers',sum(1 for _ in dest.rglob('*') if _.is_file()))"""); age
           anciennes = [
               "Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks.",
               "Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !",
+              "Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable.",
           ]
-          anciennes.append("Je transforme vos PowerPoint, PDF et procédures en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."); nouvelle = "Je transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
+          nouvelle = "Je transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable."
           liens = {
               'https://bonatirerstephanieamsellemportefolio.netlify.app/': '/bon-a-tirer/',
               'https://bonatirerstephanieamsellemportefolio.netlify.app': '/bon-a-tirer/',
@@ -104,6 +105,7 @@ print('module fichiers',sum(1 for _ in dest.rglob('*') if _.is_file()))"""); age
           boutons_cv = ' \u00b7 <a href="/cv-stephanie-amsellem-fr.pdf" style="font-weight:700">CV FR</a> \u00b7 <a href="/cv-stephanie-amsellem-en.pdf" style="font-weight:700">CV EN</a>'
           for page in root.rglob('*.html'):
               if 'agent-ia' in page.parts: continue
+              if 'module' in page.parts: continue
               texte = page.read_text(encoding='utf-8', errors='ignore')
               avant = texte
               for ancienne in anciennes:
@@ -118,11 +120,9 @@ print('module fichiers',sum(1 for _ in dest.rglob('*') if _.is_file()))"""); age
               if page.name in ('index.html','portefolio.html','maquette-b-video.html') and 'cv-stephanie-amsellem-fr.pdf' not in texte:
                   texte = re.sub(r'(<a[^>]*linkedin\.com/in/stephanie-amsellem[^>]*>.*?</a>)', r'\g<1>' + boutons_cv, texte, count=1, flags=re.S|re.I)
               if 'netlify.app' in texte: print('reste netlify dans', page)
-              if 'dropbox' in texte.lower(): print('reste dropbox dans', page)
               if texte != avant:
                   page.write_text(texte, encoding='utf-8')
                   print('corrige', page)
-          # Portfolio direct en racine et /portefolio, ancienne adresse redirigee
           maquette = root / 'maquette-b-video.html'
           contenu_maquette = maquette.read_text(encoding='utf-8', errors='ignore') if maquette.exists() else ''
           if contenu_maquette and 'http-equiv="refresh"' not in contenu_maquette and 'Stéphanie Amsellem' in contenu_maquette:
