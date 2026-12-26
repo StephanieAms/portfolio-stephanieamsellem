@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stéphanie Amsellem · Portfolio</title>
+<meta name="description" content="Portfolio de Stéphanie Amsellem : vidéo, projets éditoriaux, agent IA et quiz.">
+<link rel="canonical" href="https://stephanieamsellem.com/portefolio">
+</head>
+<body>
+<p>Chargement du portfolio… <a href="/maquette-b-video.html">Ouvrir le portfolio</a></p>
+<script>
+fetch('/maquette-b-video.html', { cache: 'no-cache' })
+  .then(function (response) {
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  })
+  .then(function (html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    document.documentElement.replaceWith(doc.documentElement);
+    if (location.hash) {
+      var target = document.querySelector(location.hash);
+      if (target) target.scrollIntoView();
+    }
+  })
+  .catch(function () {
+    location.replace('/maquette-b-video.html');
+  });
+</script>
+</body>
+</html>
