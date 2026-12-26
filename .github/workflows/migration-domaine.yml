@@ -1,0 +1,80 @@
+name: Migration sur le domaine
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/migration-domaine.yml
+permissions:
+  contents: write
+jobs:
+  migrer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copier les projets, la video et corriger les liens
+        run: |
+          python3 - <<'PY'
+          import os, re, shutil, subprocess, pathlib
+          root = pathlib.Path('.')
+          projets = [
+              ('bonatirer-stephanieamsellem', 'bon-a-tirer'),
+              ('la-chambre-407-stephanieamsellem', 'chambre-407'),
+              ('idees-recues-stephanieamsellem', 'quiz'),
+          ]
+          for repo, dest in projets:
+              tmp = pathlib.Path('/tmp') / repo
+              if tmp.exists(): shutil.rmtree(tmp)
+              subprocess.run(['git','clone','--depth','1','https://github.com/StephanieAms/'+repo+'.git',str(tmp)], check=True)
+              cible = root / dest
+              if cible.exists(): shutil.rmtree(cible)
+              shutil.copytree(tmp, cible, ignore=shutil.ignore_patterns('.git','.github','netlify.toml','README.md','.gitignore'))
+              print('copie', repo, '->', dest)
+          agent = root / 'agent-ia'
+          if agent.exists(): shutil.rmtree(agent)
+          agent.mkdir()
+          (agent / 'index.html').write_text('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>La chambre 407 - Version agent IA - Stephanie Amsellem</title><style>html,body{margin:0;height:100%;background:#14100d}iframe{border:0;width:100%;height:100%;display:block}.retour{position:fixed;right:12px;bottom:12px;z-index:10;background:#7a1f2b;color:#fff;text-decoration:none;font-family:system-ui,sans-serif;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.35)}</style></head><body><iframe src="https://chambre407-agentia-stephanieamsellem.netlify.app/" title="La chambre 407 - Version agent IA" allow="microphone"></iframe><a class="retour" href="/portefolio">&larr; Portfolio</a></body></html>', encoding='utf-8')
+          video_dir = root / 'video'
+          video_dir.mkdir(exist_ok=True)
+          video = video_dir / 'presentationcvok-web.mp4'
+          url = 'https://www.dropbox.com/scl/fi/ln80wgw24yi756rc8lbtz/presentationcvok-web.mp4?rlkey=75ijdjd5rzppqxjdegf94qn7l&st=vwb7k5ng&dl=1'
+          subprocess.run(['curl','-L','--fail','-o',str(video),url], check=True)
+          taille = video.stat().st_size
+          print('video octets', taille)
+          if taille > 90000000:
+              tmpv = video_dir / 'presentationcvok-web-leger.mp4'
+              subprocess.run(['ffmpeg','-y','-i',str(video),'-vf','scale=min(1280\,iw):-2','-c:v','libx264','-crf','28','-preset','medium','-c:a','aac','-b:a','96k','-movflags','+faststart',str(tmpv)], check=True)
+              tmpv.replace(video)
+              print('video allegee', video.stat().st_size)
+          ancienne = "Je crée ou transforme vos supports, PowerPoint, PDF et procédures, en études de cas, simulations et quiz, avec une explication adaptée à chaque réponse. Je conçois aussi des formations sur mesure : analyse, objectifs, scénario, feedbacks."
+          nouvelle = "Je crée ou transforme tous types de supports (PDF, PowerPoint...) en contenus interactifs engageants et motivants !"
+          liens = {
+              'https://bonatirerstephanieamsellemportefolio.netlify.app/': '/bon-a-tirer/',
+              'https://bonatirerstephanieamsellemportefolio.netlify.app': '/bon-a-tirer/',
+              'https://la-chambre-407-stephanieamsellem.netlify.app/': '/chambre-407/',
+              'https://la-chambre-407-stephanieamsellem.netlify.app': '/chambre-407/',
+              'https://chambre407-agentia-stephanieamsellem.netlify.app/': '/agent-ia/',
+              'https://chambre407-agentia-stephanieamsellem.netlify.app': '/agent-ia/',
+              'https://idees-recues-stephanieamsellem.netlify.app/': '/quiz/',
+              'https://idees-recues-stephanieamsellem.netlify.app': '/quiz/',
+          }
+          lecteur = '<div class="video-carte"><video controls preload="metadata" poster="capture-affiche-video-choisie-visuel4.jpg" style="width:100%;height:100%;display:block;background:#000;object-fit:cover" src="video/presentationcvok-web.mp4"></video></div>'
+          for page in root.rglob('*.html'):
+              if 'agent-ia' in page.parts: continue
+              texte = page.read_text(encoding='utf-8', errors='ignore')
+              avant = texte
+              texte = texte.replace(ancienne, nouvelle)
+              for ext, interne in liens.items():
+                  texte = texte.replace(ext, interne)
+              texte = re.sub(r'<a[^>]*class="video-carte"[^>]*>.*?</a>', lecteur, texte, flags=re.S)
+              texte = re.sub(r'https://www\.dropbox\.com/[^" ]*presentationcvok[^" ]*', 'video/presentationcvok-web.mp4', texte)
+              if texte != avant:
+                  page.write_text(texte, encoding='utf-8')
+                  print('corrige', page)
+          PY
+      - name: Publier sur main
+        run: |
+          git config user.name "StephanieAms"
+          git config user.email "stephanie.partouche.amsellem@gmail.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "Rien a publier"; else git commit -m "Migration sur stephanieamsellem.com : projets, video, intro corrigee" && git push; fi
