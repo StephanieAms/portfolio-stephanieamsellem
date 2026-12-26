@@ -43,7 +43,7 @@ jobs:
                       page.write_text(texte, encoding='utf-8')
                       print('chemins corriges', page)
           # Module de jeu Bon a tirer, absent du depot source, recupere du deploiement manuel Netlify du 22 decembre 2026
-          base_module = 'https://6b2b00ba099cf1f7e716bc4b--bonatirerstephanieamsellemportefolio.netlify.app/module/'
+          base_module = 'https://bonatirerstephanieamsellemportefolio.netlify.app/module/'
           dest_module = root / 'bon-a-tirer' / 'module'
           dest_module.mkdir(parents=True, exist_ok=True)
           for nom in ['index.html','imsmanifest.xml','avant-powerpoint-origine.pptx']:
