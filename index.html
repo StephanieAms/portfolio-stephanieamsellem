@@ -9,6 +9,7 @@
 .infos{margin:22px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:15px}
 .infos a,.infos span{background:#fff;border:1px solid #e3e9f2;border-radius:99px;padding:9px 16px;color:#0d2c52;text-decoration:none;box-shadow:0 4px 14px rgba(13,44,82,.06)}
 .infos a:hover{background:#0d2c52;color:#fff}
+.outils{margin:18px auto 0;color:#5b7186;font-size:15px;text-align:center}.outils strong{color:#0d2c52}
 .video{max-width:760px;margin:36px auto 56px;border-radius:20px;overflow:hidden;box-shadow:0 16px 40px rgba(13,44,82,.18);background:#0d2c52}
 .video video{width:100%;display:block;aspect-ratio:16/9}
 h2{text-align:center;font-size:25px;color:#0d2c52;margin:0 0 8px}.sous{text-align:center;color:#5b7186;margin:0 0 32px}
@@ -18,9 +19,9 @@ h2{text-align:center;font-size:25px;color:#0d2c52;margin:0 0 8px}.sous{text-alig
 .card.flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(13,44,82,.16)}
 .front{display:flex;flex-direction:column;padding:0;color:#fff;text-align:center}
-.front .num{font-size:13px;letter-spacing:.16em;font-weight:800;opacity:.92;margin:34px 0 18px;text-align:center}
-.front h3{font-size:38px;line-height:1.12;margin:0 36px 22px;font-weight:800;text-align:center}
-.front p{font-size:19px;line-height:1.65;margin:0 42px 42px;opacity:.97;text-align:center}
+.front .num{font-size:12px;letter-spacing:.16em;font-weight:800;opacity:.92;margin:22px 0 12px;text-align:center}
+.front h3{font-size:34px;line-height:1.12;margin:0 30px 16px;font-weight:800;text-align:center}
+.front p{font-size:17px;line-height:1.55;margin:0 34px 28px;opacity:.97;text-align:center}
 .bandeau{order:-1;margin:0;padding:15px 24px;background:rgba(255,255,255,.24);backdrop-filter:blur(6px);font-weight:750;font-size:16px;display:flex;justify-content:center;gap:12px;align-items:center;text-align:center}
 .back{transform:rotateY(180deg)}.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .back .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.38))}
@@ -40,6 +41,7 @@ footer{text-align:center;color:#5b7186;margin-top:56px;line-height:1.7}footer a{
 <p class="titre">Ingénieure et conceptrice pédagogique</p>
 <p class="phrase">Je crée et transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable.</p>
 <div class="infos"><span>Paris · missions à distance</span><a href="mailto:stephanie.partouche.amsellem@gmail.com">stephanie.partouche.amsellem@gmail.com</a><a href="https://www.linkedin.com/in/stephanie-amsellem/">LinkedIn</a><a href="/cv-stephanie-amsellem-fr.pdf">CV français</a><a href="/cv-stephanie-amsellem-en.pdf">CV anglais</a></div>
+<p class="outils"><strong>Outils :</strong> H5P · Genially · Canva · PowerPoint · Claude · ChatGPT · SCORM</p>
 </header>
 <section class="video" id="video"><video controls preload="metadata" poster="/capture-affiche-video-choisie-visuel4.jpg" src="/video/presentationcvok-web.mp4"></video></section>
 <h2>Quatre créations à tester</h2><p class="sous">Cliquez sur une carte, elle se retourne et vous lance le module.</p>
@@ -49,7 +51,7 @@ footer{text-align:center;color:#5b7186;margin-top:56px;line-height:1.7}footer a{
 <div class="face back"><img src="/bon-a-tirer/img/jeu-atelier-fr.jpg" alt="Bon à tirer"><div class="voile"></div><div class="centre"><h3>Bon à tirer</h3><a href="/bon-a-tirer/" onclick="event.stopPropagation()">Lancer le module →</a></div></div>
 </div></button>
 <button class="card c2" onclick="this.classList.toggle('flipped')" aria-label="La chambre 407, retourner la carte"><div class="inner">
-<div class="face front"><div class="num">02 · SIMULATION</div><h3>La chambre 407</h3><p>Simulation pour gérer un conflit ; réception d’hôtel, 22h47, une cliente, une chambre attribuée à quelqu’un d’autre. A vous de décider</p><div class="bandeau"><span>Cliquer pour retourner</span><span>↻</span></div></div>
+<div class="face front"><div class="num">02 · SIMULATION</div><h3>La chambre 407</h3><p>Simulation pour gérer un conflit ; réception d’hôtel, 22h47, une cliente, une chambre attribuée à quelqu’un d’autre. A vous de décider.</p><div class="bandeau"><span>Cliquer pour retourner</span><span>↻</span></div></div>
 <div class="face back"><img src="/images/chambre-407.jpg" alt="La chambre 407"><div class="voile"></div><div class="centre"><h3>La chambre 407</h3><a href="/chambre-407/" onclick="event.stopPropagation()">Lancer la simulation →</a></div></div>
 </div></button>
 <button class="card c3" onclick="this.classList.toggle('flipped')" aria-label="Agent IA, retourner la carte"><div class="inner">
