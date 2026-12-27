@@ -157,7 +157,7 @@ summary b{font-family:var(--mono);font-weight:500}
 @media (max-width:820px){.montage-grille{grid-template-columns:1fr 1fr}}
 
 @media (max-width:820px){
-  .scene{width:100vw}
+  .scene{width:100vw;aspect-ratio:16/9}.scene>img.fond{object-fit:contain;object-position:center top;background:#111014}.hud{min-height:52px}
   .panneau,.fin{position:relative;inset:auto;width:auto;margin:0;right:auto;top:auto;bottom:auto;left:auto}
   .cadre{flex-direction:column}
   .ouverture{max-width:80cqw}
@@ -295,7 +295,7 @@ relecture:[
 var ORDRE=["bureau","pao","table","relecture"];
 var DIAPO={bureau:2,pao:4,table:3,relecture:5,pupitre:6};
 var POS={bureau:[17,77],pao:[16,36],table:[54,52],relecture:[84,45],pupitre:[52,30]};
-var IMG={bureau:"img/atelier.jpg",pao:"img/atelier.jpg",table:"img/atelier.jpg",relecture:"img/atelier.jpg",pupitre:"img/atelier.jpg"};
+var IMG={bureau:"img/bureau.jpg",pao:"img/pao.jpg",table:"img/table-lumineuse.jpg",relecture:"img/relecture.jpg",pupitre:"img/pupitre.jpg"};
 
 /* ===== État ===== */
 var lang=(navigator.language||"fr").slice(0,2)==="en"?"en":"fr";
@@ -491,7 +491,7 @@ function rendreFin(){
   var surFaux=items.some(function(i){return i.mise===3&&!i.ok}),douteJuste=items.filter(function(i){return i.mise===1&&i.ok}).length;
   var lec=surFaux?tx().lecture.sur:(douteJuste>=2?tx().lecture.doute:tx().lecture.cal);
   var titre=raison==="temps"?tx().finTempsT:(decOk?tx().finOkT:tx().finKoT),txt=raison==="temps"?tx().finTemps:(decOk?tx().finOk:tx().finKo);
-  fond("img/atelier.jpg",decOk?"":"froid");
+  fond("img/palette.jpg",decOk?"":"froid");
   var h='<div class="fin" id="fin"><div class="etiq" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)">'+(lang==="fr"?"Fin de poste":"End of shift")+'</div><h2>'+titre+'</h2><p>'+txt+'</p>'+
     '<div class="gros">'+F.score+'<small>'+tx().pts+'</small>'+(F.neuf?'<span class="nouveau">'+tx().nouveau+'</span>':'')+'</div>'+
     '<div class="stats"><div><b>'+ORDRE.filter(function(k){return S.res[k]&&S.res[k].premier}).length+'/4</b><span>'+tx().premier+'</span></div><div><b>'+fmt(raison==="temps"?0:S.t)+'</b><span>'+tx().temps+'</span></div><div><b>'+(c3.length?c3ok+'/'+c3.length:'–')+'</b><span>'+tx().calib+'</span></div></div>'+
@@ -512,14 +512,14 @@ function montage(){
   var ancien=$("#montage");if(ancien)ancien.remove();
   var inv={};Object.keys(DIAPO).forEach(function(k){inv[DIAPO[k]]=k});
   var h='<div class="montage-in"><div class="montage-tete"><div><h2>'+tx().compTitre+'</h2><p>'+tx().compTexte+'</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn clair" href="avant-powerpoint-origine.pptx" download>'+tx().telecharger+'</a><button class="btn clair" id="bFermer">'+tx().fermer+' ✕</button></div></div><div class="montage-grille">';
-  for(var i=1;i<=6;i++){var k=inv[i];h+='<figure><button class="vignette" data-i="'+i+'"><img src="../avant/diapo-'+i+'.jpg" alt="'+(lang==="fr"?"Diapositive ":"Slide ")+i+'"></button><figcaption><b>'+i+'</b> · '+(k?tx().postes[k]:(lang==="fr"?"Titre":"Title"))+'</figcaption></figure>'}
+  for(var i=1;i<=6;i++){var k=inv[i];h+='<figure><button class="vignette" data-i="'+i+'"><img src="img/diapo-'+i+'.jpg" alt="'+(lang==="fr"?"Diapositive ":"Slide ")+i+'"></button><figcaption><b>'+i+'</b> · '+(k?tx().postes[k]:(lang==="fr"?"Titre":"Title"))+'</figcaption></figure>'}
   h+='</div><div class="agrandi" id="agrandi" hidden><img id="imgGrand" alt=""><button class="btn clair" id="bRetourGrille">← '+(lang==="fr"?"Toutes les diapositives":"All slides")+'</button></div></div>';
   var d=document.createElement("div");d.id="montage";d.className="montage";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",tx().compTitre);d.innerHTML=h;document.body.appendChild(d);
   function touche(e){if(e.key==="Escape"){if(!$("#agrandi").hidden){$("#agrandi").hidden=true;$("#bFermer").focus()}else fermer()}}
   function fermer(){document.removeEventListener("keydown",touche);d.remove();var b=$("#bComparer");if(b)b.focus()}
   $("#bFermer").onclick=fermer;
   document.addEventListener("keydown",touche);
-  d.querySelectorAll(".vignette").forEach(function(b){b.onclick=function(){$("#imgGrand").src="../avant/diapo-"+b.dataset.i+".jpg";$("#imgGrand").alt=b.querySelector("img").alt;$("#agrandi").hidden=false;$("#bRetourGrille").focus()}});
+  d.querySelectorAll(".vignette").forEach(function(b){b.onclick=function(){$("#imgGrand").src="img/diapo-"+b.dataset.i+".jpg";$("#imgGrand").alt=b.querySelector("img").alt;$("#agrandi").hidden=false;$("#bRetourGrille").focus()}});
   $("#bRetourGrille").onclick=function(){$("#agrandi").hidden=true;$("#bFermer").focus()};
   $("#bFermer").focus();
 }
