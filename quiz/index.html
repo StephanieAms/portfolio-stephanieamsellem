@@ -39,7 +39,7 @@ fr:{title:"Qu'est-ce qui rend un module <em>efficace</em> ?",
 lead:"8 idées reçues en psychologie cognitive, 8 questions pour réfléchir. Choisis, trompe-toi, ajuste : c'est exactement comme ça qu'on apprend.",
 challenge:"Question",cont:"Continuer →",replay:"↺ Rejouer",
 conclTitle:"Je suis la personne qu'il vous faut.",
-concl:"Parce que je ne produis pas des slides, je conçois des expériences d'apprentissage fondées sur les sciences cognitives : attention, mémoire, stratégies, feedback. 20 ans d'expérience pédagogique, 150+ séances de remédiation cognitive, un master en ingénierie pédagogique multimodale, et une conviction : un apprenant qui décide, se trompe et ajuste, apprend pour de bon.",
+concl:"Parce que je ne produis pas des slides, je conçois des expériences d'apprentissage fondées sur les sciences cognitives : attention, mémoire, stratégies, feedback. professeure depuis 2010, 150+ séances de remédiation cognitive, M2 IPM (Université de Lille) et M1 (Paris 8, 2008) en ingénierie pédagogique multimodale, et une conviction : un apprenant qui décide, se trompe et ajuste, apprend pour de bon.",
 cta:"Voir mon CV →",
 steps:[
 ["« Chacun a son style d'apprentissage : visuel, auditif, kinesthésique. » Vrai ?",[["Oui, il faut adapter à chaque style","Idée reçue n°1 : les styles d'apprentissage n'ont pas de preuve scientifique solide. Ce qui compte, c'est adapter la représentation au contenu, pas à un prétendu style.",0],["Non, c'est un mythe tenace","Exact. Aucune étude sérieuse ne valide les styles. Un bon module multiplie les représentations utiles pour tous.",1]]],
@@ -54,7 +54,7 @@ en:{title:"What makes a module <em>effective</em>?",
 lead:"8 misconceptions from cognitive psychology, 8 questions to think about. Choose, make mistakes, adjust: that is exactly how learning works.",
 challenge:"Question",cont:"Continue →",replay:"↺ Replay",
 conclTitle:"I am the person you need.",
-concl:"Because I do not produce slides, I design learning experiences grounded in cognitive science: attention, memory, strategies, feedback. 20 years of teaching experience, 150+ cognitive remediation sessions, a master's in multimodal instructional design, and one conviction: learners who decide, make mistakes and adjust, learn for good.",
+concl:"Because I do not produce slides, I design learning experiences grounded in cognitive science: attention, memory, strategies, feedback. a teacher since 2010, 150+ cognitive remediation sessions, M2 IPM (University of Lille) and M1 (Paris 8, 2008), and one conviction: learners who decide, make mistakes and adjust, learn for good.",
 cta:"View my CV →",
 steps:[
 ["\"Everyone has a learning style: visual, auditory, kinaesthetic.\" True?",[["Yes, adapt to each style","Misconception #1: learning styles lack solid scientific evidence. Match representations to content, not to a supposed style.",0],["No, it is a stubborn myth","Exactly. No serious study validates styles. Good modules use useful representations for everyone.",1]]],
@@ -71,7 +71,7 @@ function setLang(l){lang=l;i=0;score=0;ans=[];render();}
 function render(){const t=T[lang];
 head.innerHTML=`<h1>${t.title}</h1><p class="lead">${t.lead}</p>`;
 if(i>=t.steps.length){app.innerHTML=`<p class="tag">${score}/${t.steps.length}</p><h2 style="font-size:36px">${t.conclTitle}</h2><p class="lead">${t.concl}</p><button onclick="i=0;score=0;ans=[];render()">${t.replay}</button>`;
-foot.innerHTML=`<a class="cta" href="${lang==='fr'?'cv-stephanie-amsellem-fr.pdf':'cv-stephanie-amsellem-en.pdf'}" target="_blank" rel="noopener">${t.cta}</a><a class="cta" href="mailto:stephanie.partouche.amsellem@gmail.com">${lang==='fr'?'Me contacter':'Contact me'}</a>`;return;}
+foot.innerHTML=`<a class="cta" href="${lang==='fr'?'https://stephanieamsellem.com/cv-stephanie-amsellem-fr.pdf':'https://stephanieamsellem.com/cv-stephanie-amsellem-en.pdf'}" target="_blank" rel="noopener">${t.cta}</a><a class="cta" href="mailto:stephanie.partouche.amsellem@gmail.com">${lang==='fr'?'Me contacter':'Contact me'}</a>`;return;}
 foot.innerHTML='';const s=t.steps[i];
 app.innerHTML=`<div class="progress"><div style="width:${i/t.steps.length*100}%"></div></div><p class="tag" style="margin-top:18px">${t.challenge} ${i+1} / ${t.steps.length}</p><h2 style="font-size:25px;line-height:1.4">${s[0]}</h2>`+s[1].map((o,j)=>[o,j]).sort((a,b)=>([0,1,1,0,1,0,0,1][i]?b[1]-a[1]:a[1]-b[1])).map(([o,j])=>[o,j]).sort((a,b)=>([0,1,1,0,1,0,0,1][i]?b[1]-a[1]:a[1]-b[1])).map(([o,j])=>`<button onclick="pick(${j})">${o[0]}</button>`).join('')+'<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">'+(i>0?'<button onclick="i--;render()">'+(lang==='fr'?'← Revenir en arrière':'← Back')+'</button>':'')+'<button onclick="i=0;score=0;ans=[];render()">'+(lang==='fr'?'↺ Retour au début':'↺ Back to start')+'</button></div>';}
 let AC;function beep(good){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=good?[523,659,784]:[220,185];notes.forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,AC.currentTime+k*.14);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+k*.14+.35);o.connect(g).connect(AC.destination);o.start(AC.currentTime+k*.14);o.stop(AC.currentTime+k*.14+.4);});}catch(e){}}
@@ -79,4 +79,4 @@ function pick(j){const t=T[lang],o=t.steps[i][1][j];ans[i]=o[2];score=ans.reduce
 const good=o[2]===1,fr=lang==='fr';
 app.innerHTML=`<div style="border-radius:16px;padding:22px;background:${good?'#e2f5e9':'#fde8e0'};border:2px solid ${good?'#1e9e62':'#e0653a'}"><p style="font-size:26px;margin:0 0 10px">${good?'✅ '+(fr?'Bonne réponse !':'Correct!'):'❌'}</p><p style="font-size:18px;line-height:1.6;margin:0">${o[1]}</p></div><button onclick="i++;render()">${t.cont}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button>`;}
 render();
-</script></body></html>
+</script><a href="https://stephanieamsellem.com/portfolio" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#7a1f2b;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">← Retour portfolio</a></body></html>
