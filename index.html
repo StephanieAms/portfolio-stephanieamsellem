@@ -17,11 +17,11 @@ h2{text-align:center;font-size:25px;color:#0d2c52;margin:0 0 8px}.sous{text-alig
 .inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .card.flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(13,44,82,.16)}
-.front{display:flex;flex-direction:column;padding:38px 36px 0;color:#fff}
-.front .num{font-size:13px;letter-spacing:.14em;font-weight:800;opacity:.92;margin-bottom:16px}
-.front h3{font-size:31px;line-height:1.15;margin:0 0 18px;font-weight:750}
-.front p{font-size:18px;line-height:1.6;margin:0;opacity:.97}
-.bandeau{margin:auto -36px 0;padding:16px 36px;background:rgba(255,255,255,.22);backdrop-filter:blur(6px);font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.front{display:flex;flex-direction:column;padding:0;color:#fff;text-align:center}
+.front .num{font-size:13px;letter-spacing:.16em;font-weight:800;opacity:.92;margin:34px 0 18px;text-align:center}
+.front h3{font-size:38px;line-height:1.12;margin:0 36px 22px;font-weight:800;text-align:center}
+.front p{font-size:19px;line-height:1.65;margin:0 42px 42px;opacity:.97;text-align:center}
+.bandeau{order:-1;margin:0;padding:15px 24px;background:rgba(255,255,255,.24);backdrop-filter:blur(6px);font-weight:750;font-size:16px;display:flex;justify-content:center;gap:12px;align-items:center;text-align:center}
 .back{transform:rotateY(180deg)}.back img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .back .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.38))}
 .back .centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
