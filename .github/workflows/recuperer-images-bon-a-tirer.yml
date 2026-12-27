@@ -1,0 +1,22 @@
+name: Recuperer images Bon a tirer
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  recuperer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger les images depuis Netlify
+        run: |
+          base=https://bonatirerstephanieamsellemportefolio.netlify.app/module/img
+          for f in bureau.jpg pao.jpg table-lumineuse.jpg relecture.jpg pupitre.jpg palette.jpg lin-argile-basse.jpg atelier.jpg lin-sauge.jpg diapo-1.jpg diapo-2.jpg diapo-3.jpg diapo-4.jpg diapo-5.jpg diapo-6.jpg; do curl -fsSL "$base/$f" -o "bon-a-tirer/module/img/$f" || echo "absent: $f"; done
+          ls -l bon-a-tirer/module/img
+      - name: Valider les images recuperees
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bon-a-tirer/module/img
+          git diff --cached --quiet || git commit -m "Recupere les images Bon a tirer depuis Netlify"
+          git push
