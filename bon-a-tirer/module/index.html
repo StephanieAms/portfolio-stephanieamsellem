@@ -402,7 +402,7 @@ function ecranPoste(k){
   if(k!=="relecture"){h+='<div class="opts">';c.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'" aria-pressed="false">'+esc(o)+'</button>'});h+='</div>'}
   else h+='<p style="color:var(--gris)">'+(lang==="fr"?"Cliquez sur la ligne fautive dans l'épreuve.":"Click the faulty line on the proof.")+'</p>';
   h+='<div class="mise" id="mise" hidden><div class="etiq">'+tx().miseTitre+'</div><div class="boutons">';
-  [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+(n>Math.max(1,S.jetons)?' disabled':'')+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
+  [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+''+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
   h+='</div></div></div>';
   calque(h);
   if(window.innerWidth<=820){var p=$("#panneau"),ep=document.querySelector(".epreuve");$("#sous-scene").innerHTML="";if(ep)$("#sous-scene").appendChild(ep);$("#sous-scene").appendChild(p)}
@@ -428,7 +428,7 @@ function repondre(k,choix,mise){
     var rr=document.createElement("div");rr.className="retour";
     rr.innerHTML='<div class="verdict ko">'+tx().faux+' · '+tx().perdu.replace("{n}",mise)+'</div><div class="regle"><b>'+tx().indice+'.</b> '+c.i+'</div><p>'+tx().reessayer+'</p>';
     p.insertBefore(rr,m);
-    m.querySelectorAll("button").forEach(function(b){b.disabled=+b.dataset.m>Math.max(1,S.jetons)});
+    m.querySelectorAll("button").forEach(function(b){b.disabled=+b.dataset.m>=3});
     annonce(tx().faux+". "+tx().indice+" : "+c.i);return;
   }
   p.querySelectorAll("button").forEach(function(b){b.disabled=true});
@@ -460,7 +460,7 @@ function ecranDecision(){
   ORDRE.forEach(function(k){var r=S.res[k],c=S.dossiers[k][lang];h+='<li>'+tx().postes[k]+' : '+esc(k==="relecture"?c.l[c.r]:c.o[c.r])+'</li>'});
   h+='</ul><div class="opts">';["client","lancer","resp"].forEach(function(o){h+='<button class="opt" data-o="'+o+'" aria-pressed="false">'+tx().dec[o]+'</button>'});
   h+='</div><div class="mise" id="mise" hidden><div class="etiq">'+tx().miseTitre+'</div><div class="boutons">';
-  [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+(n>Math.max(1,S.jetons)?' disabled':'')+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
+  [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+''+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
   h+='</div></div></div>';
   calque(h);
   if(window.innerWidth<=820){var p=$("#panneau");$("#sous-scene").innerHTML="";$("#sous-scene").appendChild(p)}
