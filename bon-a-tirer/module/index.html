@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 :focus-visible{outline:2px solid #FF7A55;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* HUD */
-.hud{display:flex;align-items:center;gap:1.2rem;padding:.55rem 1rem;background:var(--encre);color:var(--papier);font-family:var(--mono);font-size:.8rem;flex-wrap:wrap}
+.hud{display:flex;align-items:center;gap:1.2rem;padding:.7rem 1rem;min-height:52px;box-sizing:border-box;background:var(--encre);color:var(--papier);font-family:var(--mono);font-size:max(.8rem,13px);line-height:1.35;flex-wrap:wrap}
 .hud .titre{font-weight:500;margin-right:auto;letter-spacing:.02em}
 #chrono{font-size:1.35rem;font-weight:500;min-width:4.2ch}
 #chrono.urgent{color:#FF7A55;animation:pulse 1s infinite}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 /* scène */
 .cadre{display:flex;justify-content:center}
 .scene{position:relative;width:min(100vw,calc((100vh - 52px) * 16 / 9));aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#222}
-.scene>img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}
+.scene>img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:filter .4s}
 .scene.sombre>img.fond{filter:brightness(.55) saturate(.8)}
 .scene.froid>img.fond{filter:grayscale(.7) brightness(.6) contrast(1.1)}
 .calque{position:absolute;inset:0}
