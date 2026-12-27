@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Un module efficace ? / An effective module? — Stéphanie Amsellem</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(160deg,#fdf6ec,#e8f6f3 55%,#e3ecfb);color:#102a43;overflow-x:hidden}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:linear-gradient(160deg,#fdf6ec,#e8f6f3 55%,#e3ecfb);background-repeat:no-repeat;min-height:100vh;color:#102a43;overflow-x:hidden}
 canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;filter:blur(18px) contrast(1.05) saturate(1.2)}
 .wrap{position:relative;z-index:1;max-width:860px;margin:auto;padding:44px 24px 80px}
 .tag{letter-spacing:.25em;text-transform:uppercase;font-size:12px;color:#c49a52;font-weight:bold}
@@ -77,6 +77,6 @@ app.innerHTML=`<div class="progress"><div style="width:${i/t.steps.length*100}%"
 let AC;function beep(good){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const notes=good?[523,659,784]:[220,185];notes.forEach((f,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.18,AC.currentTime+k*.14);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+k*.14+.35);o.connect(g).connect(AC.destination);o.start(AC.currentTime+k*.14);o.stop(AC.currentTime+k*.14+.4);});}catch(e){}}
 function pick(j){const t=T[lang],o=t.steps[i][1][j];ans[i]=o[2];score=ans.reduce((a,b)=>a+(b||0),0);beep(o[2]===1);
 const good=o[2]===1,fr=lang==='fr';
-app.innerHTML=`<div style="border-radius:16px;padding:22px;background:${good?'#e2f5e9':'#fde8e0'};border:2px solid ${good?'#1e9e62':'#e0653a'}"><p style="font-size:26px;margin:0 0 10px">${good?'✅ '+(fr?'Bonne réponse !':'Correct!'):'❌'}</p><p style="font-size:18px;line-height:1.6;margin:0">${o[1]}</p></div><button onclick="i++;render()">${t.cont}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button>`;}
+app.innerHTML=`<div style="border-radius:16px;padding:22px;background:${good?'#e2f5e9':'#fde8e0'};border:2px solid ${good?'#1e9e62':'#e0653a'}"><p style="font-size:26px;margin:0 0 10px">${good?'✅ '+(fr?'Bonne réponse !':'Correct!'):'❌'}</p><p style="font-size:18px;line-height:1.6;margin:0">${o[1]}</p></div><button onclick="i++;render()">${t.cont}</button><button onclick="render()">${fr?'← Revenir en arrière':'← Back'}</button><button onclick="i=0;score=0;ans=[];render()">${fr?'↺ Retour au début':'↺ Back to start'}</button>`;}
 render();
 </script><a href="https://stephanieamsellem.com/portfolio" style="position:fixed;left:16px;bottom:16px;z-index:99999;background:#7a1f2b;color:#fff;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">← Retour portfolio</a></body></html>

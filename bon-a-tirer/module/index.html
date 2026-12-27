@@ -93,7 +93,7 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .ligne-ep:hover,.ligne-ep:focus-visible{background:#FFF2CC;border-bottom-color:var(--verm)}
 .ligne-ep[aria-pressed=true]{background:#FBE0D6;border-bottom:1.5px solid var(--verm)}
 /* panneau */
-.panneau{position:absolute;right:2cqw;top:2cqw;bottom:2cqw;width:38cqw;background:var(--papier);padding:2cqw 2.2cqw;overflow:auto;display:flex;flex-direction:column}
+.panneau{position:absolute;right:2cqw;top:2cqw;bottom:2cqw;width:min(31cqw,360px);background:rgba(251,251,248,.9);backdrop-filter:blur(6px);padding:2cqw 2.2cqw;overflow:auto;display:flex;flex-direction:column}
 .panneau .etiq{font-family:var(--mono);font-size:max(.65rem,.85cqw);letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 .panneau h2{font-size:max(1.05rem,1.9cqw);line-height:1.15;margin:.5cqw 0 1.2cqw;letter-spacing:-.01em}
 .panneau p{font-size:max(.85rem,1.15cqw);margin:0 0 1cqw}
@@ -259,13 +259,13 @@ bureau:[
   en:{i:"Look at the page count. How is a stapled catalogue folded?",q:"Does the file match the order form?",o:["Yes, it matches","No: wrong size","No: 15 pages can't be saddle-stitched"],r:2,e:"A saddle-stitched catalogue is folded in 4-page sections. 15 pages means one page is missing, probably a forgotten blank page.",g:"For saddle stitching, the page count is always a multiple of 4."}}
 ],
 pao:[
- {id:"p1",defaut:true,img:"img/lin-argile-basse.jpg",px:"520 × 390 px",taille:"138 mm",meta:"72",
+ {id:"p1",defaut:true,img:"img/lin-sauge.jpg",px:"520 × 390 px",taille:"138 mm",meta:"72",
   fr:{i:"Divisez les pixels par la largeur imprimée en pouces (mm ÷ 25,4).",q:"Cette photo peut-elle partir en impression offset ?",o:["Oui, environ 300 ppp","Non, environ 96 ppp","Limite, environ 190 ppp, à tolérer"],r:1,e:"520 px ÷ (138 mm ÷ 25,4) ≈ 96 ppp. Très loin des 250 ppp minimum : le lin deviendra une mosaïque floue.",g:"Résolution effective = pixels ÷ taille imprimée en pouces. Visez 300 ppp, jamais moins de 250."},
   en:{i:"Divide the pixels by the printed width in inches (mm ÷ 25.4).",q:"Can this photo go to offset print?",o:["Yes, about 300 ppi","No, about 96 ppi","Borderline, about 190 ppi, acceptable"],r:1,e:"520 px ÷ (138 mm ÷ 25.4) ≈ 96 ppi. Far below the 250 ppi minimum: the linen will print as a blurry mosaic.",g:"Effective resolution = pixels ÷ printed size in inches. Aim for 300 ppi, never below 250."}},
  {id:"p2",defaut:false,img:"img/lin-sauge.jpg",px:"2 480 × 1 395 px",taille:"210 mm",meta:"72",
   fr:{i:"La résolution inscrite dans le fichier compte-t-elle vraiment ? Calculez avec les pixels et la taille imprimée.",q:"Cette photo peut-elle partir en impression offset ?",o:["Non : les propriétés indiquent 72 ppp","Oui : environ 300 ppp à cette taille","Non : environ 150 ppp"],r:1,e:"2 480 px ÷ (210 mm ÷ 25,4) = 300 ppp. Les « 72 ppp » des propriétés ne veulent rien dire tant qu'on ignore la taille d'impression.",g:"Seule compte la résolution à la taille imprimée, pas la valeur inscrite dans le fichier."},
   en:{i:"Does the stored resolution really matter? Work it out from the pixels and the printed size.",q:"Can this photo go to offset print?",o:["No: properties say 72 ppi","Yes: about 300 ppi at this size","No: about 150 ppi"],r:1,e:"2,480 px ÷ (210 mm ÷ 25.4) = 300 ppi. The “72 ppi” in the properties means nothing until you know the printed size.",g:"Only the resolution at printed size counts, not the value stored in the file."}},
- {id:"p3",defaut:true,img:"img/lin-argile-basse.jpg",px:"600 × 400 px",taille:"150 mm",meta:"300",
+ {id:"p3",defaut:true,img:"img/lin-sauge.jpg",px:"600 × 400 px",taille:"150 mm",meta:"300",
   fr:{i:"Ne vous fiez pas à la résolution inscrite : divisez les pixels par la largeur imprimée en pouces.",q:"Cette photo peut-elle partir en impression offset ?",o:["Oui : les propriétés indiquent 300 ppp","Non : environ 100 ppp à cette taille","Oui : environ 260 ppp"],r:1,e:"600 px ÷ (150 mm ÷ 25,4) ≈ 102 ppp. Le « 300 ppp » affiché est trompeur : l'image est trop petite pour cette taille.",g:"Ne vous fiez jamais à la résolution inscrite : calculez-la à la taille imprimée."},
   en:{i:"Don't trust the stored resolution: divide the pixels by the printed width in inches.",q:"Can this photo go to offset print?",o:["Yes: properties say 300 ppi","No: about 100 ppi at this size","Yes: about 260 ppi"],r:1,e:"600 px ÷ (150 mm ÷ 25.4) ≈ 102 ppi. The “300 ppi” shown is misleading: the image is too small for this size.",g:"Never trust the stored resolution: calculate it at printed size."}}
 ],
@@ -295,7 +295,7 @@ relecture:[
 var ORDRE=["bureau","pao","table","relecture"];
 var DIAPO={bureau:2,pao:4,table:3,relecture:5,pupitre:6};
 var POS={bureau:[17,77],pao:[16,36],table:[54,52],relecture:[84,45],pupitre:[52,30]};
-var IMG={bureau:"img/bureau.jpg",pao:"img/pao.jpg",table:"img/table-lumineuse.jpg",relecture:"img/relecture.jpg",pupitre:"img/pupitre.jpg"};
+var IMG={bureau:"../img/jeu-poste-fr.jpg",pao:"../img/jeu-poste-fr.jpg",table:"../img/jeu-retour-fr.jpg",relecture:"img/atelier.jpg",pupitre:"../img/jeu-pupitre-fr.jpg"};
 
 /* ===== État ===== */
 var lang=(navigator.language||"fr").slice(0,2)==="en"?"en":"fr";
@@ -491,7 +491,7 @@ function rendreFin(){
   var surFaux=items.some(function(i){return i.mise===3&&!i.ok}),douteJuste=items.filter(function(i){return i.mise===1&&i.ok}).length;
   var lec=surFaux?tx().lecture.sur:(douteJuste>=2?tx().lecture.doute:tx().lecture.cal);
   var titre=raison==="temps"?tx().finTempsT:(decOk?tx().finOkT:tx().finKoT),txt=raison==="temps"?tx().finTemps:(decOk?tx().finOk:tx().finKo);
-  fond("img/palette.jpg",decOk?"":"froid");
+  fond("../img/jeu-fin-fr.jpg",decOk?"":"froid");
   var h='<div class="fin" id="fin"><div class="etiq" style="font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)">'+(lang==="fr"?"Fin de poste":"End of shift")+'</div><h2>'+titre+'</h2><p>'+txt+'</p>'+
     '<div class="gros">'+F.score+'<small>'+tx().pts+'</small>'+(F.neuf?'<span class="nouveau">'+tx().nouveau+'</span>':'')+'</div>'+
     '<div class="stats"><div><b>'+ORDRE.filter(function(k){return S.res[k]&&S.res[k].premier}).length+'/4</b><span>'+tx().premier+'</span></div><div><b>'+fmt(raison==="temps"?0:S.t)+'</b><span>'+tx().temps+'</span></div><div><b>'+(c3.length?c3ok+'/'+c3.length:'–')+'</b><span>'+tx().calib+'</span></div></div>'+
@@ -512,14 +512,14 @@ function montage(){
   var ancien=$("#montage");if(ancien)ancien.remove();
   var inv={};Object.keys(DIAPO).forEach(function(k){inv[DIAPO[k]]=k});
   var h='<div class="montage-in"><div class="montage-tete"><div><h2>'+tx().compTitre+'</h2><p>'+tx().compTexte+'</p></div><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn clair" href="avant-powerpoint-origine.pptx" download>'+tx().telecharger+'</a><button class="btn clair" id="bFermer">'+tx().fermer+' ✕</button></div></div><div class="montage-grille">';
-  for(var i=1;i<=6;i++){var k=inv[i];h+='<figure><button class="vignette" data-i="'+i+'"><img src="img/diapo-'+i+'.jpg" alt="'+(lang==="fr"?"Diapositive ":"Slide ")+i+'"></button><figcaption><b>'+i+'</b> · '+(k?tx().postes[k]:(lang==="fr"?"Titre":"Title"))+'</figcaption></figure>'}
+  for(var i=1;i<=6;i++){var k=inv[i];h+='<figure><button class="vignette" data-i="'+i+'"><img src="../avant/diapo-'+i+'.jpg" alt="'+(lang==="fr"?"Diapositive ":"Slide ")+i+'"></button><figcaption><b>'+i+'</b> · '+(k?tx().postes[k]:(lang==="fr"?"Titre":"Title"))+'</figcaption></figure>'}
   h+='</div><div class="agrandi" id="agrandi" hidden><img id="imgGrand" alt=""><button class="btn clair" id="bRetourGrille">← '+(lang==="fr"?"Toutes les diapositives":"All slides")+'</button></div></div>';
   var d=document.createElement("div");d.id="montage";d.className="montage";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",tx().compTitre);d.innerHTML=h;document.body.appendChild(d);
   function touche(e){if(e.key==="Escape"){if(!$("#agrandi").hidden){$("#agrandi").hidden=true;$("#bFermer").focus()}else fermer()}}
   function fermer(){document.removeEventListener("keydown",touche);d.remove();var b=$("#bComparer");if(b)b.focus()}
   $("#bFermer").onclick=fermer;
   document.addEventListener("keydown",touche);
-  d.querySelectorAll(".vignette").forEach(function(b){b.onclick=function(){$("#imgGrand").src="img/diapo-"+b.dataset.i+".jpg";$("#imgGrand").alt=b.querySelector("img").alt;$("#agrandi").hidden=false;$("#bRetourGrille").focus()}});
+  d.querySelectorAll(".vignette").forEach(function(b){b.onclick=function(){$("#imgGrand").src="../avant/diapo-"+b.dataset.i+".jpg";$("#imgGrand").alt=b.querySelector("img").alt;$("#agrandi").hidden=false;$("#bRetourGrille").focus()}});
   $("#bRetourGrille").onclick=function(){$("#agrandi").hidden=true;$("#bFermer").focus()};
   $("#bFermer").focus();
 }
