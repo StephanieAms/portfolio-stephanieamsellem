@@ -172,7 +172,7 @@ summary b{font-family:var(--mono);font-weight:500}
   .liste-postes .poste:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:820px){ /* Mobile v2 : la scène épouse l'image 16/9, aucun grand noir, le texte vit dessous */ html,body{overflow-x:hidden} body{display:block;height:auto;min-height:100dvh;overflow-y:auto} .hud{flex-wrap:nowrap;gap:.45rem;padding:.35rem .5rem;min-height:56px;font-size:.72rem} .hud .titre{display:none} .jetons{margin-right:auto} .code{gap:.15rem}.code span{width:1.15rem;height:1.5rem;font-size:.85rem} #chrono{font-size:1.05rem;min-width:3.6ch} .hud button{min-width:48px;min-height:48px;padding:.2rem .45rem} .scene{display:block;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;background:#111014} .scene>img.fond{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:contain!important;object-position:center} #calque{position:absolute;inset:0} .voile{display:none} #sous-scene{display:block;background:#17151c;padding-bottom:1rem} #sous-scene:empty{display:none;padding:0} .ouverture{position:relative;left:auto;bottom:auto;width:auto;max-width:none!important;padding:1.2rem 1.1rem .4rem;background:#17151c;color:#FBFBF8} .ouverture h1{font-size:2.15rem;line-height:1.02} .ouverture p{font-size:1rem;max-width:none} .panneau,.fin{position:relative;left:auto;right:auto;bottom:auto;width:auto;max-width:none;max-height:none;overflow:visible;margin:.7rem} .doc,.ecran-pao,.page{position:relative;left:auto!important;top:auto!important;width:auto!important;max-width:none;margin:.7rem} .consigne{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:.7rem;color:#FBFBF8} .epreuve{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:.7rem} .poste{width:48px;height:48px;min-width:48px;min-height:48px;font-size:1.05rem;touch-action:manipulation} .opt,.certitude button,.btn,.ligne-ep,.liste-postes button{min-height:48px;touch-action:manipulation} .liste-postes{padding:.8rem .8rem 0} } </style>
+@media (max-width:820px){ /* Mobile v2 : la scène épouse l'image 16/9, aucun grand noir, le texte vit dessous */ html,body{overflow-x:hidden} body{display:block;height:auto;min-height:100dvh;overflow-y:auto} .hud{flex-wrap:nowrap;gap:.45rem;padding:.35rem .5rem;min-height:56px;font-size:.72rem} .hud .titre{display:none} .jetons{margin-right:auto} .code{gap:.15rem}.code span{width:1.15rem;height:1.5rem;font-size:.85rem} #chrono{font-size:1.05rem;min-width:3.6ch} .hud button{min-width:48px;min-height:48px;padding:.2rem .45rem} .scene{display:block;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;background:#111014} .scene>img.fond{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:contain!important;object-position:center} #calque{position:absolute;inset:0} .voile{display:none} #sous-scene{display:block;background:#17151c;padding-bottom:1rem} #sous-scene:empty{display:none;padding:0} .ouverture{position:relative;left:auto;bottom:auto;width:auto;max-width:none!important;padding:1.2rem 1.1rem .4rem;background:#17151c;color:#FBFBF8} .ouverture h1{font-size:2.15rem;line-height:1.02} .ouverture p{font-size:1rem;max-width:none} .panneau,.fin{position:relative;left:auto;right:auto;bottom:auto;width:auto;max-width:none;max-height:none;overflow:visible;margin:.7rem} .doc,.ecran-pao,.page{position:relative;left:auto!important;top:auto!important;width:auto!important;max-width:none;margin:.7rem} .consigne{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:.7rem;color:#FBFBF8} .epreuve{position:relative;left:auto;top:auto;width:auto;max-width:none;margin:.7rem} .poste{width:48px;height:48px;min-width:48px;min-height:48px;font-size:1.05rem;touch-action:manipulation} .opt,.certitude button,.btn,.ligne-ep,.liste-postes button{min-height:48px;touch-action:manipulation} .liste-postes{padding:.8rem .8rem 0} #calque .poste{justify-content:center;padding:0;min-height:48px} .page{height:min(125vw,560px)} .ecran-pao{height:56vw;max-height:340px} .legende{position:relative;left:auto!important;top:auto!important;width:auto;max-width:none;margin:.2rem .7rem;color:#FBFBF8} .clavier button,.mise button,summary{min-height:48px} } </style>
 </head>
 <body>
 <div class="hud" role="banner">
@@ -302,7 +302,7 @@ var lang=(navigator.language||"fr").slice(0,2)==="en"?"en":"fr";
 try{var l=localStorage.getItem("bat-lang");if(l)lang=l}catch(e){}
 var son=true,S,timer=null,vue="titre",actuel=null,choixTmp=null;
 function nouvellePartie(){
-  S={t:240,jetons:5,serie:0,dossiers:{},res:{},digits:{},fini:false,decision:null,decMise:null};
+  S={t:240,jetons:5,serie:0,dossiers:{},res:{},digits:{},fini:false,decision:null,decMise:null,ordres:{}};
   ORDRE.forEach(function(k){var a=POOL[k];S.dossiers[k]=a[Math.floor(Math.random()*a.length)];S.digits[k]=Math.floor(Math.random()*10)});
 }
 nouvellePartie();
@@ -355,7 +355,7 @@ function ecranHub(){
     h+='<button class="poste'+cls+'" style="left:'+POS[k][0]+'%;top:'+POS[k][1]+'%" data-k="'+k+'"'+(fait||!ouvert?' aria-disabled="true" tabindex="-1"':'')+'><span class="pastille">'+(fait?S.digits[k]:i+1)+'</span><span class="lib">'+tx().postes[k]+'</span></button>'});
   h+='<button class="poste pupitre'+(tous?' pret':' verrou')+'" style="left:'+POS.pupitre[0]+'%;top:'+POS.pupitre[1]+'%" data-k="pupitre"'+(tous?'':' aria-disabled="true" tabindex="-1"')+'><span class="pastille">5</span><span class="lib">'+tx().postes.pupitre+'</span></button>';
   calque(h);
-  if(window.innerWidth<=820){var l='<div class="liste-postes">';document.querySelectorAll(".poste").forEach(function(b){l+=b.outerHTML});$("#sous-scene").innerHTML=l+'</div>';document.querySelectorAll("#calque .poste").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")})}
+  if(window.innerWidth<=820){var l='<div class="liste-postes">';document.querySelectorAll(".poste").forEach(function(b){l+=b.outerHTML});var cg=document.querySelector(".consigne");$("#sous-scene").innerHTML=(cg?cg.outerHTML:"")+l+'</div>';if(cg)cg.remove();document.querySelectorAll("#calque .poste").forEach(function(b){b.tabIndex=-1;b.setAttribute("aria-hidden","true")})}
   document.querySelectorAll(".poste").forEach(function(b){b.onclick=function(){if(b.classList.contains("verrou")||b.classList.contains("fait"))return;bip("clic");var k=b.dataset.k;k==="pupitre"?ecranPupitre():ecranPoste(k)}});
   var act=document.querySelector(".liste-postes .actif, .liste-postes .pret")||document.querySelector("#calque .actif, #calque .pret");if(act)act.focus({preventScroll:true});
 }
@@ -405,7 +405,7 @@ function ecranPoste(k){
   [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+''+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
   h+='</div></div></div>';
   calque(h);
-  if(window.innerWidth<=820){var p=$("#panneau"),ep=document.querySelector(".epreuve");$("#sous-scene").innerHTML="";if(ep)$("#sous-scene").appendChild(ep);$("#sous-scene").appendChild(p)}
+  if(window.innerWidth<=820){var p=$("#panneau"),ep=document.querySelector(".epreuve"),ss=$("#sous-scene");ss.innerHTML="";document.querySelectorAll(".doc,.ecran-pao,.page,.consigne,.legende").forEach(function(el){ss.appendChild(el)});if(ep)ss.appendChild(ep);ss.appendChild(p)}
   var sel=k==="relecture"?".ligne-ep":".opt";
   document.querySelectorAll(sel).forEach(function(b){b.onclick=function(){bip("clic");choixTmp=+b.dataset.i;document.querySelectorAll(sel).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});var m=$("#mise");m.hidden=false;var b1=m.querySelector("button:not([disabled])");if(b1&&!m.dataset.vu){m.dataset.vu=1}}});
   document.querySelectorAll("#mise button").forEach(function(b){b.onclick=function(){if(choixTmp===null)return;repondre(k,choixTmp,+b.dataset.m)}});
@@ -446,7 +446,7 @@ function ecranPupitre(){
   [1,2,3,4,5,6,7,8,9].forEach(function(n){h+='<button data-n="'+n+'">'+n+'</button>'});
   h+='<button data-n="c">'+tx().effacer+'</button><button data-n="0">0</button><button data-n="ok" style="background:var(--encre);color:var(--papier)">'+tx().valider+'</button></div><div id="pupMsg" class="verdict ko" aria-live="polite"></div></div>';
   calque(h);
-  if(window.innerWidth<=820){var p=$("#panneau"),ss=$("#sous-scene");ss.innerHTML="";$$(".doc,.ecran-pao,.page,.consigne").forEach(function(el){ss.appendChild(el)});ss.appendChild(p)}
+  if(window.innerWidth<=820){var p=$("#panneau"),ss=$("#sous-scene");ss.innerHTML="";document.querySelectorAll(".doc,.ecran-pao,.page,.consigne").forEach(function(el){ss.appendChild(el)});ss.appendChild(p)}
   function maj(){$("#lcd").textContent=(saisie+"____").slice(0,4)}
   document.querySelectorAll(".clavier button").forEach(function(b){b.onclick=function(){var n=b.dataset.n;bip("clic");
     if(n==="c"){saisie=""}else if(n==="ok"){if(saisie===code){bip("ok");flash("ok");ecranDecision();return}else{bip("ko");flash("ko");penalite(10);$("#pupMsg").textContent=tx().codeFaux;saisie=""}}
@@ -463,7 +463,7 @@ function ecranDecision(){
   [1,2,3].forEach(function(n){h+='<button data-m="'+n+'"'+''+'><span class="pions">'+'<i></i>'.repeat(n)+'</span>'+tx().mise[n-1]+'</button>'});
   h+='</div></div></div>';
   calque(h);
-  if(window.innerWidth<=820){var p=$("#panneau"),ss=$("#sous-scene");ss.innerHTML="";$$(".doc,.ecran-pao,.page,.consigne").forEach(function(el){ss.appendChild(el)});ss.appendChild(p)}
+  if(window.innerWidth<=820){var p=$("#panneau"),ss=$("#sous-scene");ss.innerHTML="";document.querySelectorAll(".doc,.ecran-pao,.page,.consigne").forEach(function(el){ss.appendChild(el)});ss.appendChild(p)}
   document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){bip("clic");choixD=b.dataset.o;document.querySelectorAll(".opt").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});$("#mise").hidden=false}});
   document.querySelectorAll("#mise button").forEach(function(b){b.onclick=function(){if(!choixD)return;S.decision=choixD;S.decMise=+b.dataset.m;finPartie("decision")}});
   focusPremier();
