@@ -65,7 +65,7 @@ jobs:
           for p in allp:
               txt=p.text; new=txt
               new=re.sub(r'Évaluations psychologiques.*?(?:établissements scolaires|deux écoles)','Psychological assessments, test administration, clinical interviews in different schools',new)
-              new=new.replace('Remédiation cognitive certifiée','Certified cognitive remediation').replace('Cognitive remediation certified','Certified cognitive remediation')
+              new=new.replace('Remédiation cognitive certifiée','Certified cognitive remediation').replace('Cognitive remediation certifiée','Certified cognitive remediation').replace('Cognitive remediation certified','Certified cognitive remediation')
               new=re.sub(r'\bcertifiée\b','certified',new)
               new=re.sub(r'\bCertifiée\b','Certified',new)
               if new!=txt:
