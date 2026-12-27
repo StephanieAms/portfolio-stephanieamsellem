@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autism routine guide · Stéphanie Amsellem</title>
+<meta name="description" content="Sample of a practical routine guide for parents of preschool children newly diagnosed with autism.">
+<meta name="robots" content="noindex">
+<style>
+:root{--cream:#fbf5e6;--paper:#fffdf7;--sage:#a9c3a7;--deep:#2f4f3b;--ink:#22352a;--blue:#c3dbeb;--navy:#24506f;--change:#fbe28a;--line:#d9d6c3}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.in{max-width:1120px;margin:auto;padding:clamp(32px,5vw,68px) clamp(16px,4vw,40px)}
+h1{font-size:clamp(33px,5vw,52px);line-height:1.06;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,37px);line-height:1.12;margin:0 0 12px;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}p{margin:0 0 14px;max-width:66ch}a{color:inherit}
+.lead{font-size:19px}.small{font-size:15px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:46px;cursor:pointer;font-weight:650;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--deep);border:2px solid var(--deep);padding:10px 18px}
+.btn:hover{filter:brightness(1.1)}:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+/* first screen */
+#hero{background:var(--sage)}#hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.strip{background:var(--paper);border-radius:22px;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;box-shadow:0 18px 0 -6px #8eac8c}
+.pic{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 6px;text-align:center;font-weight:700;font-size:16px;line-height:1.2}
+.pic img{width:100%;height:auto;max-width:112px;display:block;margin:0 auto 6px}.pic.ch{background:var(--change)}
+/* builder */
+#build{background:var(--paper)}.tools{margin:20px 0 16px}
+.seg{display:inline-flex;border:2px solid var(--deep);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+#cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#cards li{display:flex;flex-direction:column;gap:8px}#cards .pic{flex:1;position:relative;padding:14px 8px;cursor:pointer;width:100%}
+#cards .done{opacity:.42}#cards .done::after{content:"Done";position:absolute;top:8px;right:8px;background:var(--deep);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px}
+.was{display:block;font-weight:500;font-size:14px;margin-top:4px}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ctl button,.chg,.ctl2{border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;cursor:pointer;font-size:15px;width:100%}
+.chg[aria-pressed=true]{background:var(--change);border-color:#c9a92c}
+.ctl button:disabled{opacity:.35;cursor:default}
+select{border:1.5px solid var(--deep);border-radius:10px;background:#fff;padding:9px 10px;min-height:44px;max-width:100%;font-size:16px}
+#cards.ft{grid-template-columns:repeat(2,minmax(0,260px))}#cards.ft .ctl,#cards.ft .chg,#cards.ft select{display:none}
+#cards.ft li::before{content:attr(data-w);font-weight:750;font-size:22px}
+#hint{margin:18px 0 0;padding:14px 18px;background:var(--blue);border-radius:12px;max-width:none}
+/* steps */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:26px}
+.three>div{border-top:5px solid var(--deep);padding-top:14px}
+#move{background:var(--blue)}.talk{width:100%;border-collapse:collapse;margin-top:18px;background:var(--paper);border-radius:16px;overflow:hidden}
+.talk th,.talk td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}.talk tr:last-child td{border:0}.talk thead th{background:var(--navy);color:#fff}
+#change .in{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}
+.big{background:var(--change);border:4px solid var(--ink);border-radius:26px;padding:26px;text-align:center;font-weight:800;font-size:32px;max-width:300px;transform:rotate(-3deg);margin:auto}.big img{width:100%;height:auto;display:block}
+ol.say{padding-left:22px;margin:0}ol.say li{margin-bottom:10px;padding-left:6px}
+#school{background:var(--paper)}.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.form label{font-weight:650;display:block}.form textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--sage);border-radius:12px;padding:12px;min-height:84px;background:#fff;font-weight:400;font-size:16px;resize:vertical}
+#week table{width:100%;border-collapse:collapse;background:var(--paper);margin:18px 0}#week th,#week td{border:1.5px solid var(--line);padding:10px;text-align:center;height:46px}#week th:first-child{text-align:left}
+#why{background:var(--deep);color:#f6f4e8}#why a{color:#fff}#why .three>div{border-color:var(--change)}#why :focus-visible{outline-color:var(--change)}
+#next .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,60px)}#next ul,#next ol{padding-left:22px;margin:0}#next li{margin-bottom:9px}
+footer{background:var(--sage)}footer .in{padding-block:34px}.scroll{overflow-x:auto}
+#pcards{display:none}
+@media(max-width:860px){#hero .in,#change .in,#next .cols,.three{grid-template-columns:1fr}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#cards.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.form{grid-template-columns:1fr}.talk thead{display:none}.talk tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}.talk td{display:block;border:0;padding:4px 16px}.talk td:first-child{font-weight:700}#week th,#week td{padding:6px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:12.5pt}.in{padding:0}section,header,footer,.noprint{display:none!important}
+body[data-p=cards] #pcards{display:grid!important;grid-template-columns:1fr 1fr;gap:0}#pcards .pic{border:2px dashed #555;border-radius:0;padding:16px;font-size:22pt;break-inside:avoid}#pcards .pic img{max-width:50mm}
+body[data-p=guide] #teach,body[data-p=guide] #move,body[data-p=guide] #change,body[data-p=school] #school,body[data-p=week] #week{display:block!important;background:#fff;margin-bottom:9mm}
+body[data-p=guide] .three{grid-template-columns:repeat(3,1fr)}body[data-p=guide] #change .in{grid-template-columns:1fr 4fr}.big{font-size:14pt;padding:10px}.form textarea{min-height:32mm}h2{font-size:20pt}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header id="hero"><div class="in"><div>
+<h1>Calmer days start with a routine you teach together</h1>
+<p class="lead">A sample of a practical guide for parents of preschool children who are newly navigating an autism diagnosis. Try it, change it, print it.</p>
+<div class="row"><a class="btn" href="#build">Build a routine</a><button class="btn alt" data-print="guide" id="btn-print-guide">Print the parent pages</button></div>
+</div><div class="strip" id="herostrip" role="img" aria-label="A morning routine in five picture cards, and a yellow change card"></div></div></header>
+
+<main>
+<section id="build"><div class="in">
+<h2>Build a routine your child can see</h2>
+<p>Choose a moment of the day and keep only the steps that matter in your home. Tap a card when the step is done.</p>
+<div class="row tools"><div class="seg" id="moments" role="group" aria-label="Moment of the day"></div><div class="seg" role="group" aria-label="Number of cards"><button id="v-all" aria-pressed="true">Whole routine</button><button id="v-ft" aria-pressed="false">First, then</button></div></div>
+<ul id="cards"></ul>
+<p id="hint" role="status"></p>
+<div class="row" style="margin-top:18px"><label for="add">Add a step <select id="add"></select></label><button class="btn alt" id="undo">Undo</button><button class="btn" data-print="cards" id="btn-print-cards">Print these cards</button></div>
+<p class="small" style="margin-top:14px">Nothing you choose here is saved or sent.</p>
+</div></section>
+
+<section id="teach"><div class="in"><h2>The cards need a teacher: you</h2>
+<p>Hanging a schedule on the wall is rarely enough. Children learn to use it when an adult shows them how, in the same order, over several days.</p>
+<div class="three"><div><h3>Show</h3><p>Stand next to your child, point to the card and name the step in two or three words. Then go and do it.</p></div><div><h3>Do it together</h3><p>Guide the step with a gesture or a gentle prompt. At the end, let your child turn the card over.</p></div><div><h3>Step back</h3><p>When a step goes well for several days, help a little less. Point without speaking, then simply wait.</p></div></div>
+<p style="margin-top:20px"><strong>Pictures not clear yet?</strong> Use a photo of your own bathroom or a real object, such as the cup or the shoes. Pick the form your child understands today.</p>
+</div></section>
+
+<section id="move"><div class="in"><h2>Moving from one activity to the next</h2>
+<p>Stopping something enjoyable is hard. Tell your child what ends, what comes next, and allow time to react.</p>
+<table class="talk"><thead><tr><th>What you see</th><th>What you do</th><th>What you can say</th></tr></thead><tbody>
+<tr><td>Your child is playing calmly</td><td>Show the next card before the activity ends. A sand timer can help some children.</td><td>“Two more minutes, then shoes.”</td></tr>
+<tr><td>Your child looks away or keeps playing</td><td>Move closer, show the card again and wait about ten seconds before repeating.</td><td>“Blocks finished. Shoes.”</td></tr>
+<tr><td>Your child refuses or cries</td><td>Use fewer words. Offer one small choice that still leads to the step.</td><td>“Red shoes or blue shoes?”</td></tr>
+<tr><td>Your child is overwhelmed</td><td>Pause the routine. Lower noise and light, stay near, and return to it later or skip the step.</td><td>“I’m here. We can wait.”</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="change"><div class="in"><div class="big" id="bigchange"></div><div><h2>Teach the change card before you need it</h2>
+<p>The first change should be good news. Your child then learns that this card means “something is different”, and that you will explain what.</p>
+<ol class="say"><li><strong>Practise with a happy surprise.</strong> Swap one step for a favourite game, and show the yellow card first.</li><li><strong>Then try a neutral change.</strong> Toast instead of cereal, or a different road to school.</li><li><strong>On a difficult day, use the same steps.</strong> Show the card, name what is cancelled, and show what replaces it.</li><li><strong>Keep the next step familiar.</strong> One change at a time is easier to accept.</li></ol></div></div></section>
+
+<section id="school"><div class="in"><h2>One page for the teacher, so school starts from what works</h2>
+<p>Fill this in and share it before the first day or after a holiday. Ask the teacher to use the same pictures and the same words.</p>
+<div class="form" id="sform"></div>
+<div class="row noprint"><button class="btn" data-print="school" id="btn-print-school">Print the school page</button><span class="small">Your answers stay in this page and disappear when you close it.</span></div>
+</div></section>
+
+<section id="week"><div class="in"><h2>Look for patterns over a full week</h2>
+<p>Each day, write <strong>A</strong> for alone, <strong>H</strong> for with help, or <strong>N</strong> for not today. After a week, change one thing only.</p>
+<div class="scroll"><table><thead><tr><th>Step</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody id="wrows"></tbody></table></div>
+<p><strong>A hard morning is information.</strong> Check noise, tiredness, hunger and time before you decide that the routine has failed.</p>
+<button class="btn noprint" data-print="week" id="btn-print-week">Print the weekly sheet</button>
+</div></section>
+
+<section id="why"><div class="in"><h2>Why the guide is built this way</h2>
+<div class="three"><div><h3>Visual schedules have support</h3><p>A review of 31 studies found that they can be considered an evidence-based practice for autistic people, especially when combined with systematic teaching. <a href="https://doi.org/10.1007/s10803-014-2201-z">Knight et al., 2014</a></p></div><div><h3>A picture alone may not be enough</h3><p>A 2025 review found insufficient evidence that the schedule itself is what improves transitions. That is why this guide spends more time on what the adult does. <a href="https://doi.org/10.1002/bin.70028">Mouzakes and Thompson, 2025</a></p></div><div><h3>Every child needs adjustments</h3><p>The French health authority advises families to adapt spaces, visual cues and the organisation of time to the child’s needs. <a href="https://www.has-sante.fr/jcms/p_4522498/fr/trouble-du-spectre-de-l-autisme-tsa-ce-qu-il-est-utile-de-savoir-pour-accompagner-votre-enfant">HAS, 2026, in French</a></p></div></div>
+<p style="margin-top:22px">The sample phrases and tips are general suggestions. They do not replace advice from the professionals who know your child.</p>
+</div></section>
+
+<section id="next"><div class="in"><div class="cols"><div><h2>What the full guide would contain</h2><ul><li>Getting started: one routine, one week</li><li>Morning, mealtime, going out and bedtime</li><li>Transitions, with phrases for each situation</li><li>Preparing for school with the teacher</li><li>Changes, holidays and difficult days</li><li>Printable cards, school page and weekly sheet</li></ul></div>
+<div><h2>Three questions before writing</h2><ol><li>Will parents read it on a phone, on paper, or both?</li><li>Which languages and family situations should the examples reflect?</li><li>Which autism professional will review the final text with us?</li></ol></div></div></div></section>
+</main>
+<div id="pcards"></div>
+<footer><div class="in"><h3>Designed by Stéphanie Amsellem</h3><p>Instructional designer. Nursery and elementary school teacher in Paris since 2010, cognitive mediator with more than 150 remediation sessions, first-year master’s degree in developmental psychology.</p>
+<div class="row"><a href="mailto:stephanie.partouche.amsellem@gmail.com">Email</a><a href="/cv-stephanie-amsellem-en.pdf">CV</a><a href="/">Portfolio</a></div></div></footer>
+
+<script>{
+const P={
+wake:['Wake up','img/wake.png'],
+toilet:['Toilet','img/toilet.png'],
+wash:['Wash hands','img/wash.png'],
+dress:['Get dressed','img/dress.png'],
+eat:['Breakfast','img/eat.png'],
+teeth:['Brush teeth','img/teeth.png'],
+shoes:['Shoes on','img/shoes.png'],
+go:['Time to go','img/go.png'],
+home:['Back home','img/home.png'],
+snack:['Snack','img/snack.png'],
+play:['Play','img/play.png'],
+bath:['Bath','img/bath.png'],
+story:['Story','img/story.png'],
+sleep:['Sleep','img/sleep.png']};
+const CH='img/change.png';
+const M={Morning:['wake','toilet','dress','eat','go'],'After school':['home','shoes','wash','snack','play'],Bedtime:['bath','teeth','story','sleep']};
+const LBL={'After school':{shoes:'Shoes off'}};
+const $=i=>document.getElementById(i),svg=p=>`<img class="i" src="${p}" alt="" width="560" height="560">`;
+let moment='Morning',ft=false,hist=[],list=[];
+const load=m=>M[m].map(k=>({k,done:false,to:null}));list=load(moment);
+const name=k=>(LBL[moment]||{})[k]||P[k][0];
+const save=()=>{hist.push(JSON.stringify([moment,list]));if(hist.length>40)hist.shift()};
+const opts=(sel,first)=>`<option value="">${first}</option>`+Object.keys(P).map(k=>`<option value="${k}"${k===sel?' selected':''}>${name(k)}</option>`).join('');
+function draw(){
+ $('moments').innerHTML=Object.keys(M).map(m=>`<button data-m="${m}" aria-pressed="${m===moment}">${m}</button>`).join('');
+ $('v-all').setAttribute('aria-pressed',!ft);$('v-ft').setAttribute('aria-pressed',ft);
+ let v=list.map((c,n)=>({c,n}));if(ft)v=v.filter(x=>!x.c.done).slice(0,2);
+ $('cards').className=ft?'ft':'';
+ $('cards').innerHTML=v.map(({c,n},j)=>{const k=c.to||c.k,ch=c.to!==null;return `<li data-w="${j?'Then':'First'}"><button class="pic${ch?' ch':''}${c.done?' done':''}" data-a="done" data-n="${n}" id="card-${n}" aria-pressed="${c.done}">${svg(ch&&!c.to?CH:P[k][1])}${ch&&!c.to?'Change':name(k)}${ch?`<span class="was">instead of ${name(c.k).toLowerCase()}</span>`:''}</button>
+ <div class="ctl"><button data-a="up" data-n="${n}" aria-label="Move ${name(c.k)} earlier"${n?'':' disabled'}>←</button><button data-a="down" data-n="${n}" aria-label="Move ${name(c.k)} later"${n<list.length-1?'':' disabled'}>→</button><button data-a="del" data-n="${n}" aria-label="Remove ${name(c.k)}">✕</button></div>
+ <button class="chg" data-a="chg" data-n="${n}" aria-pressed="${ch}">${ch?'Cancel change':'Plan changed'}</button>${ch?`<select data-n="${n}" id="to-${n}" aria-label="What comes instead of ${name(c.k)}">${opts(c.to,'What comes instead?')}</select>`:''}</li>`}).join('')||'<li>All done. Well done, both of you.</li>';
+ const left=list.filter(c=>!c.done).length,chn=list.some(c=>c.to!==null);
+ $('hint').textContent=!list.length?'Add a first step below.':!left?'Routine finished. Undo, or choose a moment to start again.':chn?'Show the yellow card first, then show what comes instead.':ft?'Two cards at a time suit a child who is new to picture schedules. Tap the first card when it is done.':list.length>6?'That is a long routine. Try splitting it, or use “First, then”.':'If '+list.length+' cards feel like too many, start with “First, then”.';
+ $('add').innerHTML=opts('','Choose…');$('undo').disabled=!hist.length;$('undo').style.opacity=hist.length?1:.45;
+ $('pcards').innerHTML=list.map(c=>{const k=c.to||c.k;return `<div class="pic">${svg(P[k][1])}${name(k)}</div>`}).join('')+`<div class="pic ch">${svg(CH)}Change</div>`;
+ $('wrows').innerHTML=list.map(c=>`<tr><th scope="row">${name(c.to||c.k)}</th>${'<td></td>'.repeat(5)}</tr>`).join('');
+}
+$('moments').onclick=e=>{const m=e.target.dataset.m;if(m){save();moment=m;list=load(m);draw()}};
+$('v-all').onclick=()=>{ft=false;draw()};$('v-ft').onclick=()=>{ft=true;draw()};
+$('cards').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const n=+b.dataset.n,a=b.dataset.a;save();
+ if(a==='done')list[n].done=!list[n].done;if(a==='del')list.splice(n,1);if(a==='chg')list[n].to=list[n].to===null?'':null;
+ if(a==='up')[list[n-1],list[n]]=[list[n],list[n-1]];if(a==='down')[list[n+1],list[n]]=[list[n],list[n+1]];draw();
+ const f=a==='done'?$('card-'+n):a==='chg'?($('to-'+n)||$('card-'+n)):$('card-'+Math.max(0,Math.min(list.length-1,a==='up'?n-1:a==='down'?n+1:n)));if(f)f.focus()};
+$('cards').onchange=e=>{if(e.target.matches('select')){save();list[+e.target.dataset.n].to=e.target.value;draw()}};
+$('add').onchange=e=>{if(e.target.value){save();list.push({k:e.target.value,done:false,to:null});draw()}};
+$('undo').onclick=()=>{if(hist.length){[moment,list]=JSON.parse(hist.pop());draw()}};
+$('herostrip').innerHTML=M.Morning.map(k=>`<div class="pic">${svg(P[k][1])}${P[k][0]}</div>`).join('')+`<div class="pic ch">${svg(CH)}Change</div>`;
+$('bigchange').innerHTML=svg(CH)+'Change';
+$('sform').innerHTML=['I like, and I am good at','I communicate by','What helps me move to the next activity','How to tell me that plans have changed','What can be too much for me (noise, crowds, textures)','What helps me feel calm again'].map((t,n)=>`<label for="s${n}">${t}<textarea id="s${n}"></textarea></label>`).join('');
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>{document.body.dataset.p=b.dataset.print;window.print()});
+draw();
+}</script></body></html>
