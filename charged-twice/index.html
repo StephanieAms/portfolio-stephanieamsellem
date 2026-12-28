@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charged Twice | Active Listening and Empathy for Call Centre Agents</title>
+<meta name="description" content="A four-slide customer service training preview by Stéphanie Amsellem. Follow one call about a duplicate charge and see how a new agent can rebuild trust.">
+<meta name="author" content="Stéphanie Amsellem">
+<meta property="og:title" content="Charged Twice | Active Listening and Empathy for Call Centre Agents">
+<meta property="og:image" content="https://stephanieamsellem.com/charged-twice/scene-1.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112b2a;color:#fcf8f1;font:16px/1.45 system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+main{width:min(100%,1280px,calc((100svh - 118px)*16/9));min-width:min(100%,580px)}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+header{color:#e6d6b7;font-size:14px}h1{font-size:inherit;font-weight:500;line-height:1.35;margin:0}header span{white-space:nowrap;font-variant-numeric:tabular-nums}
+section{position:relative;background:#fcf8f1;color:#122f35}
+img{display:block;width:100%;height:auto}
+button{color:inherit;background:transparent;cursor:pointer;font:inherit;border:1px solid #79918f;padding:9px 16px}
+button:disabled{opacity:.42;cursor:default}
+#next{color:#17322d;background:#fcf8f1;border-color:#fcf8f1;font-weight:650}
+button:focus-visible,summary:focus-visible{outline:3px solid #da9f48;outline-offset:3px}
+#next:hover{background:#e8d6b8}
+section button{position:absolute;height:8%;top:80.5%;left:4%;width:14%;border:none;border-bottom:2px solid #7a2436;padding:0}
+section button:hover{background:#7a243618}
+article{position:relative;display:none;padding:18px 22px 24px;line-height:1.43}
+h2{font:normal 28px/1.16 Georgia,serif;color:#7a2436;margin:0 0 18px}
+p{margin:12px 0}article b{color:#15574b}
+article:before{content:'PREVIEW  •  Stéphanie Amsellem';position:absolute;top:50%;left:0;right:0;font-size:5.5vw;font-weight:bold;transform:rotate(-25deg);color:#7a24361c;text-align:center;pointer-events:none}
+[hidden]{display:none!important}
+@media(max-width:1300px){header,nav{padding:12px 14px}}
+@media(max-width:760px) and (orientation:portrait){body{display:block}main{width:100%}article{display:block}nav{background:#112b2a;position:sticky;bottom:0;padding:10px 12px;gap:8px}button{font-size:14px;padding:10px}header{font-size:13px}section button{display:none}header span{align-self:start}}
+@media(min-width:761px),(orientation:landscape){article{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}}
+@media(max-height:500px) and (orientation:landscape){header{display:none}main{min-width:0;width:min(100%,calc((100svh - 50px)*16/9))}nav{padding:4px}button{padding:5px 9px;font-size:13px}}
+</style></head>
+<body><main>
+<header><h1>Charged Twice  ·  Active Listening and Empathy for Call Centre Agents</h1><span id="page" aria-live="polite">01 / 04</span></header>
+<section><img alt="Claire is on the phone, looking at her statement." src="scene-1.webp" width="1280" height="720" draggable="false">
+<article><h2>Charged Twice</h2><p>Claire reports two €180 debits and a missed callback. Follow one example of a reply, a hint and a second attempt.</p><p><b>Active listening.</b> Pick up both parts of her complaint.</p><p><b>Empathy.</b> Recognise what the delay means to her.</p><p><b>Professionalism.</b> Avoid promises you cannot keep.</p><p><b>Resolution.</b> Agree on the next step and when to update her.</p><b>Claire’s trust · 50% (simulated)</b></article></section>
+<section hidden><img alt="" src="scene-2.webp" width="1280" height="720" draggable="false">
+<article><h2>What do you say first?</h2><p>“You took €180 twice. I called yesterday and nobody called me back. My childcare bill is due tomorrow. What am I supposed to do?”</p>
+<p><b>A.</b> I’ll check the two €180 debits now and update you before we end this call.</p><p><b>B.</b> You said €180 twice. Refunds take time. You’ll just have to wait.</p><p><b>C.</b> I’m sorry we didn’t call back. With childcare due tomorrow, I understand why you’re worried. I’ll check both €180 debits now.</p><p>Which detail led you to that choice?</p><b>Claire’s trust · 50% (simulated)</b></article></section>
+<section hidden><img alt="" src="scene-3.webp" width="1280" height="720" draggable="false">
+<article><h2>“You’ll just have to wait.”</h2><p><b>Claire after reply B</b></p><p>“Wait? That’s what you said yesterday. How am I going to pay for childcare?”</p><p>You repeated the amount but overlooked yesterday’s call. You also assumed a refund was already underway.</p><p><b>Hint.</b> Name the missed call and what’s at stake tomorrow. Then say what you can check now.</p><b>Claire’s trust · 25% (simulated)</b></article></section>
+<section hidden><img alt="" src="scene-4.webp" width="1280" height="720" draggable="false"><button aria-label="Restart the call" id="restart"></button>
+<article><h2>“Thank you. When will I hear back?”</h2><p>Claire’s response after a retry with C.</p><p><b>Active listening · 100%.</b> You recalled both debits and the missed callback.</p><p><b>Empathy · 100%.</b> You apologised and recognised her worry about childcare.</p><p><b>Professionalism · 100%.</b> You stayed respectful and avoided an unverified promise.</p><p><b>Resolution · 50%.</b> You offered to check. Claire still needs a time for an update.</p><p>Each skill has two checks worth 50 points each. Scores reflect the latest reply.</p><b>Claire’s trust · 70% (simulated)</b></article></section>
+<nav aria-label="Slide navigation"><button id="prev" disabled>Back</button><button id="next">Take the call →</button></nav>
+</main><script>
+const slides=[...document.querySelectorAll('section')], prev=document.querySelector('#prev'), next=document.querySelector('#next'), page=document.querySelector('#page');
+let pos=0;
+function show(n){
+ pos=Math.max(0,Math.min(3,n));
+ slides.forEach((s,i)=>s.hidden=pos!==i);
+ page.textContent='0'+(pos+1)+' / 04';
+ prev.disabled=pos===0;
+ next.textContent=['Take the call →','See what happens with B →','See the retry with C →','Restart the call'][pos];
+ window.scrollTo(0,0);
+}
+prev.onclick=()=>show(pos-1);next.onclick=()=>show((pos+1)%4);
+document.querySelector('#restart').onclick=()=>show(0);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1);if(e.key==='Home')show(0);if(e.key==='End')show(3)});
+</script></body></html>
