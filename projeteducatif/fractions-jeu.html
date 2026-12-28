@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" translate="no">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qui aura la plus grosse part ?</title>
 <script>try{if(localStorage.getItem("acces")==1)document.documentElement.className="acc"}catch{}</script>
@@ -108,7 +108,7 @@ const tr=s=>LG()=="en"&&DICO[cle(s)]||s;
 function traduire(r=document.documentElement){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,n=>n.parentNode.closest("style,script,.blang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT);
  while(w.nextNode()){const n=w.currentNode;if(!ORIG.has(n))ORIG.set(n,n.data);const o=ORIG.get(n),e=LG()=="en"&&DICO[cle(o)],v=e?o.replace(o.trim(),()=>e):o;if(n.data!=v)n.data=v}
  r.querySelectorAll("[alt],[aria-label],meta[name=description]").forEach(x=>["alt","aria-label","content"].forEach(a=>{if(!x.hasAttribute(a))return;const m=ORIG.get(x)||{};if(!(a in m)){m[a]=x.getAttribute(a);ORIG.set(x,m)}x.setAttribute(a,tr(m[a]))}))}
-function langue(l,garde){document.documentElement.lang=l;traduire();document.querySelectorAll(".blang").forEach(b=>{b.textContent=l=="en"?"FR":"EN";b.setAttribute("aria-label",l=="en"?"FR, version française":"EN, English version");b.lang=l=="en"?"fr":"en"});if(garde)try{localStorage.setItem("langue",l)}catch{}dispatchEvent(new Event("langue"))}
+function langue(l,garde){document.documentElement.lang=l;traduire();document.querySelectorAll(".blang").forEach(b=>{b.textContent=l=="en"?"FR":"EN";b.setAttribute("aria-label",l=="en"?"FR, version française":"EN, English version");b.lang=l=="en"?"fr":"en"});if(garde)try{sessionStorage.setItem("langue",l)}catch{}dispatchEvent(new Event("langue"))}
 const autre=()=>{if(/^#(en|fr)$/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch{}langue(LG()=="en"?"fr":"en",1)};
 const ACC=()=>document.documentElement.classList.contains("acc");
 function acces(v,garde){document.documentElement.classList.toggle("acc",v);document.querySelectorAll(".bacc").forEach(b=>b.setAttribute("aria-pressed",v));if(garde)try{localStorage.setItem("acces",v?1:0)}catch{}dispatchEvent(new Event("acces"))}
@@ -182,7 +182,7 @@ $("toile").innerHTML=decor();tickets();$("ouvrir").onclick=()=>{client(0);$("b0"
 /* Changement de langue : on redessine la page en cours, sans prendre le focus au bouton. */
 const refaire=()=>{if(occupe)return setTimeout(refaire,60);muet=1;vue();muet=0;tickets()};addEventListener("langue",refaire);
 addEventListener("acces",()=>{if(!$("comptoir").hidden&&etatActuel)toile(etatActuel=="arrive"?"pose":etatActuel)});
-acces(ACC());{let l="fr";const h=/^#(en|fr)$/.exec(location.hash);try{l=localStorage.getItem("langue")}catch{}langue((h?h[1]:l)=="en"?"en":"fr",!!h)}
+acces(ACC());{let l="fr";const h=/^#(en|fr)$/.exec(location.hash);try{l=sessionStorage.getItem("langue")}catch{}langue((h?h[1]:l)=="en"?"en":"fr",!!h)}
 </script>
 </body>
 </html>
