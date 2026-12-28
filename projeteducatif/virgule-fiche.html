@@ -75,13 +75,13 @@ const tr=s=>LG()=="en"&&DICO[cle(s)]||s;
 function traduire(r=document.documentElement){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,n=>n.parentNode.closest("style,script,.blang")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT);
  while(w.nextNode()){const n=w.currentNode;if(!ORIG.has(n))ORIG.set(n,n.data);const o=ORIG.get(n),e=LG()=="en"&&DICO[cle(o)],v=e?o.replace(o.trim(),()=>e):o;if(n.data!=v)n.data=v}
  r.querySelectorAll("[alt],[aria-label],meta[name=description]").forEach(x=>["alt","aria-label","content"].forEach(a=>{if(!x.hasAttribute(a))return;const m=ORIG.get(x)||{};if(!(a in m)){m[a]=x.getAttribute(a);ORIG.set(x,m)}x.setAttribute(a,tr(m[a]))}))}
-function langue(l,garde){document.documentElement.lang=l;traduire();document.querySelectorAll(".blang").forEach(b=>{b.textContent=l=="en"?"Français":"English";b.lang=l=="en"?"fr":"en"});if(garde)try{localStorage.setItem("langue",l)}catch{}dispatchEvent(new Event("langue"))}
+function langue(l,garde){document.documentElement.lang=l;traduire();document.querySelectorAll(".blang").forEach(b=>{b.textContent=l=="en"?"FR":"EN";b.setAttribute("aria-label",l=="en"?"FR, version française":"EN, English version");b.lang=l=="en"?"fr":"en"});if(garde)try{localStorage.setItem("langue",l)}catch{}dispatchEvent(new Event("langue"))}
 const autre=()=>{if(/^#(en|fr)$/.test(location.hash))try{history.replaceState(null,"",location.pathname+location.search)}catch{}langue(LG()=="en"?"fr":"en",1)};
 const ACC=()=>document.documentElement.classList.contains("acc");
 function acces(v,garde){document.documentElement.classList.toggle("acc",v);document.querySelectorAll(".bacc").forEach(b=>b.setAttribute("aria-pressed",v));if(garde)try{localStorage.setItem("acces",v?1:0)}catch{}dispatchEvent(new Event("acces"))}
 
 addEventListener("message",e=>{if(parent!=self&&e.source==parent&&e.data&&typeof e.data=="object"&&"acces" in e.data){acces(!!e.data.acces);const l=e.data.langue=="en"?"en":"fr";if(l!=LG())langue(l)}});
-if(parent==self){const z=document.createElement("div"),h=document.querySelector(".haut");z.className="seuls";z.innerHTML='<button class="bacc">Accessibilité</button><button class="blang" lang="en">English</button>';z.lastChild.onclick=autre;z.firstChild.onclick=()=>acces(!ACC(),1);h?h.append(z):document.body.prepend(z)}
+if(parent==self){const z=document.createElement("div"),h=document.querySelector(".haut");z.className="seuls";z.innerHTML='<button class="bacc">Accessibilité</button><button class="blang" lang="en" aria-label="EN, English version">EN</button>';z.lastChild.onclick=autre;z.firstChild.onclick=()=>acces(!ACC(),1);h?h.append(z):document.body.prepend(z)}
 
 document.querySelectorAll(".image").forEach(b=>b.onclick=()=>b.setAttribute("aria-expanded",b.closest("section").classList.toggle("montre")));
 addEventListener("acces",()=>{const v=ACC();for(const [q,r] of [["table","table"],["thead,tbody","rowgroup"],["tr","row"],["th","columnheader"],["td","cell"]])document.querySelectorAll(q).forEach(e=>v?e.setAttribute("role",r):e.removeAttribute("role"));document.querySelectorAll(".etape h3").forEach(h=>v?h.setAttribute("aria-level",2):h.removeAttribute("aria-level"))});
