@@ -34,7 +34,8 @@ h2{text-align:center;font-size:25px;color:#0d2c52;margin:0 0 8px}.sous{text-alig
 .c3 .front{background:linear-gradient(145deg,#14532d,#285943 50%,#6d5bd0)} .c3 .back a{background:#285943}
 .c4 .front{background:linear-gradient(145deg,#1d4ed8,#38bdf8 45%,#ec4899 85%,#f59e0b)} .c4 .back a{background:#1d4ed8}
 footer{text-align:center;color:#5b7186;margin-top:56px;line-height:1.7}footer a{color:#0d2c52}
-</style></head><body><main class="wrap">
+.wrap{position:relative}.blang{position:absolute;top:24px;right:24px;font:700 15px system-ui,-apple-system,"Segoe UI",sans-serif;color:#0d2c52;background:#fff;border:2px solid #0d2c52;border-radius:10px;padding:10px 16px;cursor:pointer}.blang:hover{background:#0d2c52;color:#fff}.blang:focus-visible{outline:3px solid #2f6fed;outline-offset:3px}@media(max-width:700px){.blang{position:static;display:block;margin:-14px 0 18px auto}}
+</style></head><body><main class="wrap"><button class="blang" lang="en">English</button>
 <header class="top">
 <img class="photo" src="/images/photo-stephanie.jpg" alt="Stéphanie Amsellem">
 <h1>Stéphanie Amsellem</h1>
@@ -64,4 +65,14 @@ footer{text-align:center;color:#5b7186;margin-top:56px;line-height:1.7}footer a{
 </div></button>
 </section>
 <footer>Paris · missions à distance<br><a href="mailto:stephanie.partouche.amsellem@gmail.com">stephanie.partouche.amsellem@gmail.com</a> · <a href="https://www.linkedin.com/in/stephanie-amsellem/">LinkedIn</a> · <a href="/cv-stephanie-amsellem-fr.pdf">CV français</a> · <a href="/cv-stephanie-amsellem-en.pdf">CV anglais</a></footer>
-</main></body></html>
+</main>
+<script>
+/* Bouton anglais : le français d’origine reste en mémoire, le choix vaut aussi pour la page Éducation. */
+const DICO={"Ingénieure et conceptrice pédagogique": "Instructional Designer & Learning Engineer", "Je crée et transforme vos supports (PowerPoint, PDF...) en expériences interactives qui captent l’attention, font décider, et laissent une trace durable.": "I turn your materials (PowerPoint, PDF...) into interactive experiences that capture attention, support decision-making, and leave a lasting trace.", "Paris · missions à distance": "Paris · remote work", "CV français": "CV in French", "CV anglais": "CV in English", "Outils :": "Tools:", "Quatre créations à tester": "Four projects to try", "Cliquez sur une carte, elle se retourne et vous lance le module.": "Click a card to turn it over, then start the module.", "Bon à tirer, retourner la carte": "Press proof, turn the card over", "01 · DÉMONSTRATION": "01 · DEMONSTRATION", "Bon à tirer": "Press proof", "Transformation du PowerPoint d’imprimerie au jeu de décision, pour apprendre à valider avant d’imprimer.": "A print shop PowerPoint turned into a decision game, to learn to approve a job before printing it.", "Cliquer pour retourner": "Click to turn over", "Lancer le module →": "Start the module →", "La chambre 407, retourner la carte": "Room 407, turn the card over", "La chambre 407": "Room 407", "Simulation pour gérer un conflit ; réception d’hôtel, 22h47, une cliente, une chambre attribuée à quelqu’un d’autre. A vous de décider.": "A conflict management simulation: hotel front desk, 10:47 pm, a guest, a room given to someone else. You decide.", "Lancer la simulation →": "Start the simulation (in French) →", "Agent IA, retourner la carte": "AI agent, turn the card over", "03 · AGENT IA": "03 · AI AGENT", "Agent IA": "AI agent", "Discutez librement avec la cliente, en dialogue ouvert avec une IA, sans scénario fermé.": "Talk freely with the guest, in an open conversation with an AI and no fixed script.", "Version agent IA": "AI agent version", "Dialoguer avec la cliente →": "Talk to the guest (in French) →", "Quiz idées reçues, retourner la carte": "Misconceptions quiz, turn the card over", "Quiz idées reçues": "Misconceptions quiz", "Testez les idées reçues en psychologie cognitive, une explication après chaque réponse, en français et en anglais.": "Test common misconceptions in cognitive psychology, with an explanation after each answer, in French and English.", "Idées reçues": "Misconceptions", "Lancer le quiz →": "Start the quiz →"},H=document.documentElement,ORIG=[],B=document.querySelector(".blang");
+{const w=document.createTreeWalker(H,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(DICO[k])ORIG.push([v=>n.data=v,n.data,n.data.replace(k,()=>DICO[k])])}
+document.querySelectorAll("[alt],[aria-label]").forEach(e=>["alt","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(DICO[v])ORIG.push([x=>e.setAttribute(a,x),v,DICO[v]])}))}
+function langue(l,garde){H.lang=l;ORIG.forEach(([f,fr,en])=>f(l=="en"?en:fr));B.textContent=l=="en"?"Français":"English";B.lang=l=="en"?"fr":"en";if(garde)try{localStorage.setItem("langue",l)}catch{}}
+B.onclick=()=>{if(/^#(en|fr)$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);langue(H.lang=="en"?"fr":"en",1)};
+{const h=/^#(en|fr)$/.exec(location.hash);let l="fr";try{l=localStorage.getItem("langue")}catch{}langue((h?h[1]:l)=="en"?"en":"fr",!!h)}
+</script>
+</body></html>
